@@ -28,7 +28,7 @@ def now():
 def kst(iso_or_unix):
     try:
         t = datetime.fromtimestamp(iso_or_unix, KST) if isinstance(iso_or_unix, (int, float)) else datetime.fromisoformat(str(iso_or_unix).replace("Z", "+00:00")).astimezone(KST)
-        return t.strftime("%Y-%m-%d %H:%M")
+        return (t + timedelta(seconds=30)).strftime("%Y-%m-%d %H:%M")   # 분 반올림 — 10:59:59.6 과 11:00:00 이 번갈아 와서 알림 키가 흔들림
     except (ValueError, OSError, TypeError):
         return None
 
