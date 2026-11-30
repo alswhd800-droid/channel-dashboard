@@ -1,8 +1,6 @@
 [
-  {"name": "사물궁이", "handle": "@사물궁이", "for": "이유상자"},
-  {"name": "지식한입", "handle": "@지식한입", "for": "이유상자"},
-  {"name": "스토리", "handle": "@스토리", "for": "이유상자"},
-  {"name": "당신이 몰랐던 이야기", "handle": "@dangmolee", "for": "논스킵"},
-  {"name": "디바제시카", "handle": "@deevajessica", "for": "논스킵"},
-  {"name": "괴인협회", "handle": "@괴인협회", "for": "논스킵"}
+  {"name": "지식해적단", "handle": "@studio_pirates", "for": "지식감정단"},
+  {"name": "사물궁이", "handle": "@사물궁이", "for": "지식감정단"},
+  {"name": "지식한입", "handle": "@지식한입", "for": "지식감정단"},
+  {"name": "스토리", "handle": "@스토리", "for": "지식감정단"}
 ]
