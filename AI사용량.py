@@ -3,6 +3,8 @@
 
 맥에서만 읽히는 값(로그인 정보·키가 맥에 있음)을 모아 ai_usage.json 에 **숫자만** 적는다. 토큰·키는 절대 파일·화면에 안 쓴다.
   · 클로드(Claude Code 구독): 키체인 'Claude Code-credentials' → /api/oauth/usage (Claude Code /usage 와 같은 값) — 5시간·주간 한도 %
+  · 제미나이: 앤티그래비티(제미나이 앱 허브, ~/.gemini/antigravity/daemon/hub_*.json 의 로컬 포트·CSRF)의 GetUserStatus — Gemini 모델 남은 한도
+    (11-30 사용자 "제미나이는.. 없어 ?" — 제미나이 CLI 로그인은 이 계정에 권한 없음(403)이라 앤티그래비티 값을 쓴다)
   · 일레븐랩스: /v1/user/subscription — 이번 달 글자 사용량
   · 제미나이 웹·챗GPT 웹(그림): 남은 한도를 알려 주는 곳이 없음 → 실행기(gemini_sf·gem16_sf·gpt_sf)가 남긴
     ~/.channel-dashboard/ai_events.jsonl 로 오늘·7일 만든 장수와 마지막 한도 걸린 시각만
@@ -62,9 +64,36 @@ def claude():
                      ("seven_day_sonnet", "주간 한도 · Sonnet")):
         v = d.get(k)
         if isinstance(v, dict) and v.get("utilization") is not None:
-            out.append(base | {"key": f"claude_{k}", "plan": plan, "label": label, "kind": "pct",
+            out.append(base | {"key": f"claude_{k}", "plan": plan, "label": label, "kind": "pct", "short": k == "five_hour",
                                "used": round(float(v["utilization"]), 1), "reset": kst(v.get("resets_at"))})
     return out or [base | {"plan": plan, "err": "한도 값이 비어 있음"}]
+
+
+def gemini():
+    """앤티그래비티 허브가 켜져 있을 때만 읽힌다(제미나이 앱이 켜져 있으면 허브가 뜬다). 한도는 몇 시간마다 다시 찬다 → short(알림 없음)."""
+    base = {"key": "gemini_ag", "name": "제미나이", "app": "앤티그래비티", "label": "Gemini 모델 한도", "kind": "pct", "short": True}
+    hubs = sorted((Path.home() / ".gemini" / "antigravity" / "daemon").glob("hub_*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
+    for h in hubs:
+        try:
+            d = json.loads(h.read_text(encoding="utf-8"))
+            os.kill(int(d["pid"]), 0)
+        except (OSError, ValueError, KeyError):
+            continue
+        req = urllib.request.Request(f"http://127.0.0.1:{d['httpPort']}/exa.language_server_pb.LanguageServerService/GetUserStatus", b"{}",
+                                     {"Content-Type": "application/json", "Connect-Protocol-Version": "1", "X-Codeium-Csrf-Token": d.get("csrfToken", "")})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                u = json.load(r).get("userStatus") or {}
+        except Exception as e:
+            return [base | {"err": f"못 읽음({str(e)[:60]})"}]
+        plan = ((u.get("planStatus") or {}).get("planInfo") or {}).get("planName") or ""
+        gm = [m["quotaInfo"] for m in (u.get("cascadeModelConfigData") or {}).get("clientModelConfigs", [])
+              if str(m.get("label", "")).startswith("Gemini") and m.get("quotaInfo")]
+        if not gm:
+            return [base | {"plan": plan, "err": "한도 값이 비어 있음"}]
+        q = min(gm, key=lambda x: float(x.get("remainingFraction", 0)))   # 다 쓰면 remainingFraction 이 빠져서 온다(=0)
+        return [base | {"plan": plan, "used": round((1 - float(q.get("remainingFraction", 0))) * 100, 1), "reset": kst(q.get("resetTime"))}]
+    return [base | {"err": "제미나이 앱(앤티그래비티)이 꺼져 있어 못 읽음"}]
 
 
 def eleven_key():
@@ -129,12 +158,21 @@ def images():
 
 def collect():
     items = []
-    for f in (claude, eleven, images):
+    for f in (claude, gemini, eleven, images):
         try:
             items += f()
         except Exception as e:   # 하나가 깨져도 나머지는 그대로
             items.append({"key": f.__name__, "name": f.__name__, "err": str(e)[:80]})
-    return {"at": now().strftime("%Y-%m-%d %H:%M"), "items": items}
+    # 못 읽은 항목은 지난번 값을 '마지막 값'으로 남긴다(앱이 꺼졌거나 로그인 만료일 때 칸이 비지 않게)
+    try:
+        old = json.loads(OUT.read_text(encoding="utf-8")).get("items") or []
+    except (OSError, ValueError):
+        old = []
+    fixed = []
+    for i in items:
+        prev = [o for o in old if not o.get("err") and (o.get("key") == i.get("key") or str(o.get("key", "")).startswith(str(i.get("key")) + "_"))] if i.get("err") else []
+        fixed += [o | {"stale": i["err"], "stale_at": o.get("stale_at") or (json.loads(OUT.read_text(encoding="utf-8")).get("at") if OUT.exists() else None)} for o in prev] or [i]
+    return {"at": now().strftime("%Y-%m-%d %H:%M"), "items": fixed}
 
 
 def push(data):

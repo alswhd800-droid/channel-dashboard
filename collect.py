@@ -31,6 +31,7 @@ DATA, DOCS = ROOT / "data", ROOT / "docs"
 KST = timezone(timedelta(hours=9))
 API = "https://www.googleapis.com/youtube/v3/"
 DASHBOARD_URL = "https://alswhd800-droid.github.io/channel-dashboard/"
+TOPIC_ALERTS = False   # 11-30 소재 추천 메뉴를 없애면서 끔
 TOPIC_ALERT_MIN = 80   # 🎯 소재 추천 알림 기준 점수
 TOPIC_ALERT_TOP = 3    # 채널마다 점수 높은 몇 개만 알림(2026-09-27 추천이 채널당 20개로 늘어서 — 텔레그램 4,000자 넘지 않게)
 RETENTION = 0.35              # 본편 평균 시청 비율 가정(시청 시간 추정용)
@@ -1060,7 +1061,8 @@ def collect():
         data = build(ctx)
 
     # 🎯 AI 소재 추천(맥 소재추천.py, 하루 2번): 새로 올라온 80점 이상 소재는 알림 + 텔레그램(2026-09-26 사용자 요청)
-    for ch, cv in ((load_topics() or {}).get("channels") or {}).items():
+    # 11-30 사용자 "소재추천 메뉴는 없애줘" → 화면에서 뺐으니 소재 추천 알림도 끔(TOPIC_ALERTS)
+    for ch, cv in (((load_topics() or {}).get("channels") or {}) if TOPIC_ALERTS else {}).items():
         for t in sorted(cv.get("topics", []), key=lambda t: -(t.get("총점") or 0))[:TOPIC_ALERT_TOP]:
             if (t.get("총점") or 0) < TOPIC_ALERT_MIN:
                 continue
@@ -1078,12 +1080,13 @@ def collect():
 
     # 🤖 AI 사용량(11-30): 남은 양이 20%·5% 아래로 떨어지면 그 초기화 주기에 한 번씩(5시간 한도는 자주 바뀌어서 뺌)
     for i in (read_json(ROOT / "ai_usage.json", {}).get("items") or []):
-        if i.get("kind") == "pct" and i.get("used") is not None and not str(i.get("key", "")).endswith("five_hour"):
+        if i.get("kind") == "pct" and i.get("used") is not None and not i.get("short") and not i.get("stale"):
             lvs = [lv for lv in (95, 80) if i["used"] >= lv]   # 한 번에 95%를 넘었으면 알림은 한 번만
-            if lvs:
+            day = (i.get("reset") or "")[:10]   # 초기화 '날짜'로 묶는다(시각은 호출마다 1분씩 흔들림)
+            if lvs and not any(k.startswith(f"ai|{i['key']}|{day}") and k.endswith(f"|{lvs[0]}") for k in seen):
                 alert("ai", i["name"], f"{i['name']} {i.get('label', '')} {max(0, 100 - i['used']):.0f}% 남았어요", f"{i['used']:g}% 씀 · 초기화 {i.get('reset') or '?'}",
-                      DASHBOARD_URL + "#ai", key=f"ai|{i['key']}|{i.get('reset')}|{lvs[0]}")
-                seen.update(f"ai|{i['key']}|{i.get('reset')}|{lv}" for lv in lvs[1:])
+                      DASHBOARD_URL + "#ai", key=f"ai|{i['key']}|{day}|{lvs[0]}")
+                seen.update(f"ai|{i['key']}|{day}|{lv}" for lv in lvs[1:])
 
     alerts["items"] = [a for a in alerts["items"] if a["t"] >= (now - timedelta(days=60)).isoformat()][:300]
     alerts["seen"] = sorted(seen)
