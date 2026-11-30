@@ -1076,6 +1076,15 @@ def collect():
             alert("cadence", r["name"], f"업로드가 늦어요: 마지막 업로드 {r['since']:.0f}일 전", f"평소 {r['target']:g}일마다 올렸어요 · 업로드 일정에서 확인",
                   DASHBOARD_URL + "#schedule", key=f"late|{r['name']}|{r['last']}")
 
+    # 🤖 AI 사용량(11-30): 남은 양이 20%·5% 아래로 떨어지면 그 초기화 주기에 한 번씩(5시간 한도는 자주 바뀌어서 뺌)
+    for i in (read_json(ROOT / "ai_usage.json", {}).get("items") or []):
+        if i.get("kind") == "pct" and i.get("used") is not None and not str(i.get("key", "")).endswith("five_hour"):
+            lvs = [lv for lv in (95, 80) if i["used"] >= lv]   # 한 번에 95%를 넘었으면 알림은 한 번만
+            if lvs:
+                alert("ai", i["name"], f"{i['name']} {i.get('label', '')} {max(0, 100 - i['used']):.0f}% 남았어요", f"{i['used']:g}% 씀 · 초기화 {i.get('reset') or '?'}",
+                      DASHBOARD_URL + "#ai", key=f"ai|{i['key']}|{i.get('reset')}|{lvs[0]}")
+                seen.update(f"ai|{i['key']}|{i.get('reset')}|{lv}" for lv in lvs[1:])
+
     alerts["items"] = [a for a in alerts["items"] if a["t"] >= (now - timedelta(days=60)).isoformat()][:300]
     alerts["seen"] = sorted(seen)
     if new_alerts:
@@ -1778,6 +1787,7 @@ def build(ctx):
             "costs": costs, "outliers": load_outliers(), "topics": topics,
             "pipeline": pipeline(videos, vhist, med3, topics, now), "efficiency": efficiency(chans, vids, hist, costs, weekly, now),
             "schedule": sched, "cadence": cadence(videos, now, sched),
+            "ai": read_json(ROOT / "ai_usage.json", {}),   # 🤖 AI 사용량(11-30, 맥 AI사용량.py 가 올림)
             "engaged": {"at": engaged.get("at"), "err": engaged.get("err"), "channels": engaged.get("channels") or {}},
             "telegram": bool(env_value("TELEGRAM_BOT_TOKEN") and env_value("TELEGRAM_CHAT_ID")) or bool(os.environ.get("TELEGRAM_ON")),
             "settings": {"surge_min": SURGE_MIN_PER_HOUR, "surge_ratio": SURGE_RATIO, "retention": RETENTION}}

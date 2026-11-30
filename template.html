@@ -213,6 +213,12 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .prog { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 6px 0 4px; }
 .prog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
 .prog i.done { background: var(--up); }
+/* 🤖 AI 사용량(11-30) */
+.aiu-v { display: flex; align-items: baseline; gap: 6px; margin: 10px 0 2px; }
+.aiu-v b { font-size: 30px; font-weight: 760; letter-spacing: -0.025em; line-height: 1.1; }
+.aiu-v span { color: var(--ink-2); font-size: 13px; }
+.aiu .prog { height: 12px; }
+@media (max-width: 860px) { .aigrid { grid-template-columns: minmax(0, 1fr); } }
 
 /* 채널 머리 */
 .chead { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -563,10 +569,11 @@ const I = {
   sc: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   hu: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',
   dg: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5M7.5 11h1.6l1.1-2.2 1.6 4.4 1.1-2.2h1.6"/>',
+  ai: '<rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5v3.5M14.5 2.5v3.5M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5M10 10h4v4h-4z"/>',
   mo: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5A2.5 2 0 0 0 12 8c-1.6 0-2.7.8-2.7 2s1.2 1.7 2.7 2 2.7.9 2.7 2-1.1 2-2.7 2a2.6 2 0 0 1-2.6-1.5M12 6.5V8M12 16v1.5"/>',
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-const MENU = [["home", "home", "한눈에"], ["channels", "ch", "채널"], ["videos", "vid", "콘텐츠"], ["analysis", "an", "분석"], ["diag", "dg", "노출 진단"], ["topics", "tp", "소재 추천"], ["schedule", "sc", "업로드 일정"], ["hunt", "hu", "발굴"], ["money", "mo", "수익"]];
+const MENU = [["home", "home", "한눈에"], ["channels", "ch", "채널"], ["videos", "vid", "콘텐츠"], ["analysis", "an", "분석"], ["diag", "dg", "노출 진단"], ["topics", "tp", "소재 추천"], ["schedule", "sc", "업로드 일정"], ["hunt", "hu", "발굴"], ["ai", "ai", "AI 사용량"], ["money", "mo", "수익"]];
 function side(cur) {
   const th = store.get("dash-theme", "auto");
   $("#side").innerHTML = `<a class="brand" href="#home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 22V14M14 22V9M20 22V16M26 22V11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>채널 대시보드</span></a>
@@ -583,7 +590,7 @@ const sec = (title, more = "") => `<div class="sec"><h2>${title}</h2>${more}</di
 const stat = (k, v, s = "", tip = "") => `<div class="card stat"${tip ? ` data-tip="${esc(tip)}"` : ""}><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
 const seg = (key, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-${key}="${esc(v)}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
 const bindSeg = (key, fn) => $$(`[data-${key}]`).forEach(b => b.onclick = () => { S[key] = isNaN(+b.dataset[key]) || b.dataset[key] === "" ? b.dataset[key] : +b.dataset[key]; remember(); fn ? fn() : render(); });
-const ALERT_ICO = { surge: "🚀", upload: "🆕", early: "⏱️", goal: "🎉", money: "💰", weekly: "🗓️", topic: "🎯", cadence: "⏰" };
+const ALERT_ICO = { surge: "🚀", upload: "🆕", early: "⏱️", goal: "🎉", money: "💰", weekly: "🗓️", topic: "🎯", cadence: "⏰", ai: "🤖" };
 const alertRow = a => `<a class="item" href="${esc(a.url || "#")}" ${a.url && a.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}><span class="ico">${ALERT_ICO[a.type] || "🔔"}</span>
   <div style="min-width:0"><div class="t">${esc(a.title)}</div><div class="m"><span class="dot" style="background:${colorOf(a.ch)}"></span>${esc(a.ch)}${a.detail ? ` · ${esc(a.detail)}` : ""}</div></div><span class="r muted" style="font-size:12px">${ago(a.t)}</span></a>`;
 const vidRow = (v, right) => `<a class="item" href="${esc(v.url)}" target="_blank" rel="noopener">${thumb(v.thumb)}<div style="min-width:0"><div class="t">${esc(v.title)}</div>
@@ -933,6 +940,44 @@ function anaBench() {
   return `<div class="card"><div class="card-h"><h2>참고 채널 최근 영상</h2><span class="muted" style="font-size:12px">${esc(B.at || "")} · 하루 평균 조회순</span></div><div class="list">${(B.videos || []).slice(0, 30).map(v => `<a class="item" href="${esc(v.url)}" target="_blank" rel="noopener">${thumb(v.thumb)}<div style="min-width:0"><div class="t">${esc(v.title)}</div><div class="m">${esc(v.ch)} · ${typeTag(v.short)} · ${md(v.published)}</div></div><div class="r"><b>${man(v.per_day)}</b><span class="muted" style="font-size:12px">하루 · 총 ${man(v.views)}</span></div></a>`).join("") || '<div class="empty">참고 채널 영상이 없어요</div>'}</div></div>`;
 }
 
+/* ───────── 🤖 AI 사용량(11-30) ───────── */
+/* 사용자 "채널 대시보드에 Ai별 토큰 사용량을 100% 에서 몇프로남았는지.. 몇프로썻는지 그런걸 한눈에" — 맥 AI사용량.py 가 30분마다 올리는 ai_usage.json.
+   %는 AI 가 알려 주는 값만(클로드·일레븐랩스). 제미나이·챗GPT 웹은 남은 한도를 안 알려 줘서 만든 장수·한도 걸린 시각만(지어내지 않음) */
+const aiT = s => s ? new Date(s.replace(" ", "T") + ":00+09:00") : null;
+function aiUntil(s) {
+  const t = aiT(s); if (!t || isNaN(t)) return "";
+  const h = (t - Date.now()) / 3600e3, d = `${t.getMonth() + 1}월 ${t.getDate()}일 ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
+  return `초기화 ${d}` + (h <= 0 ? "" : h < 1 ? ` · ${Math.max(1, Math.round(h * 60))}분 뒤` : h < 48 ? ` · ${Math.round(h)}시간 뒤` : ` · ${Math.round(h / 24)}일 뒤`);
+}
+function aiCard(i) {
+  const head = `<div class="card-h"><h2>${esc(i.name)}</h2><span class="muted" style="font-size:12px">${esc([i.app, i.plan].filter(Boolean).join(" · "))}</span></div>`;
+  const label = `<div class="muted" style="font-size:13px">${esc(i.label || "")}</div>`;
+  if (i.err) return `<div class="card aiu">${head}${label}<div class="warnbox">${esc(i.err)}</div></div>`;
+  if (i.kind === "count") {
+    const st = i.blocked ? '<span class="pill bad" style="margin-left:auto">지금 한도 걸림</span>' : '<span class="pill good" style="margin-left:auto">쓸 수 있음</span>';
+    return `<div class="card aiu">${head}<div class="muted" style="font-size:13px">${esc(i.label)} · 남은 한도는 알려 주지 않아요</div>
+      <div class="aiu-v"><b>${full(i.today)}장</b><span>오늘</span>${st}</div>
+      <div class="note" style="margin-top:6px">최근 7일 ${full(i.week)}장${i.lim_today ? ` · 오늘 한도 ${i.lim_today}번` : ""} · 마지막 한도 ${i.last_limit ? esc(i.last_limit.slice(5)) : "없음"}${i.since ? `<br>기록은 ${esc(i.since.slice(5))}부터` : "<br>그림 실행기가 다음에 돌 때부터 기록돼요"}</div></div>`;
+  }
+  const u = Math.max(0, Math.min(100, +i.used || 0)), left = Math.round((100 - u) * 10) / 10;
+  const lv = u >= 95 ? "bad" : u >= 80 ? "warn" : "good", col = { bad: "var(--down)", warn: "var(--warn)", good: "var(--accent)" }[lv];
+  return `<div class="card aiu">${head}${label}
+    <div class="aiu-v"><b>${left}%</b><span>남음</span><span class="pill ${lv}" style="margin-left:auto">${u}% 씀</span></div>
+    <div class="prog" role="img" aria-label="${u}% 씀"><i style="width:${u}%;background:${col}"></i></div>
+    <div class="note" style="margin-top:6px">${i.n_limit ? `${full(i.n_used)} / ${full(i.n_limit)}${esc(i.unit || "")} · ` : ""}${esc(aiUntil(i.reset))}</div></div>`;
+}
+function pageAI() {
+  const A = D.ai || {}, items = A.items || [];
+  const pct = items.filter(i => i.kind !== "count"), cnt = items.filter(i => i.kind === "count");
+  const t = aiT(A.at), old = t && Date.now() - t > 2 * 3600e3;
+  return ph("AI 사용량", "AI마다 이번 주기에 얼마나 썼고 얼마나 남았는지", `<span class="muted" style="font-size:12px">${esc(A.at || "")} 기준 · 맥에서 30분마다</span>`)
+    + (old ? '<div class="warnbox">맥에서 2시간 넘게 새 값을 못 받았어요(맥이 꺼졌거나 잠자기). 아래는 마지막 값이에요.</div>' : "")
+    + (!items.length ? '<div class="card empty">아직 사용량이 안 들어왔어요. 맥에서 AI사용량.py 가 처음 돌면 채워져요.</div>' : "")
+    + (pct.length ? `<div class="grid g3 aigrid">${pct.map(aiCard).join("")}</div>` : "")
+    + (cnt.length ? sec("그림 (웹)") + `<div class="grid g3 aigrid">${cnt.map(aiCard).join("")}</div>` : "")
+    + '<div class="note">노랑 = 80% 넘게 씀 · 빨강 = 95% 넘게 씀 · 남은 양이 20% 아래로 떨어지면 알림이 한 번 와요(5시간 한도는 자주 바뀌어서 알림 없음).<br>클로드 값은 Claude Code의 /usage와 같아요. 제미나이·챗GPT 웹은 남은 한도를 알려 주지 않아서, 실행기가 남긴 기록으로 만든 장수와 한도에 걸린 때만 보여 줘요.</div>';
+}
+
 /* ───────── 7. 소재 추천 ───────── */
 /* 10-28 사용자 "그냥 소재 점수 떡상채널링크 정도만 간단하게" — 소재마다 이름 · 총점 · 컨셉을 빌려 온 신규 채널 떡상 영상(채널·영상 링크)만 */
 const PSTAT = { picked: ["📋", "대기"], making: ["🛠", "제작 중"], upload: ["✅", "업로드"] };
@@ -1262,7 +1307,7 @@ function render() {
   const navKey = { ch: "channels", ig: "channels" }[page] || page;
   side(MENU.some(m => m[0] === navKey) ? navKey : "home");
   const html = page === "channels" ? pageChannels() : page === "ch" ? pageChannel(a) : page === "ig" ? pageIG(a) : page === "videos" ? pageVideos()
-    : page === "analysis" ? pageAnalysis(p === "insight" ? ({ efficiency: "eff" }[a] || a) : a) : page === "topics" ? pageTopics(a) : page === "diag" ? pageDiag() : page === "schedule" ? pageSchedule() : page === "hunt" ? pageHunt()
+    : page === "analysis" ? pageAnalysis(p === "insight" ? ({ efficiency: "eff" }[a] || a) : a) : page === "topics" ? pageTopics(a) : page === "diag" ? pageDiag() : page === "schedule" ? pageSchedule() : page === "hunt" ? pageHunt() : page === "ai" ? pageAI()
     : page === "money" ? (p === "cost" ? pageMoney("cost", a) : MTAB.some(x => x[0] === a) ? pageMoney(a, b) : pageMoney("ads", a)) : pageHome();
   $("#main").innerHTML = html;
   document.title = (page === "ch" ? a + " · " : page === "ig" ? "@" + a + " · " : "") + "채널 대시보드";
