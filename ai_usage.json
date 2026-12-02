@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02 17:07",
+ "at": "2026-12-02 17:37",
  "items": [
   {
    "key": "claude_seven_day",
@@ -20,7 +20,7 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 12.7,
+   "used": 15.5,
    "reset": "2026-12-02 20:16"
   },
   {
@@ -30,9 +30,9 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Pro",
-   "used": 97.0,
-   "n_used": 699853,
-   "n_limit": 721242,
+   "used": 90.0,
+   "n_used": 703429,
+   "n_limit": 781848,
    "unit": "자",
    "reset": "2026-12-18 15:05"
   },
@@ -42,10 +42,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 237,
-   "week": 827,
+   "today": 249,
+   "week": 839,
    "lim_today": 0,
-   "last_ok": "2026-12-02 16:32",
+   "last_ok": "2026-12-02 17:26",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
