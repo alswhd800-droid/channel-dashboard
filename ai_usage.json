@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03 09:41",
+ "at": "2026-12-03 10:11",
  "items": [
   {
    "key": "claude_seven_day",
@@ -20,8 +20,8 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 0.0,
-   "reset": "2026-12-03 14:37"
+   "used": 3.0,
+   "reset": "2026-12-03 15:03"
   },
   {
    "key": "elevenlabs",
