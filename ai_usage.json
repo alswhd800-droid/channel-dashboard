@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 00:14",
+ "at": "2026-12-04 00:44",
  "items": [
   {
    "key": "claude_seven_day",
@@ -10,7 +10,9 @@
    "kind": "pct",
    "short": false,
    "used": 94.0,
-   "reset": "2026-12-04 20:00"
+   "reset": "2026-12-04 20:00",
+   "stale": "로그인 만료 — Claude Code 를 한 번 쓰면 다시 읽혀요",
+   "stale_at": "2026-12-04 00:14"
   },
   {
    "key": "gemini_ag",
@@ -32,8 +34,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Pro",
-   "used": 94.0,
-   "n_used": 792075,
+   "used": 94.7,
+   "n_used": 797732,
    "n_limit": 842454,
    "unit": "자",
    "reset": "2026-12-18 15:05"
