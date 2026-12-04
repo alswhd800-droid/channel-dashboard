@@ -327,6 +327,26 @@ def name_alias():
     return {o: e["name"] for e in chans for o in e.get("old_names", [])}
 
 
+def listed_channels():
+    """channels.json 에 있는 활성 채널 이름 목록(표시 순서 유지)."""
+    try:
+        return [e["name"] for e in json.loads((ROOT / "channels.json").read_text(encoding="utf-8")) if e.get("name")]
+    except (OSError, ValueError):
+        return []
+
+
+def _remap_dict(d, alias, allow=None):
+    """옛 채널 이름 키를 새 이름으로 옮기되, 새 이름이 이미 있으면 새 이름 값을 우선한다."""
+    out = {}
+    for k, v in (d or {}).items():
+        nk = alias.get(k, k)
+        if allow is not None and nk not in allow:
+            continue
+        if nk not in out or k == nk:
+            out[nk] = v
+    return out
+
+
 # ---------------------------------------------------------------- 수집
 
 # ---------------------------------------------------------------- 유효 조회수(유튜브 분석 API)
@@ -990,10 +1010,11 @@ def collect():
                 alert("goal", name, f"채널 전체 조회수 {fmt(goal)}회 돌파 🎉", "", chan_url, key=f"chviews:{name}:{goal}")
     if not snap:
         sys.exit("수집된 채널이 없습니다")
-    # channels.json 에서 뺀 채널의 영상은 지운다(영상·일정 화면에 남지 않게). 잠깐 못 찾은 채널은 목록에 있으니 그대로 둔다
+    # channels.json 에서 뺀 채널의 영상·알림은 지운다(화면 어디에도 남지 않게). 잠깐 못 찾은 채널은 목록에 있으니 그대로 둔다
     listed = {e["name"] for e in channels}
     for vid in [vid for vid, v in videos.items() if v["ch"] not in listed]:
         videos.pop(vid)
+    alerts["items"] = [a for a in alerts["items"] if a.get("type") in ("ai", "weekly") or a.get("ch") in listed]
 
     hist["hourly"] = thin([h for h in hist["hourly"] if h["t"] >= (now - timedelta(days=14)).isoformat()] + [{"t": now.isoformat(), "ch": snap}],
                           now, key=lambda h: h["t"])
@@ -1156,11 +1177,16 @@ def load_costs(chans):
     nfc = lambda x: unicodedata.normalize("NFC", x)
     views = {nfc(x["name"]): (x["shorts_views"] + x["long_views"]) for x in chans}
     alias = name_alias()
+    kept = []
     for ch in c.get("채널", []):
         ch["name"] = alias.get(nfc(ch["name"]), nfc(ch["name"]))
+        if views and ch["name"] not in views:
+            continue
         v = views.get(ch["name"])
         ch["조회수"] = v
         ch["천회당krw"] = round(ch["합계krw"] / v * 1000) if v else None
+        kept.append(ch)
+    c["채널"] = kept
     c["집계일"] = c.get("생성")
     return c
 
@@ -1358,12 +1384,26 @@ def schedule(videos, now):
     st: 예약(ID 있음·시각 전) · 공개중(시각이 막 지남 — 다음 수집 때 잡힘) · 계획(ID 없음 = 기록상 아직 안 올림) · 확인(시각이 지났는데 공개로 안 잡힘)"""
     S = read_json(ROOT / "schedule.json", {})
     alias = name_alias()
+    listed = set(listed_channels())
+    s_items = []
     for x in S.get("items") or []:
-        x["ch"] = alias.get(x.get("ch"), x.get("ch"))
-    # 11-15 분석 연결 채널은 스튜디오 예약(collect_booked)을 합친다: 같은 영상이면 스튜디오 시각·종류가 이기고, 기록에 없던 예약은 새로 넣는다
-    booked = {x["id"]: x for x in load("booked.json", {}).get("items") or []}
-    rows = [dict(x, **{k: booked[x["id"]][k] for k in ("t", "kind")}) if x.get("id") in booked else x for x in S.get("items") or []]
-    have = {x.get("id") for x in rows}
+        y = dict(x, ch=alias.get(x.get("ch"), x.get("ch")))
+        if not listed or y["ch"] in listed:
+            s_items.append(y)
+    # 11-15 분석 연결 채널은 스튜디오 예약(collect_booked)을 합친다: 같은 영상이면 스튜디오 시각·종류·제목이 이기고, 기록에 없던 예약은 새로 넣는다
+    booked = {}
+    for x in load("booked.json", {}).get("items") or []:
+        y = dict(x, ch=alias.get(x.get("ch"), x.get("ch")))
+        if not listed or y["ch"] in listed:
+            booked[y["id"]] = y
+    rows = []
+    for x in s_items:
+        b = booked.get(x.get("id") or "")
+        if b:
+            rows.append(dict(x, t=b["t"], kind=b["kind"], ep=b.get("ep") or x.get("ep", "")))
+        else:
+            rows.append(x)
+    have = {x.get("id") for x in rows if x.get("id")}
     rows += [dict(b) for vid, b in booked.items() if vid not in have]
     pub = {}
     for v in videos.values():
@@ -1485,6 +1525,12 @@ def _pct(a, b, d=1):
 
 def reach_view(now, info, videos, engaged):
     R, snap = load("reach.json", {}), studio_snapshot()
+    alias = name_alias()
+    r_ch = {}
+    for k, v in (R.get("channels") or {}).items():
+        nk = alias.get(k, k)
+        if nk not in r_ch or k == nk:
+            r_ch[nk] = v
     snap_ch = {}
     for cid, x in (snap.get("channels") or {}).items():
         nm = next((c["name"] for c in info if c["id"] == cid), None)
@@ -1493,7 +1539,7 @@ def reach_view(now, info, videos, engaged):
     ev = engaged.get("videos") or {}
     out_ch, out_v = {}, []
     for c in info:
-        name, r = c["name"], (R.get("channels") or {}).get(c["name"]) or {}
+        name, r = c["name"], r_ch.get(c["name"]) or {}
         days = sorted(r.get("vd") or {})
         per, src = {}, {}
         if days:
@@ -1658,6 +1704,19 @@ def reach_view(now, info, videos, engaged):
 def build(ctx):
     now, info, videos, vhist, hist = ctx["now"], ctx["info"], ctx["videos"], ctx["vhist"], ctx["hist"]
     early, money_hist, alerts, bench = ctx["early"], ctx["money_hist"], ctx["alerts"], ctx["bench"]
+    listed = listed_channels()
+    listed_set = set(listed)
+    alias = name_alias()
+    if listed:
+        order = {n: i for i, n in enumerate(listed)}
+        seen_c = {}
+        for c in info:
+            nk = alias.get(c["name"], c["name"])
+            if nk in listed_set and (nk not in seen_c or c["name"] == nk):
+                seen_c[nk] = dict(c, name=nk)
+        info = sorted(seen_c.values(), key=lambda c: order.get(c["name"], 999))
+        videos = {k: dict(v, ch=alias.get(v["ch"], v["ch"])) for k, v in videos.items() if alias.get(v["ch"], v["ch"]) in listed_set}
+        hist = {**hist, "daily": {d: _remap_dict(snap, alias, listed_set) for d, snap in hist["daily"].items()}}
     days = sorted(hist["daily"])
     today = now.strftime("%Y-%m-%d") if now.strftime("%Y-%m-%d") in hist["daily"] else days[-1]
     prev_day = max([d for d in days if d < today], default=None)
@@ -1669,7 +1728,8 @@ def build(ctx):
         return cur[name][key] - prev[name][key]
 
     chans = []
-    ypp_all = load("engaged.json", {}).get("ypp") or {}
+    engaged_raw = load("engaged.json", {})
+    ypp_all = _remap_dict(engaged_raw.get("ypp"), alias, listed_set if listed else None)
     for c in info:
         s = cur.get(c["name"])
         if not s:
@@ -1696,7 +1756,7 @@ def build(ctx):
         by_ch[c["name"]] = rows
 
     week_start = max([d for d in days if d <= (datetime.fromisoformat(today) - timedelta(days=7)).strftime("%Y-%m-%d")], default=days[0])
-    engaged = load("engaged.json", {})
+    engaged = engaged_raw
     ev = engaged.get("videos") or {}
     vids = []
     for vid, v in videos.items():
@@ -1779,24 +1839,33 @@ def build(ctx):
     costs, topics = load_costs(chans), load_topics()
     med3 = median3(videos, vhist, now)
     sched = schedule(videos, now)
+    filtered_alerts = []
+    for a in alerts["items"]:
+        ch_n = alias.get(a.get("ch"), a.get("ch"))
+        if a.get("type") in ("ai", "weekly") or not listed_set or ch_n in listed_set:
+            filtered_alerts.append(dict(a, ch=ch_n))
+        if len(filtered_alerts) >= 120:
+            break
+    eng_ch = _remap_dict(engaged.get("channels"), alias, listed_set if listed else None)
     data = {"updated": now.strftime("%Y-%m-%d %H:%M"), "prev_day": prev_day, "channels": chans,
             "totals": {k: total(k) for k in ("subs", "views", "shorts_views", "long_views", "d_subs", "d_views", "d_shorts", "d_long")},
             "series": {"dates": series_days[1:], "by_channel": by_ch,
                        # 기록이 빠진 날이 있으면 그 칸의 증가는 며칠치가 합쳐져 있다 → 화면에 'N일치'로 표시
                        "span": [(datetime.fromisoformat(b) - datetime.fromisoformat(a)).days for a, b in zip(series_days, series_days[1:])]},
             "videos": vids,
-            "alerts": alerts["items"][:120], "weekly": weekly, "timing": timing,
+            "alerts": filtered_alerts, "weekly": weekly, "timing": timing,
             "bench": {"at": bench.get("at"), "channels": bench.get("channels", []), "videos": bvids[:40]},
             "costs": costs, "outliers": load_outliers(), "topics": topics,
             "pipeline": pipeline(videos, vhist, med3, topics, now), "efficiency": efficiency(chans, vids, hist, costs, weekly, now),
             "schedule": sched, "cadence": cadence(videos, now, sched),
             "ai": read_json(ROOT / "ai_usage.json", {}),   # 🤖 AI 사용량(11-30, 맥 AI사용량.py 가 올림)
-            "engaged": {"at": engaged.get("at"), "err": engaged.get("err"), "channels": engaged.get("channels") or {}},
+            "engaged": {"at": engaged.get("at"), "err": engaged.get("err"), "channels": eng_ch},
             "telegram": bool(env_value("TELEGRAM_BOT_TOKEN") and env_value("TELEGRAM_CHAT_ID")) or bool(os.environ.get("TELEGRAM_ON")),
             "settings": {"surge_min": SURGE_MIN_PER_HOUR, "surge_ratio": SURGE_RATIO, "retention": RETENTION}}
     # 10-22 개편: 누가 보는지(유튜브 분석) · 인스타. 회의실(직원 그림)은 화면에서 뺐다
     aud = load("audience.json", {})
-    data["audience"] = {"at": aud.get("at"), "channels": aud.get("channels") or {}}
+    aud_ch = _remap_dict(aud.get("channels"), alias, listed_set if listed else None)
+    data["audience"] = {"at": aud.get("at"), "channels": aud_ch}
     data["insta"] = insta_view(load("insta.json", {}), now)
     try:
         data["reach"] = reach_view(now, info, videos, engaged)

@@ -1,12 +1,11 @@
 [
   {"name": "거대한비밀", "id": "UCvv5gDOhB164Ao_IB2zC0nA", "handles": ["@거대한비밀"]},
-  {"name": "지식감정단", "id": "UCTW1Dy2mEpRWAdZ12qVVL8A", "handles": ["@jisikgamjeong", "@논스킵"], "old_names": ["논스킵", "돈구"]},
   {"name": "널포인트", "id": "UCiQOGLTz89s8ZhWGxMp1JfA", "handles": ["@nullpoint_kr", "@스튜디오이면", "@거인의무덤"], "old_names": ["스튜디오 이면", "거인의무덤"]},
   {"name": "더그아웃 리포트", "id": "UC0N5pdcVXvvZ9fVqTiRKXSA", "handles": ["@dugoutreport_kr", "@mitbadakbuteo"], "old_names": ["밑바닥부터", "계급실험실"]},
   {"name": "피치리포트", "id": "UCycc1xkob7ZPZznuOGK19Eg", "handles": ["@pitchreport_kr"], "old_names": ["축구채널"]},
   {"name": "몸리학", "id": "UCrjSI-EYrWrxNUOEo06tS0w", "handles": ["@momrihak"]},
-  {"name": "클리니", "id": "UCXXfn98R1HsOQDEa1aHAmPg", "handles": ["@clini_kr"]},
-  {"name": "새벽서랍", "id": "UCAy5fJTHLrG8WatQqUcJS0g", "handles": ["@새벽서랍dawn"], "old_names": ["낮달DAYMOON"]},
+  {"name": "스튜디오K", "id": "UCXXfn98R1HsOQDEa1aHAmPg", "handles": ["@studiok_tv", "@clini_kr"], "old_names": ["클리니"]},
+  {"name": "겜판독기", "id": "UCAy5fJTHLrG8WatQqUcJS0g", "handles": ["@gamepandok", "@새벽서랍dawn"], "old_names": ["새벽서랍", "낮달DAYMOON"]},
   {"name": "플레이트미디어", "id": "UCbVskN7P3vwHhL2UNrfzB6A", "handles": ["@플레이트미디어"]},
   {"name": "메디스튜디오", "id": "UCCbtZv--gwZNVVGovQl2KBg", "handles": ["@메디스튜디오", "@시술백과"], "old_names": ["시술백과"]},
   {"name": "오름", "id": "UCglHOESio_m6yd-kkKZ9mzg", "handles": ["@oreum_kr", "@동네검증단"], "old_names": ["동네검증단", "필요한법"]}

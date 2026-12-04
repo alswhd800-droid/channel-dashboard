@@ -14,8 +14,10 @@
   --bg: #f5f5f3; --surface: #ffffff; --surface-2: #f2f1ee; --surface-3: #e9e8e4;
   --ink: #141416; --ink-2: #52514e; --muted: #898781; --line: #e6e5e0; --line-2: #d3d2cc;
   --accent: #2a78d6; --accent-soft: #e6f0fc; --up: #0a7d34; --down: #c93636; --warn: #a76a00; --warn-soft: #fff4dc;
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #d99100; --s5: #e05a91; --s6: #0f8a4b;
+  --s7: #6250d6; --s8: #dc3f45; --s9: #0e9594; --s10: #b45309; --s11: #4338ca; --s12: #be123c;
   --yt: #ff0033; --shadow: 0 1px 2px rgba(20,20,22,.04), 0 1px 1px rgba(20,20,22,.03);
+  --shadow-h: 0 6px 18px rgba(20,20,22,.07), 0 1px 3px rgba(20,20,22,.04);
   --r: 14px;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,8 +26,9 @@
     --bg: #0e0e0f; --surface: #18181a; --surface-2: #202023; --surface-3: #2a2a2e;
     --ink: #f0efec; --ink-2: #c3c2b7; --muted: #8f8e88; --line: #2a2a2d; --line-2: #3a3a3e;
     --accent: #3987e5; --accent-soft: #16273d; --up: #2fbf5b; --down: #ee6b6b; --warn: #f0b429; --warn-soft: #2e2510;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
-    --shadow: none;
+    --s1: #4592ef; --s2: #f07b4b; --s3: #28bf8a; --s4: #ebb134; --s5: #ec75a6; --s6: #26a863;
+    --s7: #968af2; --s8: #f06c70; --s9: #2dd4bf; --s10: #f59e0b; --s11: #818cf8; --s12: #fb7185;
+    --shadow: none; --shadow-h: none;
   }
 }
 :root[data-theme="dark"] {
@@ -33,8 +36,9 @@
   --bg: #0e0e0f; --surface: #18181a; --surface-2: #202023; --surface-3: #2a2a2e;
   --ink: #f0efec; --ink-2: #c3c2b7; --muted: #8f8e88; --line: #2a2a2d; --line-2: #3a3a3e;
   --accent: #3987e5; --accent-soft: #16273d; --up: #2fbf5b; --down: #ee6b6b; --warn: #f0b429; --warn-soft: #2e2510;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
-  --shadow: none;
+  --s1: #4592ef; --s2: #f07b4b; --s3: #28bf8a; --s4: #ebb134; --s5: #ec75a6; --s6: #26a863;
+  --s7: #968af2; --s8: #f06c70; --s9: #2dd4bf; --s10: #f59e0b; --s11: #818cf8; --s12: #fb7185;
+  --shadow: none; --shadow-h: none;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -49,9 +53,14 @@ img { display: block; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-weight: 750; font-size: 16px; }
 .brand svg { flex: none; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
-.nav a { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 10px; color: var(--ink-2); font-weight: 560; }
+.nav a { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 10px; color: var(--ink-2); font-weight: 560; transition: background .12s, color .12s; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
-.nav a.on { background: var(--accent-soft); color: var(--accent); }
+.nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 660; }
+.nav a .nbadge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 1px 6.5px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1.5; }
+.nav a.on .nbadge { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.nav a .nbadge.blue { background: var(--accent-soft); color: var(--accent); }
+.nav a .nbadge.warn { background: var(--warn-soft); color: var(--warn); }
+.nav a .nbadge.bad { background: color-mix(in srgb, var(--down) 15%, transparent); color: var(--down); }
 .nav svg { width: 18px; height: 18px; flex: none; }
 .side .foot { margin-top: auto; padding: 0 8px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
 .theme { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; width: max-content; }
@@ -83,10 +92,16 @@ h2 { font-size: 16px; font-weight: 720; margin: 0; letter-spacing: -0.01em; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* 숫자 타일 */
-.stat .k { color: var(--ink-2); font-size: 13px; font-weight: 560; display: flex; align-items: center; gap: 6px; }
-.stat .v { font-size: 28px; font-weight: 760; letter-spacing: -0.025em; margin-top: 4px; line-height: 1.15; }
+.stat { transition: border-color .15s, box-shadow .15s; }
+a.stat:hover { border-color: var(--line-2); box-shadow: var(--shadow-h); }
+.stat .k { color: var(--ink-2); font-size: 13px; font-weight: 560; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.stat .v { font-size: 28px; font-weight: 760; letter-spacing: -0.025em; margin-top: 4px; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat .s { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 .delta { font-weight: 650; font-size: 12.5px; }
+.aiban { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); border-radius: 12px; padding: 10px 14px; margin-top: 14px; font-size: 13px; transition: border-color .15s; }
+.aiban:hover { border-color: var(--warn); }
+.aiban b { font-weight: 700; }
+.aiban .more { color: var(--warn); font-weight: 650; font-size: 12.5px; }
 
 /* 칩·세그먼트 */
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -133,19 +148,21 @@ select { font: inherit; font-size: 13px; padding: 6px 28px 6px 10px; border-radi
 @media (max-width: 860px) { .funnel { grid-template-columns: minmax(0, 1fr); } .diaggrid { grid-template-columns: minmax(0, 1fr); } }
 
 /* 계정 카드 */
-.acct { display: flex; flex-direction: column; gap: 10px; transition: border-color .15s; }
-.acct:hover { border-color: var(--line-2); }
+.acct { display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, box-shadow .15s, transform .15s; border-top: 3px solid var(--c, var(--line)); padding-top: 15px; }
+.acct:hover { border-color: var(--line-2); border-top-color: var(--c, var(--accent)); box-shadow: var(--shadow-h); transform: translateY(-1px); }
 .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .av { width: 36px; height: 36px; border-radius: 50%; flex: none; background: var(--surface-3); object-fit: cover; }
 .av.lg { width: 56px; height: 56px; }
 .who .n { font-weight: 680; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who .h { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.acct .big { font-size: 24px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+.acct .big { font-size: 24px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .acct .big small { font-size: 13px; color: var(--muted); font-weight: 560; margin-left: 4px; }
 .acct .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .acct .sp svg { width: 100%; height: 34px; }
 .acct .cap { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 .acct .ds { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.acct .sfoot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+.acct .sfoot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .spark { display: block; overflow: visible; }
 
 /* 목록 */
@@ -297,8 +314,19 @@ details .dl ul { margin: 2px 0 0; padding-left: 18px; }
 .ibtn.star.on { color: var(--warn); border-color: var(--warn); }
 
 /* 일정 */
+.schbar { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.schbar .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.scrollbox { max-height: 460px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.scrollbox.sm { max-height: 360px; }
+.scrollbox::-webkit-scrollbar { width: 6px; }
+.scrollbox::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; }
+.dayhd { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border-radius: 8px; padding: 5px 10px; margin: 10px 0 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.dayhd:first-child { margin-top: 2px; }
+.dayhd.today { background: var(--accent-soft); color: var(--accent); }
+.dayhd span:last-child { font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
 .strip { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; }
-.strip i { height: 22px; border-radius: 5px; background: var(--surface-2); font-style: normal; font-size: 11px; display: grid; place-items: center; font-weight: 700; color: var(--ink-2); }
+.strip i { height: 24px; border-radius: 6px; background: var(--surface-2); font-style: normal; font-size: 11px; display: grid; place-items: center; font-weight: 700; color: var(--ink-2); cursor: pointer; transition: transform .1s, opacity .1s; }
+.strip i:hover { transform: scale(1.06); }
 .strip i.pub { background: var(--c); color: #fff; }
 .strip i.rsv { box-shadow: inset 0 0 0 2px var(--c); color: var(--ink); background: var(--surface); }
 .strip i.plan { box-shadow: inset 0 0 0 1.5px var(--line-2); background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 3px, var(--surface-2) 3px, var(--surface-2) 6px); }
@@ -306,13 +334,18 @@ details .dl ul { margin: 2px 0 0; padding-left: 18px; }
 .strip i.today { outline: 2px solid var(--ink); outline-offset: 1px; }
 .striphd { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; font-size: 10.5px; color: var(--muted); text-align: center; margin-bottom: 4px; }
 .striphd .today { color: var(--ink); font-weight: 700; }
-.srow { padding: 12px 0; border-top: 1px solid var(--line); }
+.srow { padding: 12px 10px; margin: 0 -10px; border-top: 1px solid var(--line); border-radius: 10px; transition: background .12s; }
 .srow:first-of-type { border-top: 0; }
+.srow.on { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
 .srow .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-weight: 650; font-size: 13.5px; margin-bottom: 4px; flex-wrap: wrap; }
-.srow .sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.srow .chbtn { border: 0; background: none; padding: 0; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.srow .chbtn:hover { color: var(--accent); }
+.srow .sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calwrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .cal .wd { font-size: 11.5px; color: var(--muted); text-align: center; padding: 4px 0; }
-.cal button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; min-height: 64px; padding: 6px; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.cal button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; min-height: 62px; padding: 6px; text-align: left; display: flex; flex-direction: column; gap: 4px; transition: border-color .12s; }
+.cal button:hover { border-color: var(--line-2); }
 .cal button.past { background: var(--surface-2); }
 .cal button.today { border-color: var(--ink); }
 .cal button.sel { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
@@ -323,14 +356,16 @@ details .dl ul { margin: 2px 0 0; padding-left: 18px; }
 .cal .pips b.rsv { box-shadow: inset 0 0 0 1.5px var(--c); }
 .cal .pips b.plan { box-shadow: inset 0 0 0 1.5px var(--line-2); color: var(--muted); }
 .cal .pips b.chk { background: var(--warn-soft); color: var(--warn); }
-.calnav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 10px; }
-.calnav button { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; width: 30px; height: 30px; }
+.calnav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
+.calnav button { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; min-width: 30px; height: 30px; padding: 0 8px; font-size: 12.5px; }
+.calnav button:hover { border-color: var(--line-2); }
 .lg2 { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 10px; }
 .lg2 i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: -1px; }
 
 @media (max-width: 1080px) {
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calwrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   .app { display: block; }
@@ -339,6 +374,7 @@ details .dl ul { margin: 2px 0 0; padding-left: 18px; }
   .nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 2px; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 7px 10px; white-space: nowrap; font-size: 13.5px; gap: 6px; }
+  .nav a .nbadge { margin-left: 2px; font-size: 10px; padding: 0 5px; }
   .nav svg { width: 16px; height: 16px; }
   main { padding: 18px 16px 56px; }
   .ph h1 { font-size: 21px; }
@@ -390,6 +426,10 @@ const dayName = d => {
   const n = Math.round((Date.parse(d) - Date.parse(kstNow().slice(0, 10))) / 864e5);
   return n === 0 ? "오늘" : n === 1 ? "내일" : n === -1 ? "어제" : `${md(d)}(${wday(d)})`;
 };
+const dayHead = d => {
+  const dn = dayName(d), fullD = `${md(d)}(${wday(d)})`;
+  return dn === fullD ? fullD : `${dn} · ${fullD}`;
+};
 const ago = iso => {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 60) return m <= 1 ? "방금" : `${m}분 전`;
@@ -401,7 +441,8 @@ const country = c => { try { return (REGION && REGION.of(c)) || c; } catch (e) {
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const S = Object.assign({ vplat: "all", vch: "all", vtype: "all", vper: "30", vsort: "gain", grow: "views", gper: 90, igrow: "followers", chv: "new",
-  tf: "all", tsort: "score", htype: "short", hsort: "score", hkind: "all", hage: "all", hbase: "mult", csort: "score", sch: "all", stype: "all", mtab: "ads" }, store.get("dash2", {}));
+  tf: "all", tsort: "score", htype: "short", hsort: "score", hkind: "all", hage: "all", hbase: "mult", csort: "score", sch: "all", stype: "all",
+  schdays: 3, hchsort: "default", hup: "all", chsort: "default", mtab: "ads" }, store.get("dash2", {}));
 const remember = () => store.set("dash2", S);
 
 /* ───────── 데이터 꺼내기 ───────── */
@@ -410,7 +451,7 @@ const IG = ((D.insta && D.insta.accounts) || []);
 const IGOK = IG.filter(a => a.profile);
 const AUD = (D.audience && D.audience.channels) || {};
 const aud = name => AUD[name] && AUD[name].ok ? AUD[name] : null;
-const colorOf = name => { const i = CH.findIndex(c => c.name === name); return i >= 0 && i < 8 ? `var(--s${i + 1})` : "var(--muted)"; };
+const colorOf = name => { const i = CH.findIndex(c => c.name === name); return i >= 0 ? `var(--s${(i % 12) + 1})` : "var(--muted)"; };
 const ser = name => (D.series && D.series.by_channel && D.series.by_channel[name]) || null;
 const dates = () => (D.series && D.series.dates) || [];
 const vidsOf = name => (D.videos || []).filter(v => v.ch === name);
@@ -570,7 +611,7 @@ const DEVICE = { MOBILE: "휴대폰", DESKTOP: "컴퓨터", TABLET: "태블릿",
 const CONTENT = { shorts: "쇼츠", videoOnDemand: "본편", liveStream: "라이브", story: "스토리", unspecified: "기타", SHORTS: "쇼츠", VIDEO_ON_DEMAND: "본편", LIVE_STREAM: "라이브" };
 const AGE = a => a.replace("age", "").replace("-", "–").replace(/–$/, "+") + "세";
 const GENDER = { female: "여성", male: "남성", user_specified: "기타", F: "여성", M: "남성", U: "모름" };
-const PALS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s7)", "var(--s6)", "var(--s8)"];
+const PALS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s7)", "var(--s6)", "var(--s8)", "var(--s9)", "var(--s10)", "var(--s11)", "var(--s12)"];
 
 /* ───────── 아이콘 ───────── */
 const I = {
@@ -589,9 +630,20 @@ const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const MENU = [["home", "home", "한눈에"], ["channels", "ch", "채널"], ["videos", "vid", "콘텐츠"], ["analysis", "an", "분석"], ["diag", "dg", "노출 진단"], ["schedule", "sc", "업로드 일정"], ["hunt", "hu", "발굴"], ["ai", "ai", "AI 사용량"], ["money", "mo", "수익"]];
 function side(cur) {
   const th = store.get("dash-theme", "auto");
+  const upN = upcoming().length;
+  const chkN = ((D.schedule && D.schedule.items) || []).filter(x => x.st === "확인").length;
+  const lowAI = ((D.ai && D.ai.items) || []).filter(i => i.kind === "pct" && !i.short && !i.stale && !i.err && (+i.used || 0) >= 80);
+  const worstAI = lowAI.length ? Math.max(...lowAI.map(i => +i.used || 0)) : 0;
+  const badDiag = D.reach && D.reach.channels ? CH.filter(c => { const r = D.reach.channels[c.name]; return r && r.ok && D.reach.verdict && (D.reach.verdict[r.main] || [])[1] === "bad"; }).length : 0;
+  const badge = k => {
+    if (k === "schedule") return chkN ? `<span class="nbadge warn">⚠ ${chkN}</span>` : upN ? `<span class="nbadge blue">${upN}</span>` : "";
+    if (k === "ai" && lowAI.length) return `<span class="nbadge ${worstAI >= 95 ? "bad" : "warn"}">${Math.max(0, Math.round((100 - worstAI) * 10) / 10)}%</span>`;
+    if (k === "diag" && badDiag) return `<span class="nbadge warn">${badDiag}</span>`;
+    return "";
+  };
   $("#side").innerHTML = `<a class="brand" href="#home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 22V14M14 22V9M20 22V16M26 22V11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>채널 대시보드</span></a>
-    <nav class="nav">${MENU.map(([k, ic, l]) => `<a href="#${k}" class="${cur === k ? "on" : ""}">${icon(ic)}<span>${l}</span></a>`).join("")}</nav>
-    <div class="foot"><div>${esc(D.updated)} 업데이트<br>10분마다 자동 갱신</div>
+    <nav class="nav">${MENU.map(([k, ic, l]) => `<a href="#${k}" class="${cur === k ? "on" : ""}">${icon(ic)}<span>${l}</span>${badge(k)}</a>`).join("")}</nav>
+    <div class="foot"><div>유튜브 ${CH.length} · 인스타 ${IGOK.length}<br>${esc(D.updated)} 업데이트</div>
       <div class="theme" role="group" aria-label="화면 밝기">${[["auto", "자동"], ["light", "밝게"], ["dark", "어둡게"]].map(([k, l]) => `<button type="button" data-th="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>`;
   $$("[data-th]").forEach(b => b.onclick = () => { store.set("dash-theme", b.dataset.th); applyTheme(); side(cur); });
 }
@@ -600,7 +652,11 @@ function applyTheme() { const t = store.get("dash-theme", "auto"); if (t === "au
 /* ───────── 공용 조각 ───────── */
 const ph = (title, sub, right = "") => `<div class="ph"><div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>${right}</div>`;
 const sec = (title, more = "") => `<div class="sec"><h2>${title}</h2>${more}</div>`;
-const stat = (k, v, s = "", tip = "") => `<div class="card stat"${tip ? ` data-tip="${esc(tip)}"` : ""}><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+const stat = (k, v, s = "", tip = "", href = "") => {
+  const inner = `<div class="k"><span>${k}</span>${href ? '<span class="muted" style="font-size:12px">›</span>' : ""}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}`;
+  return href ? `<a class="card stat" href="${href}"${tip ? ` data-tip="${esc(tip)}"` : ""}>${inner}</a>`
+    : `<div class="card stat"${tip ? ` data-tip="${esc(tip)}"` : ""}>${inner}</div>`;
+};
 const seg = (key, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-${key}="${esc(v)}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
 const bindSeg = (key, fn) => $$(`[data-${key}]`).forEach(b => b.onclick = () => { S[key] = isNaN(+b.dataset[key]) || b.dataset[key] === "" ? b.dataset[key] : +b.dataset[key]; remember(); fn ? fn() : render(); });
 const ALERT_ICO = { surge: "🚀", upload: "🆕", early: "⏱️", goal: "🎉", money: "💰", weekly: "🗓️", topic: "🎯", cadence: "⏰", ai: "🤖" };
@@ -615,28 +671,60 @@ function ytSums() {   // 최근 7일 vs 그 전 7일 조회수(수집 기록 기
   CH.forEach(c => { const v = (ser(c.name) || {}).views || []; a += sum(v.slice(-7)); b += sum(v.slice(-14, -7)); });
   return { a, b };
 }
-function upcoming() {
+function upcoming(ch = null) {
   const now = kstNow();
-  return ((D.schedule && D.schedule.items) || []).filter(x => x.t >= now && x.st !== "확인").sort((a, b) => a.t.localeCompare(b.t));
+  return ((D.schedule && D.schedule.items) || []).filter(x => ((x.t >= now && x.st !== "확인") || x.st === "공개중") && (!ch || x.ch === ch)).sort((a, b) => a.t.localeCompare(b.t));
+}
+function fmtCount(list) {
+  const sh = list.filter(x => x.short || x.kind === "쇼츠").length, lg = list.length - sh;
+  return [sh ? `쇼츠 ${sh}` : "", lg ? `롱폼 ${lg}` : ""].filter(Boolean).join(" · ");
 }
 function ytCard(c) {
   const s = ser(c.name) || {}, sg = s.subs || [];
   const d7 = sg.length >= 8 && sg[sg.length - 1] !== null && sg[sg.length - 8] !== null ? sg[sg.length - 1] - sg[sg.length - 8] : null;
   const v30 = lastN(s.views, 30), v7 = sum(lastN(s.views, 7));
-  return `<a class="card acct" href="#ch/${encodeURIComponent(c.name)}">
-    <div class="who">${avatar(c.thumb)}<div style="min-width:0"><div class="n">${esc(c.name)}</div><div class="h">${esc(c.handle)}</div></div><span class="pill yt" style="margin-left:auto">유튜브</span></div>
+  const col = colorOf(c.name) === "var(--muted)" ? "var(--accent)" : colorOf(c.name);
+  const ups = upcoming(c.name);
+  const cad = ((D.cadence && D.cadence.rows) || []).find(r => r.name === c.name);
+  const last = vidsOf(c.name).filter(v => v.public !== false).sort((a, b) => (b.published + b.hm).localeCompare(a.published + a.hm))[0];
+  const badge = ups.length ? `<span class="pill blue" style="margin-left:auto">예약 ${ups.length}</span>`
+    : cad && cad.late ? `<span class="pill warn" style="margin-left:auto">늦어짐</span>`
+    : `<span class="pill yt" style="margin-left:auto">유튜브</span>`;
+  const foot = ups.length
+    ? `<span>⏳ 다음 ${esc(dayName(ups[0].t.slice(0, 10)))} ${esc(ups[0].t.slice(11))} · ${ups[0].kind === "쇼츠" ? "쇼츠" : "롱폼"}</span><span class="muted">${esc(fmtCount(ups))}</span>`
+    : `<span>최근 공개 ${last ? esc(dayName(last.published)) : "없음"}</span><span class="muted">영상 ${c.shorts_count + c.long_count}개</span>`;
+  return `<a class="card acct" style="--c:${col}" href="#ch/${encodeURIComponent(c.name)}">
+    <div class="who">${avatar(c.thumb)}<div style="min-width:0"><div class="n">${esc(c.name)}</div><div class="h">${esc(c.handle)}</div></div>${badge}</div>
     <div class="meta"><div class="big">${c.hidden ? "비공개" : man(c.subs)}<small>구독자</small></div><div class="ds">오늘 ${delta(c.d_subs)} · 7일 ${delta(d7)}</div></div>
-    <div><div class="sp">${spark(v30, { kind: "bar", w: 260, color: colorOf(c.name) === "var(--muted)" ? "var(--accent)" : colorOf(c.name) })}</div>
-      <div class="cap"><span>일별 조회수 · 30일</span><span>7일 ${man(v7)}회</span></div></div></a>`;
+    <div><div class="sp">${spark(v30, { kind: "bar", w: 260, color: col })}</div>
+      <div class="cap"><span>일별 조회수 · 30일</span><span>7일 ${man(v7)}회</span></div></div>
+    <div class="sfoot">${foot}</div></a>`;
 }
 function igCard(a) {
   const p = a.profile, h = igHist(a).slice(-30).map(x => x[1][0]);
   const reach7 = sum(igDaily(a).slice(-7).map(x => x[1].reach));
-  return `<a class="card acct" href="#ig/${encodeURIComponent(a.user)}">
+  return `<a class="card acct" style="--c:#c0268f" href="#ig/${encodeURIComponent(a.user)}">
     <div class="who">${avatar(p.pic)}<div style="min-width:0"><div class="n">${esc(p.name || p.username)}</div><div class="h">@${esc(p.username)}</div></div><span class="pill ig" style="margin-left:auto">인스타</span></div>
     <div class="meta"><div class="big">${man(p.followers)}<small>팔로워</small></div><div class="ds">오늘 ${delta(igFollowDelta(a, 1))} · 7일 ${delta(igFollowDelta(a, 7))}</div></div>
     <div><div class="sp">${spark(h, { w: 260, color: "#c0268f" })}</div>
       <div class="cap"><span>팔로워 · 30일</span><span>7일 도달 ${man(reach7)}</span></div></div></a>`;
+}
+function groupedUpList(items, { showCh = true } = {}) {
+  if (!items.length) return '<div class="empty">예약된 업로드가 없어요</div>';
+  const today = kstNow().slice(0, 10), groups = [];
+  items.forEach(x => { const d = x.d || x.t.slice(0, 10); let g = groups[groups.length - 1]; if (!g || g.d !== d) groups.push(g = { d, xs: [] }); g.xs.push(x); });
+  return groups.map(g => {
+    const lab = dayHead(g.d);
+    return `<div class="dayhd${g.d === today ? " today" : ""}"><span>${esc(lab)}</span><span>${g.xs.length}개 · ${esc(fmtCount(g.xs))}</span></div>`
+      + g.xs.map(x => {
+        const hm = x.hm || x.t.slice(11), isSh = x.short !== undefined ? x.short : x.kind === "쇼츠";
+        const title = x.title || x.ep || "", url = x.url || (x.id ? `https://studio.youtube.com/video/${x.id}/edit` : "");
+        const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(hm)}</span>
+          <div style="min-width:0"><div class="t">${esc(title)}</div><div class="m">${kindPill(isSh)}${showCh ? ` <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}` : ""}</div></div>
+          <span class="r"><span class="pill ${x.st === "계획" ? "" : "blue"}">${esc(x.st === "계획" ? "계획" : x.st === "공개중" ? "공개 중" : "예약됨")}</span></span>`;
+        return url ? `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
+      }).join("");
+  }).join("");
 }
 function pageHome() {
   const T = D.totals || {}, { a, b } = ytSums();
@@ -645,29 +733,37 @@ function pageHome() {
   const chg = b ? Math.round((a - b) / b * 100) : null;
   const top = (D.videos || []).filter(v => v.gain7).sort((x, y) => y.gain7 - x.gain7).slice(0, 6);
   const reels = IGOK.flatMap(x => (x.media || []).map(m => ({ ...m, user: x.user }))).filter(m => m.views).sort((x, y) => (y.gain || 0) - (x.gain || 0) || y.views - x.views).slice(0, 4);
-  const up = upcoming().slice(0, 7);
+  const allUp = upcoming();
+  const upL = allUp.filter(x => x.kind !== "쇼츠"), upS = allUp.filter(x => x.kind === "쇼츠");
+  const upShown = (S.hup === "long" ? upL : S.hup === "short" ? upS : allUp).slice(0, 24);
   const disc = IG.filter(x => !x.profile);
+  const lowAI = ((D.ai && D.ai.items) || []).filter(i => i.kind === "pct" && !i.short && !i.stale && !i.err && (+i.used || 0) >= 80);
+  const v7Of = c => sum(lastN((ser(c.name) || {}).views, 7));
+  const chList = [...CH];
+  if (S.hchsort === "views7") chList.sort((x, y) => v7Of(y) - v7Of(x));
+  else if (S.hchsort === "subs") chList.sort((x, y) => (y.subs || 0) - (x.subs || 0));
+  else if (S.hchsort === "sched") chList.sort((x, y) => upcoming(y.name).length - upcoming(x.name).length || v7Of(y) - v7Of(x));
   return ph("한눈에", `${esc(D.updated)} 기준 · 유튜브 ${CH.length}개 · 인스타 ${IGOK.length}개`)
   + `<div class="grid g4">
-    ${stat("유튜브 구독자", man(T.subs), `오늘 ${delta(T.d_subs)} · 채널 ${CH.length}개 합계`)}
-    ${stat("인스타 팔로워", IGOK.length ? man(fol) : "-", IGOK.length ? `오늘 ${delta(dfol)} · 계정 ${IGOK.length}개 합계` : "인스타 연결 전")}
-    ${stat("최근 7일 조회수", man(a), chg === null ? "유튜브 전체" : `그 전 7일보다 ${delta(chg, "%")}`, "유튜브 채널 전체, 수집 기록의 날짜별 증가 합계")}
-    ${stat("최근 7일 업로드", up7 + "개", `예약 ${upcoming().length}개 대기`)}
+    ${stat("유튜브 구독자", man(T.subs), `오늘 ${delta(T.d_subs)} · 채널 ${CH.length}개 합계`, "", "#channels")}
+    ${stat("인스타 팔로워", IGOK.length ? man(fol) : "-", IGOK.length ? `오늘 ${delta(dfol)} · 계정 ${IGOK.length}개 합계` : "인스타 연결 전", "", "#channels")}
+    ${stat("최근 7일 조회수", man(a), chg === null ? "유튜브 전체" : `그 전 7일보다 ${delta(chg, "%")}`, "유튜브 채널 전체, 수집 기록의 날짜별 증가 합계", "#analysis/weekly")}
+    ${stat("예약 대기", allUp.length + "개", `${allUp.length ? fmtCount(allUp) + " · " : ""}7일 공개 ${up7}개`, "지금 예약·계획된 영상과 최근 7일 공개 수", "#schedule")}
   </div>`
-  + sec("유튜브", `<a class="more" href="#channels">채널 비교 ›</a>`)
-  + `<div class="grid auto">${CH.map(ytCard).join("")}</div>`
+  + (lowAI.length ? `<a class="aiban" href="#ai"><span>🤖 <b>AI 한도 주의</b> · ${lowAI.map(i => `${esc(i.name)} ${Math.max(0, Math.round((100 - (+i.used || 0)) * 10) / 10)}% 남음`).join(" · ")}</span><span class="more">AI 사용량 ›</span></a>` : "")
+  + sec("유튜브", `<div class="bar-row" style="margin:0">${seg("hchsort", [["default", "기본순"], ["views7", "7일 조회"], ["subs", "구독자"], ["sched", "예약순"]], S.hchsort)}<a class="more" href="#channels">비교표 ›</a></div>`)
+  + `<div class="grid auto">${chList.map(ytCard).join("")}</div>`
+  + `<div class="grid g2" style="margin-top:26px">
+    <div class="card"><div class="card-h"><div><h2>⏳ 다가오는 업로드</h2><div class="hint">총 ${allUp.length}개 대기${allUp.length ? ` · ${fmtCount(allUp)}` : ""} · 누르면 스튜디오</div></div>
+      <div style="display:flex;align-items:center;gap:8px">${seg("hup", [["all", `전체 ${allUp.length}`], ["short", `쇼츠 ${upS.length}`], ["long", `롱폼 ${upL.length}`]], S.hup)}<a class="more muted" href="#schedule" style="font-size:12.5px">일정 ›</a></div></div>
+      <div class="scrollbox sm"><div class="list">${groupedUpList(upShown)}</div></div></div>
+    <div class="card"><div class="card-h"><div><h2>최근 알림</h2><div class="hint">급등 · 24시간 성적 · 새 영상 · 목표</div></div><a class="more muted" href="#analysis/alerts" style="font-size:13px">전체 ›</a></div>
+      <div class="scrollbox sm"><div class="list">${(D.alerts || []).slice(0, 12).map(alertRow).join("") || '<div class="empty">아직 알림이 없어요</div>'}</div></div></div>
+  </div>`
   + diagHome()
   + sec("인스타")
   + (IGOK.length ? `<div class="grid auto">${IGOK.map(igCard).join("")}</div>` : `<div class="card empty">인스타 계정이 아직 연결 전이에요. 연결되면 팔로워 증가·도달·누가 보는지가 여기 나와요.</div>`)
   + (disc.length && IGOK.length ? `<div class="note">연결 확인 필요: ${disc.map(x => "@" + esc(x.user) + " (" + esc(x.err) + ")").join(" · ")}</div>` : "")
-  + `<div class="grid g2" style="margin-top:28px">
-    <div class="card"><div class="card-h"><h2>최근 알림</h2><a class="more muted" href="#analysis/alerts" style="font-size:13px">전체 ›</a></div>
-      <div class="list">${(D.alerts || []).slice(0, 7).map(alertRow).join("") || '<div class="empty">아직 알림이 없어요</div>'}</div></div>
-    <div class="card"><div class="card-h"><h2>다가오는 업로드</h2><a class="more muted" href="#schedule" style="font-size:13px">일정 ›</a></div>
-      <div class="list">${up.map(x => `<div class="item"><span class="ico" style="font-size:12px;font-weight:700;width:52px">${esc(dayName(x.t.slice(0, 10)))}</span>
-        <div style="min-width:0"><div class="t">${esc(x.ep || "")}</div><div class="m"><span class="pill ${x.kind === "쇼츠" ? "sh" : "lf"}">${x.kind === "쇼츠" ? "쇼츠" : "롱폼"}</span> <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)} · ${esc(x.t.slice(11))}</div></div>
-        <span class="r"><span class="pill ${x.st === "예약" ? "blue" : ""}">${esc(x.st === "계획" ? "계획" : "예약됨")}</span></span></div>`).join("") || '<div class="empty">예약된 업로드가 없어요</div>'}</div></div>
-  </div>`
   + sec("이번 주 잘 된 영상", `<a class="more" href="#videos">콘텐츠 전체 ›</a>`)
   + `<div class="card"><div class="list">${top.map(v => vidRow(v, `<b class="up">+${man(v.gain7)}</b><span class="muted" style="font-size:12px">7일 · 총 ${man(v.views)}</span>`)).join("") || '<div class="empty">아직 비교할 기록이 없어요</div>'}</div></div>`
   + (reels.length ? sec("인스타 잘 된 게시물") + `<div class="card"><div class="list">${reels.map(m => `<a class="item" href="${esc(m.url)}" target="_blank" rel="noopener">${thumb(m.thumb, "sq")}<div style="min-width:0"><div class="t">${esc(m.cap || "(설명 없음)")}</div><div class="m">@${esc(m.user)} · ${esc(m.type)} · ${md(m.t)}</div></div><div class="r"><b>${man(m.views)}</b><span class="muted" style="font-size:12px">조회${m.gain ? ` · 어제 +${man(m.gain)}` : ""}</span></div></a>`).join("")}</div></div>` : "");
@@ -675,18 +771,26 @@ function pageHome() {
 
 /* ───────── 2. 채널 목록 ───────── */
 function pageChannels() {
-  const rows = CH.map(c => {
+  const enriched = CH.map(c => {
     const s = ser(c.name) || {}, sg = s.subs || [], A = aud(c.name);
     const d7 = sg.length >= 8 && sg.at(-1) !== null && sg.at(-8) !== null ? sg.at(-1) - sg.at(-8) : null;
-    const last = vidsOf(c.name).sort((x, y) => (y.published + y.hm).localeCompare(x.published + x.hm))[0];
+    const v7 = sum(lastN(s.views, 7));
+    const last = vidsOf(c.name).filter(v => v.public !== false).sort((x, y) => (y.published + y.hm).localeCompare(x.published + x.hm))[0];
     const r28 = A && A.daily ? sum(A.daily.rows.slice(-28).map(r => r[1])) : null;
-    return `<tr class="click" data-go="#ch/${encodeURIComponent(c.name)}"><td><div class="who">${avatar(c.thumb)}<div style="min-width:0"><div class="n">${esc(c.name)}</div><div class="h">${esc(c.handle)}</div></div></div></td>
+    const ups = upcoming(c.name);
+    return { c, s, A, d7, v7, last, r28, ups };
+  });
+  if (S.chsort === "subs") enriched.sort((a, b) => (b.c.subs || 0) - (a.c.subs || 0));
+  else if (S.chsort === "views7") enriched.sort((a, b) => b.v7 - a.v7);
+  else if (S.chsort === "d7") enriched.sort((a, b) => (b.d7 || -1e9) - (a.d7 || -1e9));
+  else if (S.chsort === "sched") enriched.sort((a, b) => b.ups.length - a.ups.length || b.v7 - a.v7);
+  const rows = enriched.map(({ c, A, d7, v7, last, r28, ups }) => `<tr class="click" data-go="#ch/${encodeURIComponent(c.name)}"><td><div class="who">${avatar(c.thumb)}<div style="min-width:0"><div class="n"><span class="dot" style="background:${colorOf(c.name)};margin-right:5px"></span>${esc(c.name)}</div><div class="h">${esc(c.handle)}</div></div></div></td>
       <td><b>${c.hidden ? "비공개" : full(c.subs)}</b><small>${delta(c.d_subs)} 오늘</small></td><td>${delta(d7)}</td>
-      <td>${man(sum(lastN(s.views, 7)))}</td><td class="hide-m">${r28 === null ? '<span class="muted">-</span>' : man(r28)}</td>
+      <td><b>${man(v7)}</b></td><td class="hide-m">${r28 === null ? '<span class="muted">-</span>' : man(r28)}</td>
+      <td class="hide-m">${ups.length ? `<span class="pill blue">예약 ${ups.length}</span><small>${esc(fmtCount(ups))}</small>` : '<span class="muted">-</span>'}</td>
       <td class="hide-m">${c.shorts_count + c.long_count}<small>쇼츠 ${c.shorts_count} · 본편 ${c.long_count}</small></td>
       <td class="hide-m">${last ? dayName(last.published) : "-"}</td>
-      <td class="hide-m">${A ? '<span class="pill good">연결됨</span>' : '<span class="pill" data-tip="채널 주인 계정으로 한 번 허용하면 나이·성별·유입 경로가 나와요">연결 전</span>'}</td></tr>`;
-  }).join("");
+      <td class="hide-m">${A ? '<span class="pill good">연결됨</span>' : '<span class="pill" data-tip="채널 주인 계정으로 한 번 허용하면 나이·성별·유입 경로가 나와요">연결 전</span>'}</td></tr>`).join("");
   const igrows = IG.map(a => {
     if (!a.profile) return `<tr><td>@${esc(a.user)}</td><td colspan="6" class="muted" style="text-align:left">${esc(a.err)}</td></tr>`;
     const d = igDaily(a).slice(-28), p = a.profile;
@@ -695,8 +799,8 @@ function pageChannels() {
       <td>${man(sum(d.slice(-7).map(x => x[1].reach)))}</td><td class="hide-m">${man(sum(d.map(x => x[1].views)))}</td><td class="hide-m">${p.media}</td>
       <td class="hide-m">${a.demo && a.demo.follower ? '<span class="pill good">있음</span>' : '<span class="pill" data-tip="팔로워 100명이 넘으면 메타가 알려줘요">100명 전</span>'}</td></tr>`;
   }).join("");
-  return ph("채널", "누르면 그 채널의 성장·누가 보는지·영상 성적을 자세히 봐요")
-  + `<div class="card"><div class="card-h"><h2>유튜브</h2></div><div class="tblwrap"><table class="tbl"><thead><tr><th>채널</th><th>구독자</th><th>7일 구독</th><th>7일 조회</th><th class="hide-m">28일 조회(분석)</th><th class="hide-m">영상</th><th class="hide-m">마지막 업로드</th><th class="hide-m">시청자 분석</th></tr></thead><tbody>${rows}</tbody></table></div></div>`
+  return ph("채널", `유튜브 ${CH.length}개 · 인스타 ${IGOK.length}개 · 누르면 상세 분석으로 이동`)
+  + `<div class="card"><div class="card-h"><h2>유튜브</h2>${seg("chsort", [["default", "기본순"], ["views7", "7일 조회"], ["subs", "구독자"], ["d7", "7일 구독"], ["sched", "예약순"]], S.chsort)}</div><div class="tblwrap"><table class="tbl"><thead><tr><th>채널</th><th>구독자</th><th>7일 구독</th><th>7일 조회</th><th class="hide-m">28일 조회(분석)</th><th class="hide-m">예약 대기</th><th class="hide-m">영상</th><th class="hide-m">마지막 업로드</th><th class="hide-m">시청자 분석</th></tr></thead><tbody>${rows}</tbody></table></div></div>`
   + `<div class="card" style="margin-top:14px"><div class="card-h"><h2>인스타</h2></div>${IG.length ? `<div class="tblwrap"><table class="tbl"><thead><tr><th>계정</th><th>팔로워</th><th>7일 팔로워</th><th>7일 도달</th><th class="hide-m">28일 조회</th><th class="hide-m">게시물</th><th class="hide-m">팔로워 분석</th></tr></thead><tbody>${igrows}</tbody></table></div>` : '<div class="empty">인스타 계정이 아직 연결 전이에요</div>'}</div>`;
 }
 
@@ -824,10 +928,12 @@ function pageChannel(name) {
     stat("7일 조회수", man(sum(lastN(s.views, 7))), `쇼츠 ${man(sum(lastN(s.shorts, 7)))} · 본편 ${man(sum(lastN(s.long, 7)))}`),
     stat("광고 수익 조건", ad ? (ad.done ? "달성" : pctf(ad.overall)) : "-", `<a href="#money/ads/${encodeURIComponent(c.name)}" style="color:var(--accent)">남은 조건 보기 ›</a>`),
   ];
+  const chUps = upcoming(c.name);
   return `<a class="back" href="#channels">← 채널</a>
   <div class="chead">${avatar(c.thumb, "lg")}<div><div class="n">${esc(c.name)}</div><div class="h">${esc(c.handle)} · 영상 ${c.shorts_count + c.long_count}개(쇼츠 ${c.shorts_count} · 본편 ${c.long_count})</div></div>
     <div class="links"><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">유튜브 ↗</a><a class="btn" href="https://studio.youtube.com/channel/${esc(c.id)}/analytics" target="_blank" rel="noopener">스튜디오 ↗</a></div></div>
   <div class="grid g4">${tiles.join("")}</div>
+  ${chUps.length ? sec(`다가오는 예약 (${chUps.length}개 · ${fmtCount(chUps)})`, `<a class="more" href="#schedule" data-jumpsch="${esc(c.name)}">업로드 일정에서 보기 ›</a>`) + `<div class="card"><div class="scrollbox sm"><div class="list">${groupedUpList(chUps, { showCh: false })}</div></div></div>` : ""}
   ${D.reach && D.reach.channels && D.reach.channels[c.name] ? sec("왜 안 뜨나", `<a class="more" href="#diag">노출 진단 전체 ›</a>`) + diagCard(c.name, D.reach.channels[c.name]) : ""}
   ${sec("성장")}${growthYT(c, A)}
   ${sec("누가 보나", A ? `<span class="more">${esc(String(D.audience.at || "").slice(5, 16).replace("T", " "))} 기준 · 6시간마다</span>` : "")}${audienceYT(c, A)}
@@ -1128,10 +1234,10 @@ const SCLS = { 공개: "pub", 공개중: "rsv", 예약: "rsv", 계획: "plan", �
 const SRANK = { 공개: 0, 공개중: 1, 예약: 1, 계획: 2, 확인: 3 };
 let schMon = null, schDay = null;
 const cvar = ch => `--c:${colorOf(ch) === "var(--muted)" ? "var(--ink-2)" : colorOf(ch)}`;
-function schItems() {
+function schItems(ignoreType = false) {
   const pub = (D.videos || []).filter(v => v.published && v.public !== false).map(v => ({ ch: v.ch, d: v.published, hm: v.hm || "", st: "공개", short: v.short, title: v.title, url: v.url, views: v.views, thumb: v.thumb }));
   const rest = ((D.schedule && D.schedule.items) || []).map(x => ({ ch: x.ch, d: x.t.slice(0, 10), hm: x.t.slice(11), st: x.st, short: x.kind === "쇼츠", title: x.ep, url: x.id ? `https://studio.youtube.com/video/${x.id}/edit` : "" }));
-  return pub.concat(rest).filter(x => S.stype === "all" || (S.stype === "short") === !!x.short).sort((a, b) => (a.d + a.hm).localeCompare(b.d + b.hm));
+  return pub.concat(rest).filter(x => ignoreType || S.stype === "all" || (S.stype === "short") === !!x.short).sort((a, b) => (a.d + a.hm).localeCompare(b.d + b.hm));
 }
 const kindPill = short => `<span class="pill ${short ? "sh" : "lf"}">${short ? "쇼츠" : "롱폼"}</span>`;
 function schStrip(all) {
@@ -1139,17 +1245,18 @@ function schStrip(all) {
   const cad = Object.fromEntries(((D.cadence && D.cadence.rows) || []).map(r => [r.name, r]));
   const rows = CH.map(c => { const mine = all.filter(x => x.ch === c.name), ahead = mine.filter(x => x.st === "예약" || x.st === "공개중" || x.st === "계획");
     return { c, mine, ahead, booked: ahead.filter(x => x.st !== "계획"), last: mine.filter(x => x.st === "공개").pop(), chk: mine.filter(x => x.st === "확인").length, r: cad[c.name] }; });
-  const tier = x => x.ahead.length || x.chk ? 0 : x.mine.some(v => v.d >= days[0]) ? 1 : 2;
-  rows.sort((a, b) => tier(a) - tier(b));
+  const tier = x => x.c.name === S.sch ? -1 : x.ahead.length || x.chk ? 0 : x.mine.some(v => v.d >= days[0]) ? 1 : 2;
+  rows.sort((a, b) => tier(a) - tier(b) || b.booked.length - a.booked.length);
   const at = x => `${dayName(x.d)} ${x.hm}`;
-  return `<div class="card"><div class="striphd">${days.map(d => `<span class="${d === today ? "today" : ""}">${d === today ? "오늘" : +d.slice(8)}</span>`).join("")}</div>
+  return `<div class="card"><div class="striphd">${days.map(d => `<span class="${d === today ? "today" : ""}">${d === today ? "오늘" : `${+d.slice(8)}(${wday(d)})`}</span>`).join("")}</div>
   ${rows.map(x => {
     const cell = d => { const xs = x.mine.filter(v => v.d === d), st = xs.reduce((m, v) => SRANK[v.st] > SRANK[m] ? v.st : m, "공개");
-      return `<i class="${xs.length ? SCLS[st] : ""}${d === today ? " today" : ""}" style="${cvar(x.c.name)}" data-tip="${esc(`<b>${esc(x.c.name)} · ${dayName(d)}</b>${xs.map(v => `<div>${esc(v.hm)} ${v.short ? "쇼츠" : "롱폼"} ${SST[v.st]} · ${esc(String(v.title).slice(0, 30))}</div>`).join("") || "<div>없음</div>"}`)}">${xs.length || ""}</i>`; };
+      return `<i class="${xs.length ? SCLS[st] : ""}${d === today ? " today" : ""}" style="${cvar(x.c.name)}" data-sd="${d}" data-sc="${esc(x.c.name)}" data-tip="${esc(`<b>${esc(x.c.name)} · ${dayName(d)}</b>${xs.map(v => `<div>${esc(v.hm)} ${v.short ? "쇼츠" : "롱폼"} ${SST[v.st]} · ${esc(String(v.title).slice(0, 34))}</div>`).join("") || "<div>없음</div>"}`)}">${xs.length || ""}</i>`; };
     const b = x.booked, plans = x.ahead.length - b.length, nx = x.ahead[0], r = x.r;
-    const sm = b.length ? `<span class="pill good">✓ ${esc(at(b[b.length - 1]))}까지 ${b.length}개 예약</span>` : plans ? `<span class="pill">계획 ${plans}개 · 아직 안 올림</span>` : `<span class="pill ${r && r.late ? "bad" : ""}">예약 없음${r && r.late ? " · 늦어짐" : ""}</span>`;
-    const sub = [nx ? `다음 ${at(nx)} ${nx.title}` : "", x.last ? `최근 공개 ${at(x.last)}` : "공개 영상 없음", r && r.target ? `평소 ${r.target}일마다` : ""].filter(Boolean).join(" · ");
-    return `<div class="srow"><div class="top"><span><span class="dot" style="background:${colorOf(x.c.name)}"></span> ${esc(x.c.name)}</span><span>${sm}${x.chk ? ` <span class="pill bad">⚠ ${x.chk}</span>` : ""}</span></div><div class="sub">${esc(sub)}</div><div class="strip">${days.map(cell).join("")}</div></div>`;
+    const fc = b.length ? fmtCount(b) : "";
+    const sm = b.length ? `<span class="pill good">✓ ${esc(at(b[b.length - 1]))}까지 ${b.length}개 예약${fc ? ` (${esc(fc)})` : ""}</span>` : plans ? `<span class="pill">계획 ${plans}개 · 아직 안 올림</span>` : `<span class="pill ${r && r.late ? "bad" : ""}">예약 없음${r && r.late ? " · 늦어짐" : ""}</span>`;
+    const sub = [nx ? `다음 ${at(nx)} [${nx.short ? "쇼츠" : "롱폼"}] ${nx.title}` : "", x.last ? `최근 공개 ${at(x.last)}` : "공개 영상 없음", r && r.target ? `평소 ${r.target}일마다` : ""].filter(Boolean).join(" · ");
+    return `<div class="srow${x.c.name === S.sch ? " on" : ""}"><div class="top"><div style="display:flex;align-items:center;gap:8px"><button type="button" class="chbtn" data-sch="${esc(x.c.name === S.sch ? "all" : x.c.name)}"><span class="dot" style="background:${colorOf(x.c.name)}"></span>${esc(x.c.name)}</button><a class="muted" style="font-size:11.5px;font-weight:500" href="#ch/${encodeURIComponent(x.c.name)}">채널 ›</a></div><span>${sm}${x.chk ? ` <span class="pill bad">⚠ ${x.chk}</span>` : ""}</span></div><div class="sub">${esc(sub)}</div><div class="strip">${days.map(cell).join("")}</div></div>`;
   }).join("")}</div>`;
 }
 function schCal(all) {
@@ -1159,59 +1266,106 @@ function schCal(all) {
   let cells = '<span></span>'.repeat(lead);
   for (let k = 1; k <= n; k++) {
     const d = `${mon}-${String(k).padStart(2, "0")}`, by = {};
-    xs.filter(x => x.d === d).forEach(x => { const b = by[x.ch] || (by[x.ch] = [0, "공개"]); b[0]++; if (SRANK[x.st] > SRANK[b[1]]) b[1] = x.st; });
-    cells += `<button type="button" class="${d < today ? "past" : ""}${d === today ? " today" : ""}${d === schDay ? " sel" : ""}" data-d="${d}"><span class="dn">${k}</span><span class="pips">${Object.entries(by).map(([ch, [cn, st]]) => `<b class="${SCLS[st]}" style="${cvar(ch)}" data-tip="${esc(`<b>${esc(ch)}</b><div>${cn}개 · ${SST[st]}</div>`)}">${cn}</b>`).join("")}</span></button>`;
+    xs.filter(x => x.d === d).forEach(x => { const b = by[x.ch] || (by[x.ch] = { n: 0, st: "공개", list: [] }); b.n++; b.list.push(x); if (SRANK[x.st] > SRANK[b.st]) b.st = x.st; });
+    cells += `<button type="button" class="${d < today ? "past" : ""}${d === today ? " today" : ""}${d === schDay ? " sel" : ""}" data-d="${d}"><span class="dn">${k}</span><span class="pips">${Object.entries(by).map(([ch, b]) => `<b class="${SCLS[b.st]}" style="${cvar(ch)}" data-tip="${esc(`<b>${esc(ch)} · ${b.n}개</b>${b.list.slice(0, 5).map(v => `<div>${esc(v.hm)} ${v.short ? "쇼츠" : "롱폼"} · ${esc(String(v.title).slice(0, 26))}</div>`).join("")}${b.list.length > 5 ? `<div class="muted">외 ${b.list.length - 5}개</div>` : ""}`)}">${b.n}</b>`).join("")}</span></button>`;
   }
-  return `<div class="card"><div class="calnav"><button type="button" data-m="-1" aria-label="이전 달">‹</button><b>${y}년 ${m}월</b><button type="button" data-m="1" aria-label="다음 달">›</button></div>
+  const notToday = mon !== today.slice(0, 7) || schDay !== today;
+  return `<div class="card"><div class="calnav"><button type="button" data-m="-1" aria-label="이전 달">‹</button><b>${y}년 ${m}월</b><button type="button" data-m="1" aria-label="다음 달">›</button>${notToday ? '<button type="button" data-m="0" style="margin-left:6px">오늘</button>' : ""}</div>
     <div class="cal">${[...WDAY].map(w => `<span class="wd">${w}</span>`).join("")}${cells}</div>
-    <div class="lg2"><span><i style="background:var(--ink-2)"></i>공개됨</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink-2)"></i>예약됨</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--line-2)"></i>계획(아직 안 올림)</span><span><i style="background:var(--warn-soft)"></i>확인 필요</span></div></div>`;
+    <div class="lg2"><span><i style="background:var(--ink-2)"></i>공개됨</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink-2)"></i>예약됨</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--line-2)"></i>계획</span><span><i style="background:var(--warn-soft)"></i>확인 필요</span></div></div>`;
 }
 function schList(all) {
   const d = schDay, xs = all.filter(x => x.d === d && (S.sch === "all" || x.ch === S.sch));
-  return `${sec(`${dayName(d)} · ${+d.slice(5, 7)}월 ${+d.slice(8)}일(${wday(d)}) <span class="muted" style="font-weight:500;font-size:13px">${xs.length}개</span>`)}<div class="card"><div class="list">${xs.map(x => {
-    const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(x.hm)}</span><div style="min-width:0"><div class="t">${esc(x.title)}</div><div class="m">${kindPill(x.short)} <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}</div></div><span class="r"><span class="pill ${x.st === "공개" ? "good" : x.st === "확인" ? "bad" : x.st === "계획" ? "" : "blue"}">${SST[x.st]}</span></span>`;
-    return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
-  }).join("") || '<div class="empty">이날은 공개된 영상도 예약도 없어요</div>'}</div></div>`;
+  const fc = xs.length ? ` · ${fmtCount(xs)}` : "";
+  return `<div class="card"><div class="card-h"><div><h2>${esc(dayName(d))} · ${+d.slice(5, 7)}월 ${+d.slice(8)}일(${wday(d)})</h2><div class="hint">${xs.length}개${esc(fc)}${S.sch !== "all" ? ` · ${esc(S.sch)}` : ""}</div></div></div>
+    <div class="scrollbox"><div class="list">${xs.map(x => {
+      const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(x.hm)}</span><div style="min-width:0"><div class="t">${esc(x.title)}</div><div class="m">${kindPill(x.short)} <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}${x.views != null ? ` · 조회 ${man(x.views)}` : ""}</div></div><span class="r"><span class="pill ${x.st === "공개" ? "good" : x.st === "확인" ? "bad" : x.st === "계획" ? "" : "blue"}">${SST[x.st]}</span></span>`;
+      return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
+    }).join("") || '<div class="empty">이날은 공개된 영상도 예약도 없어요</div>'}</div></div></div>`;
 }
-function schRecent(all) {   // 10-22 사용자 "예약된건만 보이지말고 업로드된것도 알려줘": 올라간 것(최근 3일) · 앞으로 올라갈 것을 나란히
-  const now = kstNow(), today = now.slice(0, 10), from = addDay(today, -2);
-  const done = all.filter(x => x.st === "공개" && x.d >= from).sort((a, b) => (b.d + b.hm).localeCompare(a.d + a.hm));
-  const next = all.filter(x => x.st !== "공개" && x.st !== "확인" && (x.d + " " + x.hm) >= now).slice(0, 14);
-  const chk = all.filter(x => x.st === "확인" && x.d >= addDay(today, -7));
-  const row = (x, right) => { const inner = `<span class="ico" style="width:58px;font-size:11.5px;font-weight:700;line-height:1.25;text-align:center">${esc(dayName(x.d))}<br>${esc(x.hm)}</span>
-    <div style="min-width:0"><div class="t">${esc(x.title)}</div><div class="m">${kindPill(x.short)} <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}</div></div><span class="r">${right}</span>`;
-    return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`; };
-  const byCh = CH.map(c => [c.name, done.filter(x => x.ch === c.name).length]);
+function schRecent(all) {   // 10-22 + 12-04: 선택한 채널·형식에 맞춰 최근 공개(3일/7일)와 앞으로 올라갈 전체 일정을 날짜별로 나란히
+  const now = kstNow(), today = now.slice(0, 10), win = +S.schdays === 7 ? 7 : 3, from = addDay(today, -(win - 1));
+  const scoped = all.filter(x => S.sch === "all" || x.ch === S.sch);
+  const done = scoped.filter(x => x.st === "공개" && x.d >= from).sort((a, b) => (b.d + b.hm).localeCompare(a.d + a.hm));
+  const next = scoped.filter(x => x.st === "공개중" || (x.st !== "공개" && x.st !== "확인" && (x.d + " " + x.hm) >= now));
+  const chk = scoped.filter(x => x.st === "확인" && x.d >= addDay(today, -7));
+  const doneGroups = [];
+  done.forEach(x => { let g = doneGroups[doneGroups.length - 1]; if (!g || g.d !== x.d) doneGroups.push(g = { d: x.d, xs: [] }); g.xs.push(x); });
+  const doneHtml = doneGroups.map(g => `<div class="dayhd${g.d === today ? " today" : ""}"><span>${esc(dayHead(g.d))}</span><span>${g.xs.length}개 · ${esc(fmtCount(g.xs))}</span></div>`
+    + g.xs.map(x => {
+      const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(x.hm)}</span>
+        <div style="min-width:0"><div class="t">${esc(x.title)}</div><div class="m">${kindPill(x.short)} <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}</div></div>
+        <span class="r"><b>${man(x.views)}</b><span class="muted" style="font-size:12px">조회</span></span>`;
+      return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
+    }).join("")).join("");
+  const byCh = S.sch === "all" ? CH.map(c => [c.name, done.filter(x => x.ch === c.name).length]).filter(([, k]) => k > 0) : [];
   return `<div class="grid g2">
-    <div class="card"><div class="card-h"><div><h2>✅ 올라간 영상</h2><div class="hint">오늘·어제·그제 공개 ${done.length}개 — 쇼츠 ${done.filter(x => x.short).length} · 롱폼 ${done.filter(x => !x.short).length} · 누르면 유튜브</div></div></div>
-      <div class="chips" style="gap:4px;margin-bottom:6px">${byCh.map(([n, k]) => `<span class="pill ${k ? "good" : ""}"><span class="dot" style="background:${colorOf(n)}"></span> ${esc(n)} ${k}</span>`).join("")}</div>
-      <div class="list">${done.map(x => row(x, `<b>${man(x.views)}</b><span class="muted" style="font-size:12px">조회</span>`)).join("") || '<div class="empty">최근 3일 동안 공개된 영상이 없어요</div>'}</div></div>
-    <div class="card"><div class="card-h"><div><h2>⏳ 앞으로 올라갈 영상</h2><div class="hint">예약·계획 ${next.length}개 — 쇼츠 ${next.filter(x => x.short).length} · 롱폼 ${next.filter(x => !x.short).length}</div></div></div>
-      <div class="list">${next.map(x => row(x, `<span class="pill ${x.st === "계획" ? "" : "blue"}">${SST[x.st]}</span>`)).join("") || '<div class="empty">예약된 업로드가 없어요</div>'}</div>
-      ${chk.length ? `<div class="warnbox">⚠ 공개 시각이 지났는데 유튜브에서 공개로 안 보이는 것 ${chk.length}개 — 비공개로 남았거나 예약을 바꿨는지 확인하세요<div style="margin-top:6px">${chk.map(x => `<div>· ${esc(x.ch)} ${esc(dayName(x.d))} ${esc(x.hm)} ${x.short ? "쇼츠" : "롱폼"} ${esc(x.title)}</div>`).join("")}</div></div>` : ""}</div>
+    <div class="card"><div class="card-h"><div><h2>✅ 올라간 영상</h2><div class="hint">최근 ${win}일 공개 ${done.length}개${done.length ? ` · ${fmtCount(done)}` : ""} · 누르면 유튜브</div></div>
+      ${seg("schdays", [[3, "3일"], [7, "7일"]], win)}</div>
+      ${byCh.length ? `<div class="chips" style="gap:4px;margin-bottom:8px">${byCh.map(([n, k]) => `<button type="button" class="pill good" style="border:0" data-sch="${esc(n)}"><span class="dot" style="background:${colorOf(n)}"></span>${esc(n)} ${k}</button>`).join("")}</div>` : ""}
+      <div class="scrollbox"><div class="list">${doneHtml || `<div class="empty">최근 ${win}일 동안 공개된 영상이 없어요</div>`}</div></div></div>
+    <div class="card"><div class="card-h"><div><h2>⏳ 앞으로 올라갈 영상</h2><div class="hint">예약·계획 ${next.length}개${next.length ? ` · ${fmtCount(next)}` : ""} · 누르면 스튜디오</div></div></div>
+      ${chk.length ? `<div class="warnbox" style="margin-top:0">⚠ 공개 시각이 지났는데 유튜브에서 안 보이는 것 ${chk.length}개<div style="margin-top:4px">${chk.map(x => `<div>· ${esc(x.ch)} ${esc(dayName(x.d))} ${esc(x.hm)} ${x.short ? "쇼츠" : "롱폼"} ${esc(x.title)}</div>`).join("")}</div></div>` : ""}
+      <div class="scrollbox"><div class="list">${groupedUpList(next, { showCh: S.sch === "all" })}</div></div></div>
   </div>`;
 }
 function pageSchedule() {
-  const all = schItems(), S0 = D.schedule || {};
-  if (!schDay) schDay = kstNow().slice(0, 10);
+  const allRaw = schItems(true), all = schItems(false), S0 = D.schedule || {};
+  const now = kstNow(), today = now.slice(0, 10);
+  if (!schDay) schDay = today;
   if (S.sch !== "all" && !CH.some(c => c.name === S.sch)) S.sch = "all";
-  return ph("업로드 일정", `올라간 영상과 예약된 영상을 채널마다 한눈에${S0.at ? ` · 예약 기록 ${esc(S0.at.slice(5))} 기준` : ""}`)
-  + `<div class="bar-row">${seg("stype", [["all", "전체"], ["short", "쇼츠만"], ["long", "롱폼만"]], S.stype)}<span class="muted" style="font-size:12.5px">고르면 아래 목록·채널별 칸·달력이 모두 그 종류만 보여요</span></div>`
+  const isAhead = x => x.st === "공개중" || (x.st !== "공개" && x.st !== "확인" && (x.d + " " + x.hm) >= now);
+  const upAllRaw = allRaw.filter(x => isAhead(x) && (S.sch === "all" || x.ch === S.sch));
+  const scoped = all.filter(x => S.sch === "all" || x.ch === S.sch);
+  const upScoped = scoped.filter(isAhead);
+  const upToday = upScoped.filter(x => x.d === today);
+  const win = +S.schdays === 7 ? 7 : 3, doneRecent = scoped.filter(x => x.st === "공개" && x.d >= addDay(today, -(win - 1)));
+  const chkScoped = scoped.filter(x => x.st === "확인" && x.d >= addDay(today, -7));
+  const noBookCh = CH.filter(c => !all.some(x => x.ch === c.name && isAhead(x)));
+  const upCntCh = name => all.filter(x => x.ch === name && isAhead(x)).length;
+  const totalUp = all.filter(isAhead).length;
+  const filtHint = S.sch !== "all" || S.stype !== "all" ? `<button type="button" class="btn" id="schreset" style="padding:4px 10px;font-size:12px">필터 초기화</button>` : "";
+  const lastPub = scoped.filter(x => x.st === "공개").pop();
+  const kpi4 = chkScoped.length
+    ? stat("⚠ 확인 필요", `<span class="down">${chkScoped.length}개</span>`, "공개 시각 지남 · 스튜디오 확인")
+    : S.sch !== "all"
+      ? stat(`${esc(S.sch)} 최근 공개`, lastPub ? esc(dayName(lastPub.d)) : "없음", lastPub ? `${esc(lastPub.hm)} · ${lastPub.short ? "쇼츠" : "롱폼"}` : "공개 영상 없음")
+      : stat("예약 없는 채널", noBookCh.length + "곳", noBookCh.length ? noBookCh.slice(0, 3).map(c => esc(c.name)).join(", ") + (noBookCh.length > 3 ? ` 외 ${noBookCh.length - 3}` : "") : "전 채널 예약 완료!", noBookCh.length ? `<b>예약 없는 채널</b><div>${noBookCh.map(c => esc(c.name)).join(" · ")}</div>` : "");
+  return ph("업로드 일정", `올라간 영상과 예약된 영상을 채널·형식별로 한눈에${S0.at ? ` · 기록 ${esc(S0.at.slice(5))} 기준` : ""}`, filtHint)
+  + `<div class="card schbar"><div class="top">${seg("stype", [["all", `전체 (${upAllRaw.length})`], ["short", `쇼츠만 (${upAllRaw.filter(x => x.short).length})`], ["long", `롱폼만 (${upAllRaw.filter(x => !x.short).length})`]], S.stype)}<span class="muted" style="font-size:12px">아래 요약·목록·14일 표·달력에 모두 바로 반영돼요</span></div>
+    <div class="chips"><button type="button" class="chip ${S.sch === "all" ? "on" : ""}" data-sch="all">전체 채널 <span class="n">${totalUp}</span></button>${CH.map(c => { const n = upCntCh(c.name); return `<button type="button" class="chip ${S.sch === c.name ? "on" : ""}" data-sch="${esc(c.name)}"><span class="dot" style="background:${colorOf(c.name)}"></span>${esc(c.name)}${n ? ` <span class="n">${n}</span>` : ""}</button>`; }).join("")}</div></div>`
+  + `<div class="grid g4" style="margin-bottom:14px">
+    ${stat("오늘 남은 예약", upToday.length + "개", upToday.length ? `다음 ${esc(upToday[0].hm)} · ${esc(fmtCount(upToday))}` : "오늘 남은 예약 없음")}
+    ${stat("앞으로 예약·계획", upScoped.length + "개", upScoped.length ? `${esc(fmtCount(upScoped))} · ${esc(dayName(upScoped[upScoped.length - 1].d))}까지` : "예약된 영상 없음")}
+    ${stat(`최근 ${win}일 공개`, doneRecent.length + "개", doneRecent.length ? esc(fmtCount(doneRecent)) : "최근 공개 없음")}
+    ${kpi4}
+  </div>`
   + schRecent(all)
-  + sec("채널별 · 지난 6일 ~ 앞으로 7일", '<span class="more">칠한 칸 = 공개됨 · 테두리 = 예약됨 · 빗금 = 계획만 · 숫자 = 그날 개수</span>') + schStrip(all)
-  + sec("달력") + `<div class="chips" style="margin-bottom:10px">${["all", ...CH.map(c => c.name)].map(k => `<button type="button" class="chip ${S.sch === k ? "on" : ""}" data-sch="${esc(k)}">${k === "all" ? "전체" : `<span class="dot" style="background:${colorOf(k)}"></span>${esc(k)}`}</button>`).join("")}</div>
-  <div id="schcal">${schCal(all)}</div><div id="schlist">${schList(all)}</div>
-  <div class="note">예약 영상은 공개 전이라 유튜브 데이터에 안 보여서 각 편 폴더의 업로드 기록에서 읽어요. 예약 줄을 누르면 스튜디오 편집 화면이 열려요.</div>`;
+  + sec("채널별 · 지난 6일 ~ 앞으로 7일", '<span class="more">채널명 누르면 필터 · 칸 누르면 날짜로 이동</span>') + schStrip(all)
+  + sec("월간 달력", S.sch !== "all" ? `<span class="more">${esc(S.sch)}만 표시 중</span>` : '<span class="more">날짜를 누르면 오른쪽에 상세가 나와요</span>')
+  + `<div class="calwrap"><div id="schcal">${schCal(all)}</div><div id="schlist">${schList(all)}</div></div>`
+  + `<div class="note">예약 영상은 유튜브 스튜디오 연동 채널은 API에서 직접, 미연동 채널(피치리포트·스튜디오K 등)은 폴더의 업로드 기록에서 읽어요. 예약 줄을 누르면 스튜디오 편집 화면이 열려요.</div>`;
 }
 function afterSchedule() {
-  const all = schItems();
-  const bind = () => {
-    $$("#schcal [data-d]").forEach(b => b.onclick = () => { schDay = b.dataset.d; redraw(); });
-    $$("#schcal [data-m]").forEach(b => b.onclick = () => { const [y, m] = (schMon || kstNow().slice(0, 7)).split("-").map(Number); schMon = new Date(Date.UTC(y, m - 1 + +b.dataset.m, 1)).toISOString().slice(0, 7); redraw(); });
+  const all = schItems(false), today = kstNow().slice(0, 10);
+  const bindCal = () => {
+    $$("#schcal [data-d]").forEach(b => b.onclick = () => { schDay = b.dataset.d; redrawCal(); });
+    $$("#schcal [data-m]").forEach(b => b.onclick = () => {
+      if (+b.dataset.m === 0) { schMon = today.slice(0, 7); schDay = today; }
+      else { const [y, m] = (schMon || today.slice(0, 7)).split("-").map(Number); schMon = new Date(Date.UTC(y, m - 1 + +b.dataset.m, 1)).toISOString().slice(0, 7); }
+      redrawCal();
+    });
   };
-  const redraw = () => { $("#schcal").innerHTML = schCal(all); $("#schlist").innerHTML = schList(all); bind(); };
-  $$("[data-sch]").forEach(b => b.onclick = () => { S.sch = b.dataset.sch; remember(); $$("[data-sch]").forEach(x => x.classList.toggle("on", x === b)); redraw(); });
-  bind();
+  const redrawCal = () => { $("#schcal").innerHTML = schCal(all); $("#schlist").innerHTML = schList(all); bindCal(); };
+  $$("[data-sch]").forEach(b => b.onclick = () => { S.sch = b.dataset.sch; remember(); render(); });
+  $$("[data-sd]").forEach(el => el.onclick = () => {
+    schDay = el.dataset.sd; schMon = schDay.slice(0, 7);
+    if (S.sch !== "all" && el.dataset.sc && S.sch !== el.dataset.sc) { S.sch = el.dataset.sc; remember(); render(); }
+    else redrawCal();
+    const t = $("#schcal"); if (t) t.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  const rst = $("#schreset"); if (rst) rst.onclick = () => { S.sch = "all"; S.stype = "all"; remember(); render(); };
+  bindCal();
 }
 
 /* ───────── 9. 발굴 ───────── */
@@ -1340,7 +1494,8 @@ function render() {
   $("#main").innerHTML = html;
   document.title = (page === "ch" ? a + " · " : page === "ig" ? "@" + a + " · " : "") + "채널 대시보드";
   mountCharts();
-  ["grow", "gper", "igrow", "chv", "vplat", "vtype", "vper", "tf", "tsort", "htype", "hsort", "hkind", "hage", "hbase", "csort", "atype", "stype", "dtype", "dper", "dsort"].forEach(k => bindSeg(k));
+  ["grow", "gper", "igrow", "chv", "vplat", "vtype", "vper", "tf", "tsort", "htype", "hsort", "hkind", "hage", "hbase", "csort", "atype", "stype", "schdays", "hchsort", "hup", "chsort", "dtype", "dper", "dsort"].forEach(k => bindSeg(k));
+  $$("[data-jumpsch]").forEach(a => a.onclick = () => { S.sch = a.dataset.jumpsch; S.stype = "all"; remember(); });
   const vch = $("#vch"); if (vch) vch.onchange = () => { S.vch = vch.value; remember(); render(); };
   const vs = $("#vsort"); if (vs) vs.onchange = () => { S.vsort = vs.value; remember(); render(); };
   $$("tr[data-go]").forEach(r => r.onclick = () => { location.hash = r.dataset.go; });

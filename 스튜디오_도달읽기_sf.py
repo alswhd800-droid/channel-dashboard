@@ -41,14 +41,15 @@ HOME_HANDLE = '@논스킵'
 # 채널ID: (이름, channel_switcher 핸들) — 핸들이 None 이면 이 사파리 계정의 전환 목록에 없음
 CHANNELS = {
     'UCvv5gDOhB164Ao_IB2zC0nA': ('거대한비밀', '@거대한비밀'),
-    'UCTW1Dy2mEpRWAdZ12qVVL8A': ('논스킵', '@논스킵'),
     'UCiQOGLTz89s8ZhWGxMp1JfA': ('널포인트', '@nullpoint_kr'),
-    'UC0N5pdcVXvvZ9fVqTiRKXSA': ('밑바닥부터', '@mitbadakbuteo'),
+    'UC0N5pdcVXvvZ9fVqTiRKXSA': ('더그아웃 리포트', '@dugoutreport_kr'),
+    'UCycc1xkob7ZPZznuOGK19Eg': ('피치리포트', '@pitchreport_kr'),
     'UCrjSI-EYrWrxNUOEo06tS0w': ('몸리학', '@momrihak'),
-    'UC4SccKanDerMZK3CtBZjVnQ': ('사각지대', '@blindspot_docu'),
-    'UCAy5fJTHLrG8WatQqUcJS0g': ('새벽서랍', '@새벽서랍dawn'),
+    'UCXXfn98R1HsOQDEa1aHAmPg': ('스튜디오K', '@studiok_tv'),
+    'UCAy5fJTHLrG8WatQqUcJS0g': ('겜판독기', '@gamepandok'),
     'UCbVskN7P3vwHhL2UNrfzB6A': ('플레이트미디어', None),   # 다른 구글 계정(현우)
     'UCCbtZv--gwZNVVGovQl2KBg': ('메디스튜디오', None),     # 다른 구글 계정(현우)
+    'UCglHOESio_m6yd-kkKZ9mzg': ('오름', '@oreum_kr'),
 }
 OTHER_ACCOUNT = {'UCbVskN7P3vwHhL2UNrfzB6A', 'UCCbtZv--gwZNVVGovQl2KBg'}
 DEFAULT = list(CHANNELS)

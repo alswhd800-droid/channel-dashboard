@@ -32,26 +32,31 @@ KEEP_DAYS = 14                                     # 이보다 오래된 기록�
 
 # 채널 폴더 → 대시보드 채널 이름(channels.json 의 name)
 FOLDERS = {"거대한비밀": "거대한비밀", "널포인트": "널포인트",   # 거인의무덤 → 스튜디오 이면(11-04) → 널포인트(폴더도 널포인트/)
-           "지식감정단": "지식감정단",   # 옛 논스킵 채널(같은 채널 ID) — 11-30 채널 이름 정리
            "더그아웃리포트": "더그아웃 리포트",   # 옛 밑바닥부터(공통/단계엔진/편) 폐기 → 야구 채널(11-29)
-           "축구채널": "피치리포트", "클리니": "클리니",
-           "근력과학": "몸리학", "낮달": "새벽서랍",
+           "축구채널": "피치리포트",
+           "근력과학": "몸리학",
+           "스튜디오K": "스튜디오K",              # 옛 클리니 폐기 → 스튜디오K(12-03)
+           "겜판독기": "겜판독기",                # 옛 새벽서랍/낮달 → 겜판독기(12-01)
            "오름": "플레이트미디어", "플레이트미디어": "플레이트미디어",   # 오름/ 폴더 = 플레이트미디어 편(이름만 오름)
            "오름_숏폼": "오름"}   # 옛 동네검증단 채널 → 오름(@oreum_kr)
-# 11-30 유튜브에서 사라진 채널(사각지대·감춰둔 이야기·지구 이력서)은 뺐다
+# 11-30 사라진 채널(사각지대·감춰둔 이야기·지구 이력서) + 12-04 폐기·정지 채널(지식감정단·클리니·낮달) 제외
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "보관", "안쓰는파일", "venv", ".venv"}
 NAME_RE = re.compile(r"업로드정보|업로드_?.*결과")
-BAD_NAME = re.compile(r"_before|수정전")
+BAD_NAME = re.compile(r"_before|수정전|삭제전|교체전|너구리판")
 
 ID = r"[A-Za-z0-9_-]{11}"
 URL_RE = re.compile(r"(?:youtu\.be/|youtube\.com/shorts/|youtube\.com/watch\?v=|studio\.youtube\.com/video/)(" + ID + r")(?![A-Za-z0-9_-])")
-LABEL_RE = re.compile(r"(본편|쇼츠)(\d?)[\s:|·=]*(" + ID + r")(?![A-Za-z0-9_-])")
+LABEL_RE = re.compile(r"(본편|쇼츠)(\d{0,2})(?:[\s:|·=]+([sS]\d{1,3}))?[\s:|·=`]*(" + ID + r")(?![A-Za-z0-9_-])")
 DATE = r"(?<![\d-])(?:(20\d\d)-)?(\d\d)-(\d\d)(?:\s*\([^)]{1,3}\))?"      # 연도 없는 09-29 도 받는다(올해로)
 TIME = r"(?:(오전|오후|낮|밤|저녁|새벽|아침)\s*)?(\d{1,2}):(\d\d)"
 DT_RE = re.compile(DATE + r"\s*" + TIME)
-SPLIT_RE = re.compile(DATE + r"\s*예약\s*" + TIME)           # 2026-09-28 예약 20:00
+SPLIT_RE = re.compile(DATE + r"\s*(?:예약|공개)\s*" + TIME)           # 2026-09-28 예약 20:00 · 2026-12-04 공개 12:30
+KO_DOT_DT_RE = re.compile(r"(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(?:(오전|오후|낮|밤|저녁|새벽|아침)\s*)?(\d{1,2}):(\d\d)")
 EP_RE = re.compile(r"^(\d{3})[-_ .]?(.*)$")
-EP2_RE = re.compile(r"^([A-Z]?\d{2})[-_ .](.*)$")                  # 3자리가 없는 채널: 감춰둔이야기 01_·쇼츠/S05_, 사각지대 01_, 밑바닥부터 E15_
+EP2_RE = re.compile(r"^([A-Z]?\d{2})[-_ .](.*)$")                  # 3자리가 없는 채널: 01_ · S05_
+EP3_RE = re.compile(r"^(롱폼\d+)[-_ .](.*)$")                      # 플레이트미디어: 롱폼04_개원D90_마케팅_순서표
+SHORT_TITLE_RE = re.compile(r"^\s*(?:[-*]|\d+\.)\s*\*{0,2}([sS]\d{1,3})\*{0,2}\s*\(([^)]*)\)\s*[:：]\s*`?(.+?)`?\s*$")
+BATCH_SHORTS_RE = re.compile(r"쇼츠_?\d+[_-]\d+|쇼츠\d+편|쇼츠_\d+_\d+종")
 KDATE_RE = re.compile(r"(20\d\d)년\s*(\d{1,2})월\s*(\d{1,2})일")      # 2026년 11월 29일 18:00 → 2026-11-29 18:00
 MARK_RE = re.compile(r"예약|SCHEDULED|공개")
 LINE_EP_RE = re.compile(r"^\W*(?:\d{1,2}:\d\d\s+)?(\d{3})\s+([^\s:|·—(]+)")
@@ -112,32 +117,78 @@ def when(line, loose):
 
 
 def is_id(s):
-    return bool(re.fullmatch(ID, s)) and not re.fullmatch(r"[a-z]+", s)
+    return (bool(re.fullmatch(ID, s)) and not re.fullmatch(r"[a-z]+", s)
+            and not re.fullmatch(r"20\d\d-\d\d-\d\d.*", s))
+
+
+def parse_dt_str(s):
+    """JSON 필드의 시각 문자열('2026-12-05 15:00', '2026. 12. 4. 오후 11:00 KST' 등)을 datetime으로."""
+    if not s:
+        return None
+    s = str(s).strip()
+    m = re.search(r"(20\d\d)-(\d{1,2})-(\d{1,2})[T\s]+(\d{1,2}):(\d{2})", s)
+    if m:
+        return to_dt(m.group(1), m.group(2), m.group(3), None, m.group(4), m.group(5))
+    m = KO_DOT_DT_RE.search(s)
+    if m:
+        return to_dt(*m.groups())
+    m = DT_RE.search(s)
+    if m:
+        return to_dt(*m.groups())
+    return None
 
 
 def ids_in(line):
-    """줄에 나온 순서대로 [(ID, 종류, 번호)] — 번호는 '쇼츠2' 의 2. 종류를 모르면 None.
+    """줄에 나온 순서대로 [(ID, 종류, 번호/코드)] — 번호는 '쇼츠2' 의 '2' 또는 '쇼츠 s08' 의 's08'. 종류를 모르면 None.
     주소 형식은 무조건, '본편/쇼츠 ID'·표(| ID |) 형식은 영문 소문자만인 낱말은 거른다."""
     out = {}
+    is_table = line.count("|") >= 3
     for m in LABEL_RE.finditer(line):
-        if is_id(m.group(3)):
-            out.setdefault(m.group(3), (m.start(3), m.group(1), m.group(2)))
+        vid = m.group(4)
+        if is_id(vid):
+            code = (m.group(3) or m.group(2) or "").lower()
+            out.setdefault(vid, (m.start(4), m.group(1), code))
     for m in URL_RE.finditer(line):
         if m.group(1) not in out:
-            head = line[max(0, m.start() - 24):m.start()]
+            head = line[max(0, m.start() - 28):m.start()]
             kind = "쇼츠" if "/shorts/" in m.group(0) or head.rfind("쇼츠") > head.rfind("본편") else "본편"
-            out[m.group(1)] = (m.start(1), kind, "")
-    if line.count("|") >= 3:                           # 표 형식: 006 박왕열 | 본편(새 파일) | NVWRu-KfEvo | 2026-09-29 11:00
-        cells = [c.strip() for c in line.split("|")]
-        kind = next((c[:2] for c in cells if c[:2] in ("본편", "쇼츠")), None)
+            cm = re.search(r"(?:쇼츠(\d{1,2})|\b([sS]\d{1,3})\b)", head)
+            code = (cm.group(1) or cm.group(2)).lower() if cm else ""
+            out[m.group(1)] = (m.start(1), kind, code)
+    if is_table and not out:                           # 표 형식: 006 박왕열 | 본편(새 파일) | NVWRu-KfEvo | 2026-09-29 11:00
+        cells = [c.strip().strip("`") for c in line.split("|")]
+        kind, code = None, ""
         for c in cells:
-            if is_id(c) and c not in out:
-                out[c] = (line.find(c), kind, "")
+            km = re.match(r"^(본편|쇼츠)(\d{0,2})", c)
+            if km:
+                kind, code = km.group(1), km.group(2)
+                break
+        for c in cells:
+            if is_id(c):
+                out[c] = (line.find(c), kind, code)
+                break                                  # 표 행의 첫 영상 ID만(뒤 칸의 '관련 동영상' ID 제외)
     return [(vid, k, n) for vid, (_, k, n) in sorted(out.items(), key=lambda x: x[1][0])]
 
 
+def extract_short_titles(text):
+    """업로드정보.md 상단의 '- **S08** (`2026-12-04 07:00 KST`): 제목' 목록에서 코드/시각 → 제목 맵 추출."""
+    by_code, by_time = {}, {}
+    for line in text.splitlines():
+        m = SHORT_TITLE_RE.match(line)
+        if not m:
+            continue
+        code = m.group(1).lower()
+        title = re.sub(r"\s*#shorts\b", "", m.group(3).strip().strip("`"), flags=re.I).strip()
+        lab = f"{code.upper()} {title}"[:68]
+        by_code[code] = lab
+        dt = parse_dt_str(m.group(2))
+        if dt:
+            by_time[dt.strftime("%Y-%m-%d %H:%M")] = (code, lab)
+    return by_code, by_time
+
+
 def episode(path, chdir):
-    for rx in (EP_RE, EP2_RE):
+    for rx in (EP_RE, EP2_RE, EP3_RE):
         for p in path.relative_to(chdir).parents:
             m = rx.match(p.name)
             if p.name and m:
@@ -150,14 +201,16 @@ def scan():
     files, labels = [], {}
     for folder, ch in FOLDERS.items():
         chdir = BASE / folder
+        if not chdir.exists():
+            continue
         for dirpath, dirs, names in os.walk(chdir):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "이전판"))]
             for d in dirs:                             # 편 폴더 이름표: 006 → '006 박왕열드론탈옥'
-                m = EP_RE.match(d) or EP2_RE.match(d)
+                m = EP_RE.match(d) or EP2_RE.match(d) or EP3_RE.match(d)
                 if m:
                     labels.setdefault((ch, m.group(1)), (m.group(1) + " " + re.sub(r"[-_]+", " ", m.group(2))).strip())
             for n in names:
-                if NAME_RE.search(n) and not BAD_NAME.search(n) and n.endswith((".txt", ".md")):
+                if NAME_RE.search(n) and not BAD_NAME.search(n) and n.endswith((".txt", ".md", ".json")):
                     p = Path(dirpath) / n
                     files.append((p.stat().st_mtime, p, ch, chdir))
     files.sort(key=lambda x: x[0])                    # 오래된 파일 먼저 → 나중 기록이 이긴다
@@ -168,13 +221,51 @@ def scan():
         up = [q.name for q in p.relative_to(chdir).parents]   # 감춰둔이야기/쇼츠/S05_…/ 처럼 쇼츠 폴더가 편 폴더 위에 있어도(11-15)
         base_kind = "쇼츠" if "쇼츠" in p.name or any(n.startswith("쇼츠") for n in up) else "본편"
         slot_no = (re.search(r"쇼츠(\d)", p.name) or re.match(r"쇼츠(\d)", sub) or [None, ""])[1]
+        src = str(p.relative_to(BASE))
+        if p.suffix == ".json":
+            try:
+                jd = json.loads(p.read_text(encoding="utf-8", errors="ignore"))
+            except (OSError, ValueError):
+                continue
+            if not isinstance(jd, dict):
+                continue
+            entries = jd.get("ok") if isinstance(jd.get("ok"), list) else [jd]
+            for it in entries:
+                if not isinstance(it, dict):
+                    continue
+                old_vid = it.get("old_vid")
+                if old_vid and is_id(str(old_vid)):
+                    cancelled.add(str(old_vid))
+                vid = it.get("vid") or it.get("video_id")
+                if not vid or not is_id(str(vid)):
+                    continue
+                vid = str(vid)
+                vis = str(it.get("visibility") or "").upper()
+                dt = parse_dt_str(it.get("server_sched_kst") or it.get("schedule") or it.get("sched") or "")
+                if not dt and vis == "PUBLIC":
+                    dt = parse_dt_str(it.get("published_at") or "")
+                if not dt:
+                    continue                           # PRIVATE 미예약 등은 일정에서 제외
+                code = str(it.get("key") or "").strip().lower()
+                url_s = str(it.get("url") or "")
+                kind = "쇼츠" if ("/shorts/" in url_s or base_kind == "쇼츠" or code.startswith("s")) else "본편"
+                t_str = dt.strftime("%Y-%m-%d %H:%M")
+                slot = f"{kind}:{code}" if code else (f"{kind}@{t_str}" if isinstance(jd.get("ok"), list) else kind)
+                n2 = code.upper() if code else num
+                title = re.sub(r"\s*#shorts\b", "", str(it.get("title") or "").strip(), flags=re.I).strip()
+                ep_txt = (f"{code.upper()} {title}" if code and title and not title.upper().startswith(code.upper()) else (title or labels.get((ch, n2)) or label or sub))[:68]
+                seq += 1
+                occ.setdefault(vid, []).append((seq, True, {"id": vid, "ch": ch, "kind": kind, "slot": slot, "num": n2,
+                                                            "t": t_str, "ep": ep_txt, "src": src}))
+            continue
         loose = "결과" in p.name
         section = base_kind
         try:
             text = p.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        src = str(p.relative_to(BASE))
+        by_code, by_time = extract_short_titles(text)
+        is_batch = bool(BATCH_SHORTS_RE.search(src) or len(by_code) >= 2)
         carry, gap = [], 9                             # 결과 파일: '주소: https://youtu.be/…' 다음 줄 '예약: 2026년 11월 29일 18:00'(11-15 널포인트 065·066)
         for line in text.splitlines():
             line = KDATE_RE.sub(lambda m: f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}", line)
@@ -198,19 +289,34 @@ def scan():
                     ids = carry
                 carry = []
                 seq += 1
+                t_str = t.strftime("%Y-%m-%d %H:%M")
                 n2 = num
                 if not n2:
                     m = LINE_EP_RE.match(seg)
                     n2 = m.group(1) if m else None
-                ep = labels.get((ch, n2)) or label or p.parent.name
+                ep_base = labels.get((ch, n2)) or label or p.parent.name
                 for i, (vid, kind, no) in enumerate(ids):
                     kind = kind or section
-                    slot = kind + (no or (slot_no if kind == "쇼츠" else ""))
+                    code = no or (slot_no if kind == "쇼츠" else "")
+                    ep = ep_base
+                    if kind == "쇼츠":
+                        if code and code in by_code:
+                            ep = by_code[code]
+                        elif t_str in by_time:
+                            code2, ep = by_time[t_str]
+                            code = code or code2
+                        elif code and code.isdigit() and ep_base:
+                            ep = f"{ep_base} · 쇼츠{code}"
+                    if kind == "쇼츠" and not code and is_batch:
+                        slot = f"쇼츠@{t_str}"
+                    else:
+                        slot = f"{kind}:{code}" if code else kind
                     occ.setdefault(vid, []).append((seq, i == 0, {"id": vid, "ch": ch, "kind": kind, "slot": slot, "num": n2,
-                                                                  "t": t.strftime("%Y-%m-%d %H:%M"), "ep": ep, "src": src}))
+                                                                  "t": t_str, "ep": ep, "src": src}))
                 if not ids and "예약" in seg and not CANCEL_RE.search(seg):   # '… 예약 해제(사용자 삭제)' 가 붙은 계획은 뺀다(2026-09-28)
                     kind = "쇼츠" if "본편과 같은" in seg else section
-                    planned.append({"ch": ch, "kind": kind, "num": n2, "t": t.strftime("%Y-%m-%d %H:%M"), "ep": ep, "src": src})
+                    ep = by_time[t_str][1] if (kind == "쇼츠" and t_str in by_time) else ep_base
+                    planned.append({"ch": ch, "kind": kind, "num": n2, "t": t_str, "ep": ep, "src": src})
     # 영상마다: 그 영상이 줄의 첫 ID(주어)인 기록 중 마지막 → 없으면 곁들여 나온 기록 중 마지막
     best = {}
     for vid, xs in occ.items():
