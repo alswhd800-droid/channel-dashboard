@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 18:04",
+ "at": "2026-12-04 18:34",
  "items": [
   {
    "key": "claude_seven_day",
@@ -20,7 +20,7 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 22.9,
+   "used": 23.4,
    "reset": "2026-12-04 19:30"
   },
   {
@@ -31,7 +31,7 @@
    "kind": "pct",
    "plan": "Pro",
    "used": 96.6,
-   "n_used": 872388,
+   "n_used": 872412,
    "n_limit": 903060,
    "unit": "자",
    "reset": "2026-12-18 15:05"
