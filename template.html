@@ -314,6 +314,11 @@ details .dl ul { margin: 2px 0 0; padding-left: 18px; }
 .ibtn.star.on { color: var(--warn); border-color: var(--warn); }
 
 /* 일정 */
+.card.lf-top { border-top: 3px solid var(--s7); padding-top: 15px; }
+.card.sh-top { border-top: 3px solid var(--s2); padding-top: 15px; }
+.stat.act { cursor: pointer; }
+.stat.act:hover { border-color: var(--line-2); box-shadow: var(--shadow-h); }
+.stat.act.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .schbar { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; margin-bottom: 14px; }
 .schbar .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .scrollbox { max-height: 460px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
@@ -442,7 +447,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const S = Object.assign({ vplat: "all", vch: "all", vtype: "all", vper: "30", vsort: "gain", grow: "views", gper: 90, igrow: "followers", chv: "new",
   tf: "all", tsort: "score", htype: "short", hsort: "score", hkind: "all", hage: "all", hbase: "mult", csort: "score", sch: "all", stype: "all",
-  schdays: 3, hchsort: "default", hup: "all", chsort: "default", mtab: "ads" }, store.get("dash2", {}));
+  schdays: 3, schsplit: "split", hchsort: "default", hup: "all", chsort: "default", mtab: "ads" }, store.get("dash2", {}));
 const remember = () => store.set("dash2", S);
 
 /* ───────── 데이터 꺼내기 ───────── */
@@ -709,18 +714,20 @@ function igCard(a) {
     <div><div class="sp">${spark(h, { w: 260, color: "#c0268f" })}</div>
       <div class="cap"><span>팔로워 · 30일</span><span>7일 도달 ${man(reach7)}</span></div></div></a>`;
 }
-function groupedUpList(items, { showCh = true } = {}) {
-  if (!items.length) return '<div class="empty">예약된 업로드가 없어요</div>';
+function groupedUpList(items, { showCh = true, showKind = true, empty = "예약된 업로드가 없어요" } = {}) {
+  if (!items.length) return `<div class="empty">${esc(empty)}</div>`;
   const today = kstNow().slice(0, 10), groups = [];
   items.forEach(x => { const d = x.d || x.t.slice(0, 10); let g = groups[groups.length - 1]; if (!g || g.d !== d) groups.push(g = { d, xs: [] }); g.xs.push(x); });
   return groups.map(g => {
     const lab = dayHead(g.d);
-    return `<div class="dayhd${g.d === today ? " today" : ""}"><span>${esc(lab)}</span><span>${g.xs.length}개 · ${esc(fmtCount(g.xs))}</span></div>`
+    const meta = showKind ? `${g.xs.length}개 · ${fmtCount(g.xs)}` : `${g.xs.length}개`;
+    return `<div class="dayhd${g.d === today ? " today" : ""}"><span>${esc(lab)}</span><span>${esc(meta)}</span></div>`
       + g.xs.map(x => {
         const hm = x.hm || x.t.slice(11), isSh = x.short !== undefined ? x.short : x.kind === "쇼츠";
         const title = x.title || x.ep || "", url = x.url || (x.id ? `https://studio.youtube.com/video/${x.id}/edit` : "");
+        const subParts = [showKind ? kindPill(isSh) : "", showCh ? `<span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}` : ""].filter(Boolean).join(" ");
         const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(hm)}</span>
-          <div style="min-width:0"><div class="t">${esc(title)}</div><div class="m">${kindPill(isSh)}${showCh ? ` <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}` : ""}</div></div>
+          <div style="min-width:0"><div class="t">${esc(title)}</div>${subParts ? `<div class="m">${subParts}</div>` : ""}</div>
           <span class="r"><span class="pill ${x.st === "계획" ? "" : "blue"}">${esc(x.st === "계획" ? "계획" : x.st === "공개중" ? "공개 중" : "예약됨")}</span></span>`;
         return url ? `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
       }).join("");
@@ -755,7 +762,7 @@ function pageHome() {
   + `<div class="grid auto">${chList.map(ytCard).join("")}</div>`
   + `<div class="grid g2" style="margin-top:26px">
     <div class="card"><div class="card-h"><div><h2>⏳ 다가오는 업로드</h2><div class="hint">총 ${allUp.length}개 대기${allUp.length ? ` · ${fmtCount(allUp)}` : ""} · 누르면 스튜디오</div></div>
-      <div style="display:flex;align-items:center;gap:8px">${seg("hup", [["all", `전체 ${allUp.length}`], ["short", `쇼츠 ${upS.length}`], ["long", `롱폼 ${upL.length}`]], S.hup)}<a class="more muted" href="#schedule" style="font-size:12.5px">일정 ›</a></div></div>
+      <div style="display:flex;align-items:center;gap:8px">${seg("hup", [["all", `전체 ${allUp.length}`], ["long", `롱폼 ${upL.length}`], ["short", `숏폼 ${upS.length}`]], S.hup)}<a class="more muted" href="#schedule" style="font-size:12.5px">일정 ›</a></div></div>
       <div class="scrollbox sm"><div class="list">${groupedUpList(upShown)}</div></div></div>
     <div class="card"><div class="card-h"><div><h2>최근 알림</h2><div class="hint">급등 · 24시간 성적 · 새 영상 · 목표</div></div><a class="more muted" href="#analysis/alerts" style="font-size:13px">전체 ›</a></div>
       <div class="scrollbox sm"><div class="list">${(D.alerts || []).slice(0, 12).map(alertRow).join("") || '<div class="empty">아직 알림이 없어요</div>'}</div></div></div>
@@ -1283,31 +1290,60 @@ function schList(all) {
       return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
     }).join("") || '<div class="empty">이날은 공개된 영상도 예약도 없어요</div>'}</div></div></div>`;
 }
-function schRecent(all) {   // 10-22 + 12-04: 선택한 채널·형식에 맞춰 최근 공개(3일/7일)와 앞으로 올라갈 전체 일정을 날짜별로 나란히
-  const now = kstNow(), today = now.slice(0, 10), win = +S.schdays === 7 ? 7 : 3, from = addDay(today, -(win - 1));
+function schUpcoming(allRaw, all) {
+  const now = kstNow(), today = now.slice(0, 10);
+  const isAhead = x => x.st === "공개중" || (x.st !== "공개" && x.st !== "확인" && (x.d + " " + x.hm) >= now);
+  const scopedRaw = allRaw.filter(x => S.sch === "all" || x.ch === S.sch);
   const scoped = all.filter(x => S.sch === "all" || x.ch === S.sch);
-  const done = scoped.filter(x => x.st === "공개" && x.d >= from).sort((a, b) => (b.d + b.hm).localeCompare(a.d + a.hm));
-  const next = scoped.filter(x => x.st === "공개중" || (x.st !== "공개" && x.st !== "확인" && (x.d + " " + x.hm) >= now));
   const chk = scoped.filter(x => x.st === "확인" && x.d >= addDay(today, -7));
-  const doneGroups = [];
-  done.forEach(x => { let g = doneGroups[doneGroups.length - 1]; if (!g || g.d !== x.d) doneGroups.push(g = { d: x.d, xs: [] }); g.xs.push(x); });
-  const doneHtml = doneGroups.map(g => `<div class="dayhd${g.d === today ? " today" : ""}"><span>${esc(dayHead(g.d))}</span><span>${g.xs.length}개 · ${esc(fmtCount(g.xs))}</span></div>`
-    + g.xs.map(x => {
-      const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(x.hm)}</span>
-        <div style="min-width:0"><div class="t">${esc(x.title)}</div><div class="m">${kindPill(x.short)} <span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}</div></div>
-        <span class="r"><b>${man(x.views)}</b><span class="muted" style="font-size:12px">조회</span></span>`;
-      return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
-    }).join("")).join("");
-  const byCh = S.sch === "all" ? CH.map(c => [c.name, done.filter(x => x.ch === c.name).length]).filter(([, k]) => k > 0) : [];
-  return `<div class="grid g2">
-    <div class="card"><div class="card-h"><div><h2>✅ 올라간 영상</h2><div class="hint">최근 ${win}일 공개 ${done.length}개${done.length ? ` · ${fmtCount(done)}` : ""} · 누르면 유튜브</div></div>
-      ${seg("schdays", [[3, "3일"], [7, "7일"]], win)}</div>
+  const warnHtml = chk.length ? `<div class="warnbox" style="margin-top:0;margin-bottom:14px">⚠ 공개 시각이 지났는데 유튜브에서 안 보이는 것 ${chk.length}개<div style="margin-top:4px">${chk.map(x => `<div>· ${esc(x.ch)} ${esc(dayName(x.d))} ${esc(x.hm)} ${x.short ? "쇼츠" : "롱폼"} ${esc(x.title)}</div>`).join("")}</div></div>` : "";
+  const upCard = (title, cls, pillCls, list, { showKind = false, empty = "예약된 업로드가 없어요" } = {}) => {
+    const tCnt = list.filter(x => x.d === today).length;
+    const byCh = S.sch === "all" ? CH.map(c => [c.name, list.filter(x => x.ch === c.name).length]).filter(([, k]) => k > 0) : [];
+    const hint = list.length
+      ? [tCnt ? `오늘 ${tCnt}개` : "", `다음 ${dayName(list[0].d)} ${list[0].hm}`, list.length > 1 ? `${dayName(list[list.length - 1].d)}까지` : "", "누르면 스튜디오"].filter(Boolean).join(" · ")
+      : "예약된 영상이 없어요";
+    return `<div class="card ${cls}"><div class="card-h"><div><h2>${title} <span class="pill ${pillCls}" style="vertical-align:1px;margin-left:4px">${list.length}개</span></h2><div class="hint">${esc(hint)}</div></div></div>
+      ${byCh.length ? `<div class="chips" style="gap:4px;margin-bottom:8px">${byCh.map(([n, k]) => `<button type="button" class="pill" style="border:0" data-sch="${esc(n)}"><span class="dot" style="background:${colorOf(n)}"></span>${esc(n)} ${k}</button>`).join("")}</div>` : ""}
+      <div class="scrollbox"><div class="list">${groupedUpList(list, { showCh: S.sch === "all", showKind, empty })}</div></div></div>`;
+  };
+  const nextAll = scoped.filter(isAhead);
+  const nextL = scopedRaw.filter(x => isAhead(x) && !x.short);
+  const nextS = scopedRaw.filter(x => isAhead(x) && x.short);
+  let body = "";
+  if (S.stype === "long") body = upCard("📺 롱폼 업로드 예정", "lf-top", "lf", nextL, { empty: "예정된 롱폼 업로드가 없어요" });
+  else if (S.stype === "short") body = upCard("🎬 숏폼 업로드 예정", "sh-top", "sh", nextS, { empty: "예정된 숏폼 업로드가 없어요" });
+  else if (S.schsplit === "mix") body = upCard("⏳ 전체 업로드 예정 (시간순)", "", "blue", nextAll, { showKind: true });
+  else body = `<div class="grid g2">${upCard("📺 롱폼 업로드 예정", "lf-top", "lf", nextL, { empty: "예정된 롱폼 업로드가 없어요" })}${upCard("🎬 숏폼 업로드 예정", "sh-top", "sh", nextS, { empty: "예정된 숏폼 업로드가 없어요" })}</div>`;
+  return warnHtml + body;
+}
+function schDone(allRaw, all) {
+  const today = kstNow().slice(0, 10), win = +S.schdays === 7 ? 7 : 3, from = addDay(today, -(win - 1));
+  const doneList = (list, { showKind = false, empty = `최근 ${win}일 공개된 영상이 없어요` } = {}) => {
+    if (!list.length) return `<div class="empty">${esc(empty)}</div>`;
+    const groups = [];
+    list.forEach(x => { let g = groups[groups.length - 1]; if (!g || g.d !== x.d) groups.push(g = { d: x.d, xs: [] }); g.xs.push(x); });
+    return groups.map(g => `<div class="dayhd${g.d === today ? " today" : ""}"><span>${esc(dayHead(g.d))}</span><span>${g.xs.length}개${showKind ? ` · ${esc(fmtCount(g.xs))}` : ""}</span></div>`
+      + g.xs.map(x => {
+        const sub = [showKind ? kindPill(x.short) : "", S.sch === "all" ? `<span class="dot" style="background:${colorOf(x.ch)}"></span>${esc(x.ch)}` : ""].filter(Boolean).join(" ");
+        const inner = `<span class="ico" style="width:48px;font-size:12px;font-weight:700">${esc(x.hm)}</span>
+          <div style="min-width:0"><div class="t">${esc(x.title)}</div>${sub ? `<div class="m">${sub}</div>` : ""}</div>
+          <span class="r"><b>${man(x.views)}</b><span class="muted" style="font-size:12px">조회</span></span>`;
+        return x.url ? `<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
+      }).join("")).join("");
+  };
+  const doneCard = (title, cls, pillCls, list, { showKind = false, empty } = {}) => {
+    const byCh = S.sch === "all" ? CH.map(c => [c.name, list.filter(x => x.ch === c.name).length]).filter(([, k]) => k > 0) : [];
+    return `<div class="card ${cls}"><div class="card-h"><div><h2>${title} <span class="pill ${pillCls}" style="vertical-align:1px;margin-left:4px">${list.length}개</span></h2><div class="hint">최근 ${win}일 공개 · 누르면 유튜브</div></div></div>
       ${byCh.length ? `<div class="chips" style="gap:4px;margin-bottom:8px">${byCh.map(([n, k]) => `<button type="button" class="pill good" style="border:0" data-sch="${esc(n)}"><span class="dot" style="background:${colorOf(n)}"></span>${esc(n)} ${k}</button>`).join("")}</div>` : ""}
-      <div class="scrollbox"><div class="list">${doneHtml || `<div class="empty">최근 ${win}일 동안 공개된 영상이 없어요</div>`}</div></div></div>
-    <div class="card"><div class="card-h"><div><h2>⏳ 앞으로 올라갈 영상</h2><div class="hint">예약·계획 ${next.length}개${next.length ? ` · ${fmtCount(next)}` : ""} · 누르면 스튜디오</div></div></div>
-      ${chk.length ? `<div class="warnbox" style="margin-top:0">⚠ 공개 시각이 지났는데 유튜브에서 안 보이는 것 ${chk.length}개<div style="margin-top:4px">${chk.map(x => `<div>· ${esc(x.ch)} ${esc(dayName(x.d))} ${esc(x.hm)} ${x.short ? "쇼츠" : "롱폼"} ${esc(x.title)}</div>`).join("")}</div></div>` : ""}
-      <div class="scrollbox"><div class="list">${groupedUpList(next, { showCh: S.sch === "all" })}</div></div></div>
-  </div>`;
+      <div class="scrollbox sm"><div class="list">${doneList(list, { showKind, empty })}</div></div></div>`;
+  };
+  const scopedRaw = allRaw.filter(x => (S.sch === "all" || x.ch === S.sch) && x.st === "공개" && x.d >= from).sort((a, b) => (b.d + b.hm).localeCompare(a.d + a.hm));
+  const doneL = scopedRaw.filter(x => !x.short), doneS = scopedRaw.filter(x => x.short);
+  if (S.stype === "long") return doneCard("📺 최근 공개 롱폼", "lf-top", "lf", doneL, { empty: `최근 ${win}일 공개된 롱폼이 없어요` });
+  if (S.stype === "short") return doneCard("🎬 최근 공개 숏폼", "sh-top", "sh", doneS, { empty: `최근 ${win}일 공개된 숏폼이 없어요` });
+  if (S.schsplit === "mix") return doneCard("✅ 최근 공개 영상", "", "good", scopedRaw, { showKind: true });
+  return `<div class="grid g2">${doneCard("📺 최근 공개 롱폼", "lf-top", "lf", doneL, { empty: `최근 ${win}일 공개된 롱폼이 없어요` })}${doneCard("🎬 최근 공개 숏폼", "sh-top", "sh", doneS, { empty: `최근 ${win}일 공개된 숏폼이 없어요` })}</div>`;
 }
 function pageSchedule() {
   const allRaw = schItems(true), all = schItems(false), S0 = D.schedule || {};
@@ -1316,9 +1352,9 @@ function pageSchedule() {
   if (S.sch !== "all" && !CH.some(c => c.name === S.sch)) S.sch = "all";
   const isAhead = x => x.st === "공개중" || (x.st !== "공개" && x.st !== "확인" && (x.d + " " + x.hm) >= now);
   const upAllRaw = allRaw.filter(x => isAhead(x) && (S.sch === "all" || x.ch === S.sch));
+  const upL = upAllRaw.filter(x => !x.short), upS = upAllRaw.filter(x => x.short);
+  const upLToday = upL.filter(x => x.d === today).length, upSToday = upS.filter(x => x.d === today).length;
   const scoped = all.filter(x => S.sch === "all" || x.ch === S.sch);
-  const upScoped = scoped.filter(isAhead);
-  const upToday = upScoped.filter(x => x.d === today);
   const win = +S.schdays === 7 ? 7 : 3, doneRecent = scoped.filter(x => x.st === "공개" && x.d >= addDay(today, -(win - 1)));
   const chkScoped = scoped.filter(x => x.st === "확인" && x.d >= addDay(today, -7));
   const noBookCh = CH.filter(c => !all.some(x => x.ch === c.name && isAhead(x)));
@@ -1329,18 +1365,20 @@ function pageSchedule() {
   const kpi4 = chkScoped.length
     ? stat("⚠ 확인 필요", `<span class="down">${chkScoped.length}개</span>`, "공개 시각 지남 · 스튜디오 확인")
     : S.sch !== "all"
-      ? stat(`${esc(S.sch)} 최근 공개`, lastPub ? esc(dayName(lastPub.d)) : "없음", lastPub ? `${esc(lastPub.hm)} · ${lastPub.short ? "쇼츠" : "롱폼"}` : "공개 영상 없음")
+      ? stat(`${esc(S.sch)} 최근 공개`, lastPub ? esc(dayName(lastPub.d)) : "없음", lastPub ? `${esc(lastPub.hm)} · ${lastPub.short ? "숏폼" : "롱폼"}` : "공개 영상 없음")
       : stat("예약 없는 채널", noBookCh.length + "곳", noBookCh.length ? noBookCh.slice(0, 3).map(c => esc(c.name)).join(", ") + (noBookCh.length > 3 ? ` 외 ${noBookCh.length - 3}` : "") : "전 채널 예약 완료!", noBookCh.length ? `<b>예약 없는 채널</b><div>${noBookCh.map(c => esc(c.name)).join(" · ")}</div>` : "");
-  return ph("업로드 일정", `올라간 영상과 예약된 영상을 채널·형식별로 한눈에${S0.at ? ` · 기록 ${esc(S0.at.slice(5))} 기준` : ""}`, filtHint)
-  + `<div class="card schbar"><div class="top">${seg("stype", [["all", `전체 (${upAllRaw.length})`], ["short", `쇼츠만 (${upAllRaw.filter(x => x.short).length})`], ["long", `롱폼만 (${upAllRaw.filter(x => !x.short).length})`]], S.stype)}<span class="muted" style="font-size:12px">아래 요약·목록·14일 표·달력에 모두 바로 반영돼요</span></div>
+  const kpiFmt = (key, title, list, todayN) => `<button type="button" class="card stat act${S.stype === key ? " on" : ""}" data-kfmt="${key}" style="text-align:left"><div class="k"><span>${title}</span><span class="pill ${key === "long" ? "lf" : "sh"}">${S.stype === key ? "필터 중" : "보기"}</span></div><div class="v">${list.length}개</div><div class="s">${list.length ? `${todayN ? `오늘 ${todayN}개 · ` : ""}다음 ${esc(dayName(list[0].d))} ${esc(list[0].hm)}` : "예정 없음"}</div></button>`;
+  return ph("업로드 일정", `롱폼·숏폼 업로드 예정건과 공개 현황을 한눈에${S0.at ? ` · 기록 ${esc(S0.at.slice(5))} 기준` : ""}`, filtHint)
+  + `<div class="card schbar"><div class="top">${seg("stype", [["all", `전체 (${upAllRaw.length})`], ["long", `📺 롱폼만 (${upL.length})`], ["short", `🎬 숏폼만 (${upS.length})`]], S.stype)}${S.stype === "all" ? seg("schsplit", [["split", "롱폼·숏폼 나눠보기"], ["mix", "시간순 합쳐보기"]], S.schsplit) : '<span class="muted" style="font-size:12px">아래 요약·목록·14일 표·달력에 모두 반영 중</span>'}</div>
     <div class="chips"><button type="button" class="chip ${S.sch === "all" ? "on" : ""}" data-sch="all">전체 채널 <span class="n">${totalUp}</span></button>${CH.map(c => { const n = upCntCh(c.name); return `<button type="button" class="chip ${S.sch === c.name ? "on" : ""}" data-sch="${esc(c.name)}"><span class="dot" style="background:${colorOf(c.name)}"></span>${esc(c.name)}${n ? ` <span class="n">${n}</span>` : ""}</button>`; }).join("")}</div></div>`
-  + `<div class="grid g4" style="margin-bottom:14px">
-    ${stat("오늘 남은 예약", upToday.length + "개", upToday.length ? `다음 ${esc(upToday[0].hm)} · ${esc(fmtCount(upToday))}` : "오늘 남은 예약 없음")}
-    ${stat("앞으로 예약·계획", upScoped.length + "개", upScoped.length ? `${esc(fmtCount(upScoped))} · ${esc(dayName(upScoped[upScoped.length - 1].d))}까지` : "예약된 영상 없음")}
-    ${stat(`최근 ${win}일 공개`, doneRecent.length + "개", doneRecent.length ? esc(fmtCount(doneRecent)) : "최근 공개 없음")}
+  + `<div class="grid g4" style="margin-bottom:16px">
+    ${kpiFmt("long", "📺 롱폼 업로드 예정", upL, upLToday)}
+    ${kpiFmt("short", "🎬 숏폼 업로드 예정", upS, upSToday)}
+    ${stat(`✅ 최근 ${win}일 공개`, doneRecent.length + "개", doneRecent.length ? esc(fmtCount(doneRecent)) : "최근 공개 없음")}
     ${kpi4}
   </div>`
-  + schRecent(all)
+  + schUpcoming(allRaw, all)
+  + sec("최근 올라간 영상", seg("schdays", [[3, "최근 3일"], [7, "최근 7일"]], win)) + schDone(allRaw, all)
   + sec("채널별 · 지난 6일 ~ 앞으로 7일", '<span class="more">채널명 누르면 필터 · 칸 누르면 날짜로 이동</span>') + schStrip(all)
   + sec("월간 달력", S.sch !== "all" ? `<span class="more">${esc(S.sch)}만 표시 중</span>` : '<span class="more">날짜를 누르면 오른쪽에 상세가 나와요</span>')
   + `<div class="calwrap"><div id="schcal">${schCal(all)}</div><div id="schlist">${schList(all)}</div></div>`
@@ -1358,6 +1396,7 @@ function afterSchedule() {
   };
   const redrawCal = () => { $("#schcal").innerHTML = schCal(all); $("#schlist").innerHTML = schList(all); bindCal(); };
   $$("[data-sch]").forEach(b => b.onclick = () => { S.sch = b.dataset.sch; remember(); render(); });
+  $$("[data-kfmt]").forEach(b => b.onclick = () => { S.stype = S.stype === b.dataset.kfmt ? "all" : b.dataset.kfmt; remember(); render(); });
   $$("[data-sd]").forEach(el => el.onclick = () => {
     schDay = el.dataset.sd; schMon = schDay.slice(0, 7);
     if (S.sch !== "all" && el.dataset.sc && S.sch !== el.dataset.sc) { S.sch = el.dataset.sc; remember(); render(); }
@@ -1494,7 +1533,7 @@ function render() {
   $("#main").innerHTML = html;
   document.title = (page === "ch" ? a + " · " : page === "ig" ? "@" + a + " · " : "") + "채널 대시보드";
   mountCharts();
-  ["grow", "gper", "igrow", "chv", "vplat", "vtype", "vper", "tf", "tsort", "htype", "hsort", "hkind", "hage", "hbase", "csort", "atype", "stype", "schdays", "hchsort", "hup", "chsort", "dtype", "dper", "dsort"].forEach(k => bindSeg(k));
+  ["grow", "gper", "igrow", "chv", "vplat", "vtype", "vper", "tf", "tsort", "htype", "hsort", "hkind", "hage", "hbase", "csort", "atype", "stype", "schdays", "schsplit", "hchsort", "hup", "chsort", "dtype", "dper", "dsort"].forEach(k => bindSeg(k));
   $$("[data-jumpsch]").forEach(a => a.onclick = () => { S.sch = a.dataset.jumpsch; S.stype = "all"; remember(); });
   const vch = $("#vch"); if (vch) vch.onchange = () => { S.vch = vch.value; remember(); render(); };
   const vs = $("#vsort"); if (vs) vs.onchange = () => { S.vsort = vs.value; remember(); render(); };
