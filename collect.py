@@ -54,8 +54,11 @@ ADS_NEW = {"date": "2027-02-01", "watch": 8000, "shorts90": 20_000_000}
 #   깃허브는 비밀값 YT_OAUTH = {"client_id","client_secret","tokens":{채널ID: refresh_token}}, 맥은 ~/.channel-dashboard/ 파일.
 #   분석 수치는 하루 한두 번만 바뀌어서 3시간마다만 받는다(무료, 할당량 여유).
 ENGAGED_EVERY_HOURS = 3
+ENGAGED_VER = 2
 ANALYTICS_API = "https://youtubeanalytics.googleapis.com/v2/reports"
 BOOKED_EVERY_MIN = 30   # 예약 영상(같은 OAuth 의 youtube.readonly) — 채널당 2유닛, 30분마다
+COMMENTS_EVERY_HOURS = 6
+COMMENTS_VER = 2
 
 
 def env_value(name):
@@ -393,12 +396,12 @@ def _analytics(token, cid, start, end, metrics, **extra):
 
 
 def collect_engaged(now, info):
-    """영상별 유효 조회수(engagedViews)·분석 조회수(views)·평균 시청 비율·구독 증가·최근 7일 유효 조회수.
+    """영상별 유효 조회수(engagedViews)·분석 조회수(views)·평균 시청 비율·시청 시간·좋아요·싫어요·구독 증감·공유·최근 7일 유효 조회수.
     채널마다 그 채널 토큰을 먼저 쓰고, 403이면 다른 토큰으로(관리자 권한이 있는 채널) 시도한다. 아무 토큰도 안 되면 '연결 안 됨'."""
     old = load("engaged.json", {})
     names = {c["name"] for c in info}
     auth = engaged_auth()
-    if (old.get("at") and now - datetime.fromisoformat(old["at"]) < timedelta(hours=ENGAGED_EVERY_HOURS) and names <= set(old.get("channels", {}))
+    if (old.get("ver") == ENGAGED_VER and old.get("at") and now - datetime.fromisoformat(old["at"]) < timedelta(hours=ENGAGED_EVERY_HOURS) and names <= set(old.get("channels", {}))
             and "ypp" in old and all(r.get("ok") or c["id"] not in ((auth or {}).get("tokens") or {}) for c in info for r in [old["channels"].get(c["name"], {})])):
         return   # 새로 연결한 채널이 '연결 안 됨'으로 남아 있으면 3시간을 기다리지 않는다
     if not auth:
@@ -409,27 +412,51 @@ def collect_engaged(now, info):
         save("engaged.json", old)
         return
     end, start7 = now.strftime("%Y-%m-%d"), (now - timedelta(days=7)).strftime("%Y-%m-%d")
-    out = {"at": now.isoformat(timespec="minutes"), "err": None, "channels": {}, "videos": dict(old.get("videos") or {}),
+    out = {"ver": ENGAGED_VER, "at": now.isoformat(timespec="minutes"), "err": None, "channels": {}, "videos": dict(old.get("videos") or {}),
            "ypp": {k: v for k, v in (old.get("ypp") or {}).items() if k in names}}
     for c in info:
         res = {"ok": False, "err": "연결 안 됨"}
         for key in ([c["id"]] if c["id"] in access else []) + [k for k in access if k != c["id"]]:
+            full_m = True
             try:
-                life = _analytics(access[key], c["id"], "2010-01-01", end, "engagedViews,views,averageViewPercentage,subscribersGained",
+                life = _analytics(access[key], c["id"], "2010-01-01", end,
+                                  "engagedViews,views,averageViewPercentage,averageViewDuration,subscribersGained,subscribersLost,likes,dislikes,shares",
                                   dimensions="video", sort="-engagedViews", maxResults=200)
                 week = _analytics(access[key], c["id"], start7, end, "engagedViews", dimensions="video", sort="-engagedViews", maxResults=200)
             except urllib.error.HTTPError as e:
                 if e.code in (401, 403):
                     continue
-                res = {"ok": False, "err": f"분석 API 오류 {e.code}"}
-                break
+                if e.code == 400:
+                    full_m = False
+                    try:
+                        life = _analytics(access[key], c["id"], "2010-01-01", end, "engagedViews,views,averageViewPercentage,subscribersGained",
+                                          dimensions="video", sort="-engagedViews", maxResults=200)
+                        week = _analytics(access[key], c["id"], start7, end, "engagedViews", dimensions="video", sort="-engagedViews", maxResults=200)
+                    except urllib.error.HTTPError as e2:
+                        res = {"ok": False, "err": f"분석 API 오류 {e2.code}"}
+                        break
+                else:
+                    res = {"ok": False, "err": f"분석 API 오류 {e.code}"}
+                    break
             except urllib.error.URLError as e:
                 res = {"ok": False, "err": f"분석 API 연결 실패 {type(e).__name__}"}
                 break
             w = {r[0]: r[1] for r in week.get("rows") or []}
-            for vid, eng, views, avp, subs in life.get("rows") or []:
-                out["videos"][vid] = {"eng": int(eng), "views": int(views), "avp": round(float(avp), 1), "subs": int(subs), "eng7": int(w.get(vid, 0))}
-            res = {"ok": True, "err": None, "n": len(life.get("rows") or [])}
+            tot_likes, tot_dis = 0, 0
+            for row in life.get("rows") or []:
+                if full_m:
+                    vid, eng, views, avp, avd, subs, subs_lost, likes, dislikes, shares = row
+                    rec = {"eng": int(eng), "views": int(views), "avp": round(float(avp), 1), "avd": int(round(float(avd))),
+                           "subs": int(subs), "subs_lost": int(subs_lost), "likes": int(likes), "dislikes": int(dislikes),
+                           "shares": int(shares), "eng7": int(w.get(vid, 0))}
+                    tot_likes += int(likes)
+                    tot_dis += int(dislikes)
+                else:
+                    vid, eng, views, avp, subs = row
+                    rec = {"eng": int(eng), "views": int(views), "avp": round(float(avp), 1), "subs": int(subs), "eng7": int(w.get(vid, 0))}
+                out["videos"][vid] = rec
+            res = {"ok": True, "err": None, "n": len(life.get("rows") or []),
+                   **({"likes": tot_likes, "dislikes": tot_dis} if full_m else {})}
             try:
                 out["ypp"][c["name"]] = ypp_numbers(access[key], c["id"], now)
             except (urllib.error.HTTPError, urllib.error.URLError) as e:   # 못 받으면 지난 값 그대로(수익 조건 화면은 '언제 기준'을 같이 보여 줌)
@@ -507,16 +534,17 @@ def collect_booked(now, info):
 
 # ---------------------------------------------------------------- 누가 보는지(유튜브 분석 API, 2026-10-22 개편)
 AUDIENCE_EVERY_HOURS = 6
+AUDIENCE_VER = 2
 
 
 def collect_audience(now, info):
-    """채널마다 시청자: 나이×성별(90일)·국가·유입 경로·검색어·기기·구독 여부·쇼츠/본편(28일) + 최근 90일 일별(조회·유효·시청 시간·구독 +/−·좋아요·공유)
+    """채널마다 시청자: 나이×성별(90일)·국가·유입 경로·검색어·기기·구독 여부·쇼츠/본편(28일) + 최근 90일 일별(조회·유효·시청 시간·구독 +/−·좋아요·공유·싫어요·댓글)
     + 수익(파트너 채널, 수익 읽기 권한이 있을 때만). 분석 수치는 하루 한두 번 바뀌어서 6시간마다만 받는다."""
     old = load("audience.json", {})
     names = {c["name"] for c in info}
     auth = engaged_auth()
     keys = sorted((auth or {}).get("tokens") or {})
-    if (old.get("at") and now - datetime.fromisoformat(old["at"]) < timedelta(hours=AUDIENCE_EVERY_HOURS) and names <= set(old.get("channels", {}))
+    if (old.get("ver") == AUDIENCE_VER and old.get("at") and now - datetime.fromisoformat(old["at"]) < timedelta(hours=AUDIENCE_EVERY_HOURS) and names <= set(old.get("channels", {}))
             and old.get("keys") == keys):   # 새로 연결한 채널이 있으면 6시간을 기다리지 않는다
         return
     access = access_tokens(auth) if auth else {}
@@ -524,19 +552,31 @@ def collect_audience(now, info):
         return
     day = lambda n: (now - timedelta(days=n)).strftime("%Y-%m-%d")
     end, s28, s90 = now.strftime("%Y-%m-%d"), day(28), day(90)
-    out = {"at": now.isoformat(timespec="minutes"), "keys": keys, "channels": {}}
+    out = {"ver": AUDIENCE_VER, "at": now.isoformat(timespec="minutes"), "keys": keys, "channels": {}}
     for c in info:
         prev = (old.get("channels") or {}).get(c["name"]) or {}
-        tok, res = None, {"ok": False, "err": "연결 안 됨"}
+        tok, res, has_dis = None, {"ok": False, "err": "연결 안 됨"}, True
         for key in ([c["id"]] if c["id"] in access else []) + [k for k in access if k != c["id"]]:
             try:
-                daily = _analytics(access[key], c["id"], s90, end, "views,engagedViews,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,shares",
+                daily = _analytics(access[key], c["id"], s90, end,
+                                   "views,engagedViews,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,shares,dislikes,comments",
                                    dimensions="day", sort="day")
                 tok = access[key]
                 break
             except urllib.error.HTTPError as e:
                 if e.code in (401, 403):
                     continue
+                if e.code == 400:
+                    has_dis = False
+                    try:
+                        daily = _analytics(access[key], c["id"], s90, end,
+                                           "views,engagedViews,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,shares",
+                                           dimensions="day", sort="day")
+                        tok = access[key]
+                        break
+                    except urllib.error.HTTPError as e2:
+                        res = {"ok": False, "err": f"분석 API 오류 {e2.code}"}
+                        break
                 res = {"ok": False, "err": f"분석 API 오류 {e.code}"}
                 break
             except urllib.error.URLError as e:
@@ -556,7 +596,8 @@ def collect_audience(now, info):
                 miss.append(extra.get("dimensions", metrics))
             return None
 
-        r = {"ok": True, "err": None, "daily": {"cols": ["day", "views", "engaged", "minutes", "avd", "gained", "lost", "likes", "shares"],
+        cols = ["day", "views", "engaged", "minutes", "avd", "gained", "lost", "likes", "shares"] + (["dislikes", "comments"] if has_dis else [])
+        r = {"ok": True, "err": None, "daily": {"cols": cols,
                                                 "rows": [[x[0]] + [round(v) if isinstance(v, float) else v for v in x[1:]] for x in daily.get("rows") or []]}}
         rows = q(s90, "viewerPercentage", dimensions="ageGroup,gender", sort="ageGroup")
         r["age_gender"] = [[a, g, round(v, 1)] for a, g, v in rows] if rows else []
@@ -742,6 +783,203 @@ def collect_reach(now, info):
         out["channels"][c["name"]] = r
     save("reach.json", out)
     print("· 노출 보고서: " + ", ".join(f"{n} {str(len(r['vd'])) + '일치' if r['ok'] else r['err'][:14]}" for n, r in out["channels"].items()))
+
+
+# ---------------------------------------------------------------- 댓글 단점·시청자 반응 분석(2026-12-05)
+#   유튜브 데이터 API commentThreads(영상당 1유닛)로 채널별 최근/주요 영상 댓글을 6시간마다 수집,
+#   채널 주인 본인 댓글은 제외하고 '영상/채널 자체를 향한 단점 지적' 6개 유형 + '질문·소재 요청' + '칭찬' + '주제 토론'으로 정밀 분류한다.
+CRIT_CATS = (
+    ("fact", "정보 오류·팩트 지적", "사실표 1차 사료·연도·수치를 대본 단계에서 이중 교차검증하고, 논란 주제는 양쪽 근거를 균형 있게 제시하세요"),
+    ("clickbait", "제목·썸네일 낚시/어그로", "썸네일·제목에서 약속한 핵심 답변을 첫 30초 안에 바로 보여 주고, 과도한 생략·과장 문구를 줄이세요"),
+    ("voice", "나레이션·발음·AI 목소리", "TTS 전수 Whisper 검수·실청음으로 어색한 발음·더듬 구간을 핀셋 재녹음하고 말 속도와 톤을 자연스럽게 맞추세요"),
+    ("edit", "자막·오타·편집·음향", "최종 인코딩 전 자막 오타·싱크·BGM 볼륨(-16 LUFS)·중복 컷 여부를 체크리스트로 사전 검수하세요"),
+    ("depth", "내용 깊이·전개/길이 아쉬움", "서론을 15초 내로 압축하고 숫자·사례·결론 밀도를 높여 '뻔하다·지루하다' 반응을 줄이세요"),
+    ("churn", "실망·구독 이탈 신호", "기존 시청자가 기대하는 핵심 포맷·품질을 점검하고, 거부감이 컸던 편과 잘 된 편의 차이를 바로 반영하세요"),
+)
+_CRIT_META = {k: (lab, fix) for k, lab, fix in CRIT_CATS}
+
+_RE_PRAISE = re.compile(
+    r"잘\s*봤|잘\s*보고|재밌|재미있|유익|최고|감사|응원|구독\s*(했|눌|하고|합|갑)|좋아요\s*눌|퀄리티\s*(좋|대박|미쳤|최고)|정리\s*잘|이해\s*(가\s*)?쏙|대박|화이팅|파이팅|꿀잼|레전드|명작|흥미롭|도움\s*(이\s*)?됐|인생\s*유튜버|좋은\s*(분석|영상|정보|내용)|잘\s*만드|잘만드|목소리\s*좋|성우\s*(좋|최고)|편집\s*(좋|잘)"
+)
+_RE_BUT = re.compile(r"근데|그런데|하지만|다만|아쉬|아쉽|하나만|오타|발음|틀렸|틀림|잘못|수정|정정|별로|불편|거슬|시끄|안\s*들|안\s*보")
+_RE_REQ = re.compile(
+    r"다음엔|다음에는|다뤄\s*주|다뤄주|만들어\s*주|만들어주|분석해\s*주|분석해주|비교해\s*주|비교해주|알려\s*주세|알려주세|궁금합니다|궁금해요|궁금하네|이것도\s*해|요청합|후속편|다음\s*편|2편\s*(도|은|좀|기대|만들)"
+)
+# 각 단점 유형: 영상/채널 제작 자체를 겨냥한 표현만 정밀 매칭 (뉴스 대상 비판 오탐 방지)
+_RE_VOICE_ANCHOR = re.compile(r"목소리|성우|발음|말투|억양|음성|낭독|더빙|기계음|TTS|로봇\s*소리|AI\s*(목소리|음성|성우|나레)")
+_RE_VOICE_NEG = re.compile(r"어색|이상|불편|거슬|답답|느려|느리|빨라|빠르|티\s*(가|나|남|난)|별로|싫|못\s*듣|듣기\s*(싫|힘|불편|거슬)|고쳐|바꿔|틀렸|틀림|더듬|짜증|힘들|졸려|딱딱|기계|로봇|어눌|웅얼|부자연|읽는\s*것\s*같|읽는\s*느낌")
+_RE_VOICE_GOOD = re.compile(r"(목소리|성우|발음|말투|음성)[^\n.!?]{0,12}(좋|최고|편안|깔끔|차분|꿀|멋|잘)")
+
+_RE_EDIT_ANCHOR = re.compile(r"자막|오타(?!니)|오역|편집|화면|화질|싱크|브금|BGM|배경음|배경음악|볼륨|소리\s*(가|만|좀|너무)|잡음|노이즈|자료화면|그래프|차트|글씨|폰트|가독성|사진이|그림이|이미지가|AI\s*(그림|영상|이미지|사진)")
+_RE_EDIT_NEG = re.compile(r"오타(?!니)|오역|틀렸|틀림|잘못\s*(됐|되었|나왔|적|표기|넣)|이상\s*(하|해|함|한)|겹\s*(치|쳐|침)|안\s*맞|안맞|안\s*보|안\s*들|시끄|너무\s*(크|작|빠|느)|거슬|불편|별로|구려|조잡|어지|정신\s*없|고쳐|수정\s*(해|좀|바랍)|중복|반복\s*(되|돼|하)|깨짐|깨져|끊김|끊겨|엉뚱|어색|티\s*(가|나|남|난)|화질\s*구|싱크\s*안|잘렸|잘림")
+_RE_TYPO_SOLO = re.compile(r"자막\s*오타|오타(?!니)\s*(가|있|났|네|입|많|수정|좀)|오역\s*(이|있|났|네)")
+
+_RE_CLICKBAIT = re.compile(
+    r"어그로|낚시\s*(성|영상|제목|썸네일|네|냐|임|다|질|하)|낚였|클릭베이트|제목\s*(장사|사기|어그로|낚시|이랑\s*다르|과\s*다르|만\s*보고)|썸네일\s*(사기|낚시|어그로|이랑\s*다르|만\s*보고)|본론\s*(이|은)?\s*언제|언제\s*나오|시간\s*(낭비|아깝)|알맹이\s*(가\s*)?없|내용이\s*없|질질\s*끌"
+)
+_RE_FACT_DIRECT = re.compile(
+    r"영상\s*(이|의|에서|속)?\s*(잘못|틀렸|틀림|틀린|오류|왜곡|과장|주장|구라|거짓|사실과\s*다|편향|선동|억지|오해)|"
+    r"(틀린|잘못된)\s*(정보|내용|사실|수치|통계|자료|설명)|"
+    r"팩트\s*(가\s*틀|체크\s*좀|오류|가\s*아닌|와\s*다르)|사실과\s*다르|사실이\s*아닙|"
+    r"(조사|공부|확인|검증)\s*좀\s*(하|해|하고)|정정\s*(해|부탁|바랍)|수정\s*(해\s*주|해주|바랍|부탁)|"
+    r"공포\s*조장|뇌피셜|편파적|한쪽\s*(입장|측|면)만|근거\s*(가\s*)?없|렉카|억까"
+)
+_RE_FACT_ANCHOR = re.compile(r"유튜버|제작자|영상|설명|자료|정보|수치|통계|연도|날짜|계산|출처")
+_RE_FACT_NEG = re.compile(r"틀렸|틀림|틀린|오류|잘못\s*(됐|되었|알|나왔|적|표기|설명|전달)|아닙니다|아니에요|아닌데요|다릅니다|왜곡|누락|빼먹|빠졌|부정확|과장이\s*심|과장됐|선동|편향|편파|거짓")
+
+_RE_DEPTH = re.compile(
+    r"지루\s*(하|해|함|했)|졸려|졸림|루즈\s*(하|해)|늘어지|서론\s*(이|만)\s*길|앞부분\s*(이|만)\s*길|영상\s*(이|만)\s*너무\s*길|핵심만\s*(말|좀|요약)|결론\s*(만|이\s*없|이\s*뭐)|"
+    r"깊이\s*(가\s*)?(없|부족)|겉핥기|수박\s*겉|뻔한\s*(내용|얘기|이야기|소리)|다\s*아는\s*(내용|얘기|이야기)|대충\s*만들|성의\s*(가\s*)?없|복붙|짜깁기|챗지피티|GPT\s*(로|가)\s*쓴|"
+    r"설명\s*(이\s*)?(부족|미흡|어렵|불친절)|영상\s*이해\s*(가\s*)?안|(영상|편집|설명|자막|목소리|내용|구성)[^\n.!?]{0,14}(아쉽|아쉬운|단점|보완|개선)"
+)
+_RE_CHURN = re.compile(
+    r"구독\s*취소|구취|채널\s*차단|관심\s*없음\s*(눌|누르|체크|박)|다시는\s*안\s*봄|안\s*보겠|영상\s*실망|채널\s*실망|노잼|재미\s*없|싫어요\s*눌|비추\s*(눌|합|박)|퀄리티\s*(가\s*)?떨어|예전\s*(이|보다)\s*(나|못|떨어)|초심\s*(을\s*)?잃"
+)
+
+
+def classify_comment(text):
+    """시청자 댓글을 (kind, cat)으로 분류한다.
+    kind: 'crit'(영상/채널 단점 지적) | 'request'(질문·소재 요청) | 'praise'(칭찬·응원) | 'discuss'(주제 토론·일반 의견)
+    cat:  crit 일 때 6대 단점 카테고리 키, 아니면 None"""
+    t = re.sub(r"\s+", " ", (text or "").strip())
+    if len(t) < 2:
+        return "discuss", None
+    praise = bool(_RE_PRAISE.search(t))
+    has_but = bool(_RE_BUT.search(t))
+    # 순수 칭찬(단점 전환어 없음)은 오탐 방지 위해 먼저 보호
+    if praise and not has_but and not _RE_TYPO_SOLO.search(t) and not _RE_CLICKBAIT.search(t) and not _RE_CHURN.search(t):
+        return ("request", None) if _RE_REQ.search(t) else ("praise", None)
+    # 1) 구독 이탈/강한 거부감
+    if _RE_CHURN.search(t):
+        return "crit", "churn"
+    # 2) 제목·썸네일 낚시/어그로
+    if _RE_CLICKBAIT.search(t):
+        return "crit", "clickbait"
+    # 3) 나레이션·발음·AI 목소리
+    if _RE_VOICE_ANCHOR.search(t) and _RE_VOICE_NEG.search(t) and not (_RE_VOICE_GOOD.search(t) and not has_but):
+        return "crit", "voice"
+    # 4) 자막·오타·편집·음향
+    if _RE_TYPO_SOLO.search(t) or (_RE_EDIT_ANCHOR.search(t) and _RE_EDIT_NEG.search(t)):
+        return "crit", "edit"
+    # 5) 정보 오류·팩트 지적
+    if _RE_FACT_DIRECT.search(t) or (_RE_FACT_ANCHOR.search(t) and _RE_FACT_NEG.search(t)):
+        return "crit", "fact"
+    # 6) 내용 깊이·전개/길이 아쉬움
+    if _RE_DEPTH.search(t):
+        return "crit", "depth"
+    if _RE_REQ.search(t):
+        return "request", None
+    if praise:
+        return "praise", None
+    return "discuss", None
+
+
+def _comment_threads(vid, limit=35):
+    """commentThreads.list — 댓글 사용 중지(403)·삭제(404) 시 예외로 전체 수집이 멈추지 않게 조용히 [] 반환"""
+    url = API + "commentThreads?" + urllib.parse.urlencode({
+        "part": "snippet", "videoId": vid, "order": "relevance", "maxResults": limit, "textFormat": "plainText", "key": KEY,
+    })
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return json.load(r).get("items") or []
+    except (urllib.error.HTTPError, urllib.error.URLError, ValueError):
+        return []
+
+
+def collect_comments(now, info, videos):
+    """채널별 최근/주요 영상 댓글을 6시간마다 수집·분류해 data/comments.json에 저장(영상당 1유닛, 총 ~60유닛)."""
+    old = load("comments.json", {})
+    names = {c["name"] for c in info}
+    if (old.get("ver") == COMMENTS_VER and old.get("at")
+            and now - datetime.fromisoformat(old["at"]) < timedelta(hours=COMMENTS_EVERY_HOURS)
+            and names <= set(old.get("channels", {}))):
+        return
+    if not KEY:
+        return
+    eng_v = (load("engaged.json", {}).get("videos") or {})
+    out = {"ver": COMMENTS_VER, "at": now.isoformat(timespec="minutes"), "channels": {}}
+    total_calls = 0
+    for c in info:
+        name, cid = c["name"], c["id"]
+        mine = [(vid, v) for vid, v in videos.items() if v.get("ch") == name and v.get("public", True) and (v.get("comments") or 0) >= 1]
+        if not mine:
+            out["channels"][name] = {"ok": True, "sampled_vids": 0, "total": 0, "counts": {"crit": 0, "praise": 0, "request": 0, "discuss": 0},
+                                     "cats": {k: 0 for k, _, _ in CRIT_CATS}, "crit_samples": [], "req_samples": [], "by_vid": {}}
+            continue
+        # 최근 45일 댓글 있는 영상 최대 5편 + 댓글 최다 3편 + 싫어요 최다 2편 (중복 제거, 채널당 최대 10편)
+        recent = sorted([(vid, v) for vid, v in mine if (now - parse_time(v["published"])).total_seconds() <= 45 * 86400],
+                        key=lambda x: (-x[1].get("comments", 0), x[1]["published"]))[:5]
+        top_cm = sorted(mine, key=lambda x: -x[1].get("comments", 0))[:4]
+        top_dis = sorted(mine, key=lambda x: -(eng_v.get(x[0], {}).get("dislikes") or 0))[:2]
+        picked, seen_v = [], set()
+        for vid, v in recent + top_cm + top_dis:
+            if vid not in seen_v:
+                seen_v.add(vid)
+                picked.append((vid, v))
+            if len(picked) >= 10:
+                break
+        counts = {"crit": 0, "praise": 0, "request": 0, "discuss": 0}
+        cats = {k: 0 for k, _, _ in CRIT_CATS}
+        crit_samples, req_samples, by_vid = [], [], {}
+        for vid, v in picked:
+            items = _comment_threads(vid, limit=50)
+            total_calls += 1
+            vc, vp, vr, vt = 0, 0, 0, 0
+            vcats = {}
+            vurl = f"https://www.youtube.com/{'shorts/' if v.get('short') else 'watch?v='}{vid}"
+            for it in items:
+                sn = (it.get("snippet") or {}).get("topLevelComment", {}).get("snippet") or {}
+                if (sn.get("authorChannelId") or {}).get("value") == cid:
+                    continue   # 채널 주인 본인 고정댓글·답변 제외
+                txt = re.sub(r"\s+", " ", (sn.get("textDisplay") or "").strip())
+                if not txt:
+                    continue
+                kind, cat = classify_comment(txt)
+                counts[kind] += 1
+                vt += 1
+                lk = int(sn.get("likeCount") or 0)
+                at = (sn.get("publishedAt") or "")[:10]
+                author = (sn.get("authorDisplayName") or "")[:24]
+                if kind == "crit":
+                    vc += 1
+                    cats[cat] = cats.get(cat, 0) + 1
+                    vcats[cat] = vcats.get(cat, 0) + 1
+                    crit_samples.append({"vid": vid, "title": v["title"][:60], "url": vurl, "cat": cat,
+                                         "text": txt[:220], "likes": lk, "at": at, "author": author})
+                elif kind == "request":
+                    vr += 1
+                    req_samples.append({"vid": vid, "title": v["title"][:60], "url": vurl,
+                                        "text": txt[:200], "likes": lk, "at": at, "author": author})
+                elif kind == "praise":
+                    vp += 1
+            if vt:
+                top_cat = max(vcats.items(), key=lambda x: x[1])[0] if vcats else None
+                by_vid[vid] = {"total": vt, "crit": vc, "praise": vp, "req": vr, "top_cat": top_cat}
+        crit_samples.sort(key=lambda x: (-x["likes"], x["at"]))
+        req_samples.sort(key=lambda x: (-x["likes"], x["at"]))
+        # 카테고리 다양성 확보(각 카테고리 상위 3개 + 좋아요 상위 보충, 총 24건)
+        kept, used = [], set()
+        for k, _, _ in CRIT_CATS:
+            for i, x in enumerate(crit_samples):
+                if x["cat"] == k and i not in used and sum(1 for y in kept if y["cat"] == k) < 4:
+                    kept.append(x)
+                    used.add(i)
+        for i, x in enumerate(crit_samples):
+            if i not in used and len(kept) < 24:
+                kept.append(x)
+                used.add(i)
+        kept.sort(key=lambda x: -x["likes"])
+        tot = sum(counts.values())
+        out["channels"][name] = {
+            "ok": True, "sampled_vids": len(picked), "total": tot, "counts": counts, "cats": cats,
+            "crit_rate": round(counts["crit"] / tot * 100, 1) if tot else 0.0,
+            "praise_rate": round(counts["praise"] / tot * 100, 1) if tot else 0.0,
+            "req_rate": round(counts["request"] / tot * 100, 1) if tot else 0.0,
+            "crit_samples": kept, "req_samples": req_samples[:12], "by_vid": by_vid,
+        }
+    save("comments.json", out)
+    print(f"· 댓글 분석({total_calls}유닛): " + ", ".join(
+        f"{n} {r['total']}개(단점 {r['counts']['crit']})" for n, r in out["channels"].items() if r.get("total")))
 
 
 # ---------------------------------------------------------------- 인스타(메타 공식 API, 2026-10-22)
@@ -1062,6 +1300,10 @@ def collect():
         collect_reach(now, info)
     except Exception as e:
         print(f"! 노출 보고서 실패: {type(e).__name__}")
+    try:
+        collect_comments(now, info, videos)
+    except Exception as e:
+        print(f"! 댓글 분석 실패: {type(e).__name__}")
     try:
         collect_insta(now)
     except Exception as e:
@@ -1510,13 +1752,22 @@ def avp_band(dur):
 
 
 def studio_snapshot():
-    """브라우저 에이전트가 스튜디오에서 읽어 둔 노출·클릭률(가장 최근 파일). 리포팅 API 보고서가 아직 없는 채널에만 쓴다"""
-    for f in sorted((ROOT / "reach").glob("studio_*.json"), reverse=True):
+    """브라우저 에이전트가 스튜디오에서 읽어 둔 노출·클릭률(모든 studio_*.json 을 최신순 병합). 리포팅 API 보고서가 없는 채널에만 쓴다"""
+    files = sorted((ROOT / "reach").glob("studio_*.json"))
+    merged = {"at": None, "period": None, "channels": {}}
+    for f in files:
         try:
-            return json.loads(f.read_text(encoding="utf-8"))
+            d = json.loads(f.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-    return {}
+        if d.get("at"):
+            merged["at"] = d["at"]
+        if d.get("period"):
+            merged["period"] = d["period"]
+        for cid, x in (d.get("channels") or {}).items():
+            if x.get("ok") and (x.get("videos") or x.get("total")):
+                merged["channels"][cid] = dict(x, _at=d.get("at"), _period=d.get("period"))
+    return merged if merged["channels"] else {}
 
 
 def _pct(a, b, d=1):
@@ -1580,8 +1831,8 @@ def reach_view(now, info, videos, engaged):
                 a = src.setdefault(src_group(t.get("key") or t.get("label")), [0, 0.0])
                 a[0] += imp
                 a[1] += imp * (t.get("ctr") or 0) / 100
-            P = snap.get("period") or {}
-            basis = {"kind": "studio", "start": P.get("start"), "end": P.get("end"), "at": snap.get("at")}
+            P = x.get("_period") or snap.get("period") or {}
+            basis = {"kind": "studio", "start": P.get("start"), "end": P.get("end"), "at": x.get("_at") or snap.get("at")}
         else:
             out_ch[name] = {"ok": False, "why": r.get("err") if r.get("err") and not r.get("ok") else
                             "노출 보고서 준비 중 — 작업을 만든 뒤 48시간 안에 처음 나와요" if r.get("ok") else "아직 수집 전", "since": r.get("since")}
@@ -1780,9 +2031,15 @@ def build(ctx):
                      "like_rate": round(v["likes"] / v["views"] * 100, 2) if v["views"] else None,
                      "comment_rate": round(v["comments"] / v["views"] * 100, 2) if v["views"] else None,
                      "early": checks, "tracked": bool(e) or age <= 2, **({} if v.get("public", True) else {"public": False}),
-                     # 유효 조회수(유튜브 분석): eng 유효 · eviews 분석 조회수(다시 보기 포함) · erate 유효 비율 · avp 평균 시청 비율 · esubs 구독 증가 · eng7 최근 7일 유효
+                     # 유효 조회수(유튜브 분석): eng 유효 · eviews 분석 조회수(다시 보기 포함) · erate 유효 비율 · avp 평균 시청 비율 · esubs 구독 증가 · eng7 최근 7일 유효 · dislikes 싫어요
                      **({"eng": ev[vid]["eng"], "eviews": ev[vid]["views"], "erate": round(ev[vid]["eng"] / ev[vid]["views"] * 100, 1) if ev[vid]["views"] else None,
-                         "avp": ev[vid]["avp"], "esubs": ev[vid]["subs"], "eng7": ev[vid]["eng7"]} if vid in ev else {}),
+                         "avp": ev[vid]["avp"], "esubs": ev[vid]["subs"], "eng7": ev[vid]["eng7"],
+                         **({"avd": ev[vid]["avd"]} if "avd" in ev[vid] else {}),
+                         **({"subs_lost": ev[vid]["subs_lost"]} if "subs_lost" in ev[vid] else {}),
+                         **({"alikes": ev[vid]["likes"], "dislikes": ev[vid]["dislikes"],
+                             "approval": round(ev[vid]["likes"] / (ev[vid]["likes"] + ev[vid]["dislikes"]) * 100, 1)
+                             if (ev[vid]["likes"] + ev[vid]["dislikes"]) > 0 else None} if "dislikes" in ev[vid] else {}),
+                         **({"shares": ev[vid]["shares"]} if "shares" in ev[vid] else {})} if vid in ev else {}),
                      "url": f"https://www.youtube.com/{'shorts/' if v['short'] else 'watch?v='}{vid}"})
 
     # 주간 리포트
@@ -1872,7 +2129,396 @@ def build(ctx):
     except Exception as e:   # 진단이 깨져도 나머지 화면은 그대로
         print(f"! 노출 진단 실패: {type(e).__name__}: {e}")
         data["reach"] = None
+    try:
+        cm_raw = load("comments.json", {})
+        cm_ch = _remap_dict(cm_raw.get("channels"), alias, listed_set if listed else None)
+        data["diagnosis"] = build_diagnosis(now, chans, vids, engaged, aud_ch, data["reach"], {"at": cm_raw.get("at"), "channels": cm_ch}, data["cadence"])
+    except Exception as e:
+        print(f"! 종합 진단 생성 실패: {type(e).__name__}: {e}")
+        data["diagnosis"] = None
     return data
+
+
+# ---------------------------------------------------------------- 채널별 종합 진단 엔진(2026-12-05)
+#   조회수가 안 나온 이유 · 당장 뭘 바꿔야 하나 · 영상 시청자(연령/성별/유입/검색어) · 썸네일 클릭률(CTR) 심층 · 싫어요/호감도 · 댓글 단점 분석
+_SRC_DIAG_LABEL = {
+    "BROWSE": "탐색(홈·구독 피드)", "SUGGESTED": "추천 동영상(옆·끝)", "SEARCH": "유튜브 검색",
+    "SHORTS": "쇼츠 피드", "CHANNEL": "채널 페이지", "EXTERNAL": "외부 유입", "OTHER": "기타",
+}
+_AGE_KR = {"age13-17": "13~17세", "age18-24": "18~24세", "age25-34": "25~34세", "age35-44": "35~44세",
+           "age45-54": "45~54세", "age55-64": "55~64세", "age65-": "65세+"}
+_GEN_KR = {"male": "남성", "female": "여성", "user_specified": "기타"}
+_WD_KR = ("월", "화", "수", "목", "금", "토", "일")
+
+
+def _title_features(items):
+    if not items:
+        return {}
+    n = len(items)
+    return {
+        "n": n,
+        "len": round(sum(len(x["title"]) for x in items) / n, 1),
+        "num": round(sum(1 for x in items if re.search(r"\d", x["title"])) / n * 100),
+        "qmark": round(sum(1 for x in items if "?" in x["title"]) / n * 100),
+        "quote": round(sum(1 for x in items if re.search(r"['\"“”‘’]", x["title"])) / n * 100),
+        "dur": round(sum(x["dur"] for x in items) / n),
+        "ctr": round(sum(x["ctr"] for x in items if x.get("ctr") is not None) / max(1, sum(1 for x in items if x.get("ctr") is not None)), 2),
+    }
+
+
+def build_diagnosis(now, chans, vids, engaged, aud_ch, reach, comments, cadence_data):
+    r_ch = (reach or {}).get("channels") or {}
+    r_vids = {v["id"]: v for v in ((reach or {}).get("videos") or [])}
+    ev = (engaged or {}).get("videos") or {}
+    cm_all = (comments or {}).get("channels") or {}
+    cad_by = {r["name"]: r for r in ((cadence_data or {}).get("rows") or [])}
+    out_ch = {}
+
+    for c in chans:
+        name = c["name"]
+        mine = [v for v in vids if v["ch"] == name and v.get("public", True)]
+        rc = r_ch.get(name) or {}
+        A = aud_ch.get(name) if isinstance(aud_ch.get(name), dict) and aud_ch[name].get("ok") else None
+        cm = cm_all.get(name) or {}
+        cad = cad_by.get(name) or {}
+        by_vid_cm = cm.get("by_vid") or {}
+
+        # ── 1) 통합 영상별 지표 리스트
+        merged_v = []
+        for v in mine:
+            vid = v["id"]
+            rv = r_vids.get(vid) or {}
+            e1 = ev.get(vid) or {}
+            c1 = by_vid_cm.get(vid) or {}
+            alikes = e1.get("likes") if "likes" in e1 else v.get("likes")
+            dis = e1.get("dislikes") if "dislikes" in e1 else None
+            appr = round(alikes / (alikes + dis) * 100, 1) if (dis is not None and alikes is not None and (alikes + dis) > 0) else None
+            dis_rate = round(dis / (alikes + dis) * 100, 1) if (dis is not None and alikes is not None and (alikes + dis) > 0) else None
+            avp = rv.get("avp") if rv.get("avp") is not None else v.get("avp")
+            avd = rv.get("avd") if rv.get("avd") is not None else v.get("avd")
+            e24 = (v.get("early") or {}).get("24") or {}
+            merged_v.append({
+                "id": vid, "title": v["title"], "thumb": v["thumb"], "url": v["url"], "short": bool(v["short"]),
+                "dur": v["dur"], "published": v["published"], "age": v["age"], "views": v["views"], "gain7": v.get("gain7"),
+                "imp": rv.get("imp"), "ctr": rv.get("ctr"), "avp": avp, "avd": avd, "kept": rv.get("kept"),
+                "top_src": rv.get("top_src"), "v": rv.get("v"),
+                "likes": alikes, "dislikes": dis, "approval": appr, "dis_rate": dis_rate,
+                "comments": v.get("comments", 0), "crit": c1.get("crit", 0), "cm_n": c1.get("total", 0), "top_cat": c1.get("top_cat"),
+                "e24_ratio": e24.get("ratio"), "e24_views": e24.get("views"),
+            })
+
+        longs = [x for x in merged_v if not x["short"]]
+        shorts = [x for x in merged_v if x["short"]]
+        shorts_led = bool(rc.get("shorts_led")) if rc.get("ok") else (c.get("shorts_views", 0) > 2.5 * max(c.get("long_views", 0), 1) and len(shorts) >= 3)
+
+        # ── 2) 시청자 페르소나 분석
+        aud_sum = {"ok": bool(A)}
+        if A:
+            ag = A.get("age_gender") or []
+            top_cells = sorted(ag, key=lambda x: -x[2])[:3]
+            male_pct = round(sum(x[2] for x in ag if x[1] == "male"), 1)
+            female_pct = round(sum(x[2] for x in ag if x[1] == "female"), 1)
+            tot_mf = male_pct + female_pct
+            sb = A.get("subscribed") or []
+            sb_tot = sum(x[1] for x in sb) or 1
+            unsub = next((x for x in sb if x[0] == "UNSUBSCRIBED"), None)
+            sub_row = next((x for x in sb if x[0] == "SUBSCRIBED"), None)
+            tr = A.get("traffic") or []
+            tr_tot = sum(x[1] for x in tr) or 1
+            co = A.get("country") or []
+            co_tot = sum(x[1] for x in co) or 1
+            dv = A.get("device") or []
+            dv_tot = sum(x[1] for x in dv) or 1
+            aud_sum.update({
+                "top_cells": [[_AGE_KR.get(a, a), _GEN_KR.get(g, g), round(p, 1)] for a, g, p in top_cells],
+                "top_label": f"{_AGE_KR.get(top_cells[0][0], top_cells[0][0])} {_GEN_KR.get(top_cells[0][1], '')} ({top_cells[0][2]:.1f}%)" if top_cells else None,
+                "male_pct": round(male_pct / tot_mf * 100, 1) if tot_mf else None,
+                "female_pct": round(female_pct / tot_mf * 100, 1) if tot_mf else None,
+                "age_gender": ag,
+                "traffic": [[k, v, m, round(v / tr_tot * 100, 1)] for k, v, m in tr[:8]],
+                "search": (A.get("search") or [])[:15],
+                "country": [[k, v, round(v / co_tot * 100, 1)] for k, v, _ in co[:8]],
+                "device": [[k, v, round(v / dv_tot * 100, 1)] for k, v, _ in dv],
+                "subscribed": sb,
+                "unsub_pct": round(unsub[1] / sb_tot * 100, 1) if unsub else None,
+                "sub_avd": sub_row[2] if sub_row else None,
+                "unsub_avd": unsub[2] if unsub else None,
+                "content": A.get("content") or [],
+            })
+        # 요일별 최고 성적 계산
+        wd_base = [v for v in mine if v["views"] > 0 and v["age"] >= 1]
+        best_wd = None
+        if len(wd_base) >= 5:
+            wd_meds = []
+            for k in range(7):
+                grp = [v for v in wd_base if v["pub_wd"] == k]
+                if len(grp) >= 2:
+                    vals = sorted([(v.get("early") or {}).get("24", {}).get("views") or v["per_day"] for v in grp])
+                    wd_meds.append((_WD_KR[k], len(grp), vals[len(vals) // 2]))
+            if wd_meds:
+                bw = max(wd_meds, key=lambda x: x[2])
+                best_wd = {"day": bw[0], "n": bw[1], "med": round(bw[2])}
+        aud_sum["best_weekday"] = best_wd
+
+        # ── 3) 썸네일 클릭률(CTR) 심층 분석
+        ctr_diag = {"ok": bool(rc.get("ok"))}
+        if rc.get("ok"):
+            imp_l, ctr_l, imp7 = rc.get("imp") or 0, rc.get("ctr"), rc.get("imp7")
+            pace_pct = round(imp7 * 4 / imp_l * 100) if (imp7 is not None and imp_l >= 28) else None
+            src_rows = []
+            src_tot_imp = sum(x[1] for x in (rc.get("src") or [])) or 1
+            for g, simp, sctr in (rc.get("src") or []):
+                sh = round(simp / src_tot_imp * 100, 1)
+                st = ""
+                note = ""
+                if g != "SHORTS" and sctr is not None:
+                    if g == "BROWSE":
+                        st = "bad" if sctr < 3.0 else "warn" if sctr < 4.5 else "good"
+                        note = "홈 피드 썸네일 첫인상 약함 — 문구·시선집중 개선" if st == "bad" else "보통 수준 — A/B 테스트로 상단 돌파 여지" if st == "warn" else "홈 피드 썸네일 경쟁력 양호"
+                    elif g == "SUGGESTED":
+                        st = "bad" if sctr < 2.0 else "warn" if sctr < 3.2 else "good"
+                        note = "연관 영상 옆에서 썸네일 존재감 부족 — 대비·핵심어 강화" if st == "bad" else "추천 영역 클릭 보통" if st == "warn" else "추천 피드 유입 양호"
+                    elif g == "SEARCH":
+                        st = "bad" if sctr < 3.5 else "warn" if sctr < 5.0 else "good"
+                        note = "검색어와 제목·썸네일 직결성 보강 필요" if st == "bad" else "검색 클릭 보통" if st == "warn" else "검색 의도 적중 양호"
+                src_rows.append({"key": g, "label": _SRC_DIAG_LABEL.get(g, g), "imp": simp, "ctr": sctr, "share": sh, "status": st, "note": note})
+            long_ctr_pool = [x for x in longs if (x.get("imp") or 0) >= 300 and x.get("ctr") is not None]
+            if len(long_ctr_pool) < 2:
+                long_ctr_pool = [x for x in longs if (x.get("imp") or 0) >= 50 and x.get("ctr") is not None]
+            long_ctr_pool.sort(key=lambda x: -x["ctr"])
+            best3 = [{k: x[k] for k in ("id", "title", "thumb", "url", "ctr", "imp", "views", "avp", "published")} for x in long_ctr_pool[:3]]
+            worst3 = [{k: x[k] for k in ("id", "title", "thumb", "url", "ctr", "imp", "views", "avp", "published")} for x in reversed(long_ctr_pool[-3:])] if len(long_ctr_pool) >= 4 else []
+            # 잘 눌린 편 vs 안 눌린 편 자동 패턴 비교
+            patterns = []
+            if len(long_ctr_pool) >= 6:
+                half = len(long_ctr_pool) // 2
+                hi_f = _title_features(long_ctr_pool[:half])
+                lo_f = _title_features(long_ctr_pool[-half:])
+                patterns = [
+                    {"label": "평균 제목 길이", "hi": f"{hi_f['len']}자", "lo": f"{lo_f['len']}자",
+                     "note": "짧고 직관적인 제목이 유리" if hi_f["len"] + 4 < lo_f["len"] else "구체적 맥락을 담은 제목이 유리" if hi_f["len"] > lo_f["len"] + 4 else "길이 영향 적음"},
+                    {"label": "숫자·금액 포함 비율", "hi": f"{hi_f['num']}%", "lo": f"{lo_f['num']}%",
+                     "note": "구체적 숫자가 들어간 편이 잘 눌림" if hi_f["num"] >= lo_f["num"] + 15 else "숫자 유무 차이 적음"},
+                    {"label": "의문형(?) 사용 비율", "hi": f"{hi_f['qmark']}%", "lo": f"{lo_f['qmark']}%",
+                     "note": "질문형 제목이 클릭을 끌어올림" if hi_f["qmark"] >= lo_f["qmark"] + 15 else "단정·사건형 제목이 더 잘 눌림" if lo_f["qmark"] >= hi_f["qmark"] + 15 else "비슷함"},
+                    {"label": "따옴표 인용 비율", "hi": f"{hi_f['quote']}%", "lo": f"{lo_f['quote']}%",
+                     "note": "발언·키워드 인용이 클릭에 효과적" if hi_f["quote"] >= lo_f["quote"] + 15 else "비슷함"},
+                ]
+            ctr_issues = []
+            if longs:
+                if imp_l < CH_IMP_FEW:
+                    ctr_issues.append(f"최근 28일 본편 노출이 {fmt(imp_l)}회로 적어 썸네일이 테스트될 기회 자체가 부족합니다.")
+                if ctr_l is not None and ctr_l < CTR_LOW:
+                    ctr_issues.append(f"본편 평균 클릭률 {ctr_l}%로 위험 구간({CTR_LOW:g}% 미만) — 썸네일 시인성·카피를 즉시 개편해야 합니다.")
+                elif ctr_l is not None and ctr_l < CTR_MID:
+                    ctr_issues.append(f"본편 클릭률 {ctr_l}%로 보통 하단({CTR_LOW:g}~{CTR_GOOD:g}%) — 상위권 썸네일 문법으로 통일하면 노출이 배로 늡니다.")
+                browse = next((s for s in src_rows if s["key"] == "BROWSE"), None)
+                sugg = next((s for s in src_rows if s["key"] == "SUGGESTED"), None)
+                if browse and browse["ctr"] is not None and browse["ctr"] < 3.5:
+                    ctr_issues.append(f"탐색(홈 피드) 클릭률이 {browse['ctr']}%로 낮음 — 첫 1초에 주제가 읽히도록 썸네일 문구를 2줄 8자 이내로 압축하세요.")
+                if sugg and sugg["ctr"] is not None and sugg["ctr"] < 2.2 and sugg["share"] >= 20:
+                    ctr_issues.append(f"추천 영역 노출 비중은 {sugg['share']}%인데 클릭률이 {sugg['ctr']}% — 작은 모바일 썸네일에서도 대비가 살아나게 인물·숫자를 키우세요.")
+                if best3 and worst3 and (best3[0]["ctr"] - worst3[0]["ctr"]) >= 2.5:
+                    ctr_issues.append(f"최고({best3[0]['ctr']}%)와 최저({worst3[0]['ctr']}%) 클릭률 격차가 {best3[0]['ctr'] - worst3[0]['ctr']:.1f}%p로 큼 — 잘 눌린 상위 3편의 레이아웃을 표준 템플릿으로 고정하세요.")
+            ctr_diag.update({"ctr": ctr_l, "imp": imp_l, "imp7": imp7, "pace_pct": pace_pct, "src": src_rows,
+                             "best3": best3, "worst3": worst3, "patterns": patterns, "issues": ctr_issues,
+                             "basis": rc.get("basis"), "avp": rc.get("avp"), "avp_s": rc.get("avp_s"), "kept_s": rc.get("kept_s")})
+
+        # ── 4) 싫어요 & 호감도 분석 (YouTube Analytics API 공식 수치)
+        dis_vids = [x for x in merged_v if x.get("dislikes") is not None]
+        eng_c = ((engaged or {}).get("channels") or {}).get(name) or {}
+        has_dis = bool(dis_vids) or ("dislikes" in eng_c)
+        dis_diag = {"ok": has_dis}
+        if has_dis:
+            tot_l = sum(x["likes"] or 0 for x in dis_vids) if dis_vids else int(eng_c.get("likes") or 0)
+            tot_d = sum(x["dislikes"] or 0 for x in dis_vids) if dis_vids else int(eng_c.get("dislikes") or 0)
+            appr_all = round(tot_l / (tot_l + tot_d) * 100, 1) if (tot_l + tot_d) > 0 else 100.0
+            dis_rate_all = round(tot_d / (tot_l + tot_d) * 100, 2) if (tot_l + tot_d) > 0 else 0.0
+            d28_l, d28_d, daily_dis = None, None, []
+            if A and A.get("daily") and len(A["daily"].get("cols") or []) >= 10:
+                rows_a = A["daily"]["rows"]
+                r28_a = rows_a[-28:]
+                d28_l = sum(r[7] for r in r28_a if len(r) > 7)
+                d28_d = sum(r[9] for r in r28_a if len(r) > 9)
+                daily_dis = [[r[0], r[7], r[9]] for r in rows_a[-60:] if len(r) > 9]
+            d28_appr = round(d28_l / (d28_l + d28_d) * 100, 1) if (d28_l is not None and d28_d is not None and (d28_l + d28_d) > 0) else None
+            top_dis = sorted([x for x in dis_vids if (x["dislikes"] or 0) > 0], key=lambda x: (-x["dislikes"], x["approval"] if x["approval"] is not None else 100))[:10]
+            low_appr = [x for x in dis_vids if (x["dislikes"] or 0) >= 3 and (x["approval"] is not None and x["approval"] < 90.0)]
+            dis_diag.update({
+                "total_likes": tot_l, "total_dislikes": tot_d, "approval": appr_all, "dislike_rate": dis_rate_all,
+                "d28_likes": d28_l, "d28_dislikes": d28_d, "d28_approval": d28_appr, "daily": daily_dis,
+                "spike_count": len(low_appr),
+                "top_disliked": [{k: x[k] for k in ("id", "title", "thumb", "url", "short", "published", "views", "likes", "dislikes", "approval", "dis_rate", "avp", "crit")} for x in top_dis],
+            })
+
+        # ── 5) 댓글 단점 분석
+        cm_tot = cm.get("total") or 0
+        cm_counts = cm.get("counts") or {"crit": 0, "praise": 0, "request": 0, "discuss": 0}
+        cm_cats_raw = cm.get("cats") or {}
+        cm_crit_n = cm_counts.get("crit") or 0
+        cm_cats = []
+        for k, lab, fix in CRIT_CATS:
+            cnt = cm_cats_raw.get(k, 0)
+            if cnt > 0:
+                cm_cats.append({"key": k, "label": lab, "count": cnt, "pct": round(cnt / max(1, cm_crit_n) * 100, 1), "fix": fix})
+        cm_cats.sort(key=lambda x: -x["count"])
+        worst_cm_vids = sorted([x for x in merged_v if (x.get("crit") or 0) > 0], key=lambda x: (-x["crit"], -(x["dislikes"] or 0)))[:5]
+        cm_diag = {
+            "ok": cm_tot > 0, "sampled_vids": cm.get("sampled_vids", 0), "total": cm_tot,
+            "counts": cm_counts, "crit_rate": cm.get("crit_rate", 0.0), "praise_rate": cm.get("praise_rate", 0.0),
+            "req_rate": cm.get("req_rate", 0.0), "cats": cm_cats,
+            "crit_samples": (cm.get("crit_samples") or [])[:20],
+            "req_samples": (cm.get("req_samples") or [])[:10],
+            "worst_vids": [{k: x[k] for k in ("id", "title", "thumb", "url", "views", "comments", "crit", "cm_n", "top_cat", "dislikes", "approval")} for x in worst_cm_vids],
+        }
+
+        # ── 6) 종합 원인 진단(조회수가 안 나온 이유) & 실행 처방(뭘 바꿔야 하나)
+        causes, actions = [], []
+        dur_l = statistics.median([x["dur"] for x in longs]) if longs else 600
+        lo_avp, hi_avp = avp_band(dur_l)
+        avp_l = rc.get("avp") if rc.get("ok") else (round(statistics.mean([x["avp"] for x in longs if x.get("avp") is not None]), 1) if [x for x in longs if x.get("avp") is not None] else None)
+        avp_s = rc.get("avp_s") if rc.get("ok") else (round(statistics.mean([x["avp"] for x in shorts if x.get("avp") is not None]), 1) if [x for x in shorts if x.get("avp") is not None] else None)
+        kept_s = rc.get("kept_s") if rc.get("ok") else None
+        ctr_l = rc.get("ctr") if rc.get("ok") else None
+        imp_l = rc.get("imp") if rc.get("ok") else None
+
+        # (a) 노출 / 알고리즘
+        if rc.get("ok") and longs and imp_l is not None and imp_l < CH_IMP_FEW:
+            causes.append({"sev": "bad", "area": "노출 부족", "title": f"28일 본편 노출 {fmt(imp_l)}회로 알고리즘 노출 미흡",
+                           "detail": "썸네일이 홈·추천 피드에 충분히 배포되지 못해 조회수 천장이 낮게 막혀 있습니다."})
+            actions.append({"pri": "P0", "area": "노출 돌파", "what": "초반 2시간 반응 집중 + 검색 수요 높은 검증 소재 배치",
+                            "how": f"{'성적이 가장 좋은 ' + best_wd['day'] + '요일에 맞춰 ' if best_wd else ''}업로드 직후 초기 클릭을 확보하고, 쇼츠의 관련 동영상으로 본편을 연결하세요.",
+                            "evidence": f"28일 본편 노출 {fmt(imp_l)}회"})
+        elif rc.get("ok") and ctr_diag.get("pace_pct") is not None and ctr_diag["pace_pct"] < 55:
+            causes.append({"sev": "warn", "area": "노출 감소", "title": f"최근 7일 본편 노출이 28일 평균 대비 {ctr_diag['pace_pct']}%로 하락",
+                           "detail": "최근 업로드 반응 약화 또는 발행 간격 벌어짐으로 피드 추천이 식고 있습니다."})
+            actions.append({"pri": "P1", "area": "노출 회복", "what": "기존 고성과 갈래 후속작 투입 + 업로드 리듬 복구",
+                            "how": f"{'잘 눌린 ' + repr(ctr_diag['best3'][0]['title'][:26]) + ' 계열 소재를 연타하고 ' if ctr_diag.get('best3') else ''}발행 간격을 일정하게 유지하세요.",
+                            "evidence": f"7일 노출 속도 {ctr_diag['pace_pct']}%"})
+
+        # (b) 썸네일 클릭률(CTR)
+        if ctr_l is not None and longs:
+            if ctr_l < CTR_LOW:
+                causes.append({"sev": "bad", "area": "썸네일·제목(CTR)", "title": f"본편 클릭률 {ctr_l}% — 평균({CTR_LOW:g}~{CTR_GOOD:g}%) 미달",
+                               "detail": f"노출 {fmt(imp_l)}회 중 클릭 전환이 낮아 알고리즘이 추가 노출을 중단하는 핵심 병목입니다."})
+                best_ref = f"최고 CTR 편({ctr_diag['best3'][0]['ctr']}% · '{ctr_diag['best3'][0]['title'][:24]}')" if ctr_diag.get("best3") else "A/B 테스트 승자안"
+                actions.append({"pri": "P0", "area": "썸네일·제목", "what": "썸네일 1초 가독성 개편 + A/B 3안 필수 운영",
+                                "how": f"{best_ref}의 대비·문구 구조를 기본 포맷으로 통일하고, 제목 첫 15자에 핵심 키워드·숫자를 전진 배치하세요.",
+                                "evidence": f"본편 CTR {ctr_l}%"})
+            elif ctr_l < CTR_MID:
+                causes.append({"sev": "warn", "area": "썸네일·제목(CTR)", "title": f"본편 클릭률 {ctr_l}% — 보통 하단 구간",
+                               "detail": "대형 노출(5만+)로 도약하려면 CTR 4.5~5% 이상으로 끌어올려야 합니다."})
+                actions.append({"pri": "P1", "area": "썸네일·제목", "what": "제목↔썸네일 역할 이원화 및 호기심 갭 강화",
+                                "how": "썸네일에는 2줄 짧은 충격 문구, 제목에는 구체적 숫자·인물·사건을 넣어 중복 없이 클릭 이유를 만드세요.",
+                                "evidence": f"본편 CTR {ctr_l}%"})
+
+        # (c) 시청 지속률(AVP) & 쇼츠 계속시청률
+        if avp_l is not None and longs and avp_l < lo_avp:
+            causes.append({"sev": "bad", "area": "초반 이탈·시청유지", "title": f"본편 평균 시청률 {avp_l}% (기준 {lo_avp:g}% 미만)",
+                           "detail": "클릭 후 초반 30초~1분 사이 이탈이 커서 추천 알고리즘 확장이 멈추고 있습니다."})
+            actions.append({"pri": "P0", "area": "초반 훅·편집", "what": "첫 30초 결론·갈등 선제시 + 중반 정보 밀도 강화",
+                            "how": "인사·배경 설명을 덜어내고 첫 15초에 '왜 지금 봐야 하는지' 결과를 먼저 보여 준 뒤, 1~2분마다 시각 전환(차트·사례)을 넣으세요.",
+                            "evidence": f"본편 평균 시청 {avp_l}% (기준 {lo_avp:g}%)"})
+        if kept_s is not None and kept_s < KEPT_LOW:
+            causes.append({"sev": "bad", "area": "쇼츠 첫 1초 이탈", "title": f"쇼츠 계속 시청률 {kept_s}% ({round(100 - kept_s)}% 즉시 스와이프)",
+                           "detail": "피드에서 1~2초 안에 시선을 잡지 못해 쇼츠 조회수 확장이 막혀 있습니다."})
+            actions.append({"pri": "P0", "area": "쇼츠 도입부", "what": "첫 프레임 움직임·결과 장면 + 직관적 1줄 자막 고정",
+                            "how": "질문형 서론 대신 가장 강렬한 시각 장면과 핵심 숫자를 0.5초 만에 띄우세요.",
+                            "evidence": f"쇼츠 계속 시청 {kept_s}%"})
+        elif avp_s is not None and shorts and avp_s < SHORT_AVP_LOW:
+            causes.append({"sev": "bad", "area": "쇼츠 완주율 부족", "title": f"쇼츠 평균 시청률 {avp_s}% (기준 {SHORT_AVP_LOW:g}% 미만)",
+                           "detail": "중반 이후 이탈이 많아 피드 재배포가 약합니다."})
+            actions.append({"pri": "P1", "area": "쇼츠 길이·결말", "what": "불필요한 설명 컷 삭제해 길이 단축 + 결말 반전 강화",
+                            "how": "군더더기 문장을 잘라 35~50초로 압축하고, 마지막 3초에 핵심 결론·반전을 배치해 완주율을 90%대로 끌어올리세요.",
+                            "evidence": f"쇼츠 평균 시청 {avp_s}%"})
+
+        # (d) 싫어요 / 호감도 경고
+        if has_dis:
+            appr = dis_diag["approval"]
+            if appr < 90.0 or dis_diag["spike_count"] >= 2:
+                top_d = dis_diag["top_disliked"][0] if dis_diag["top_disliked"] else None
+                causes.append({"sev": "bad" if appr < 88.0 else "warn", "area": "싫어요·호감도",
+                               "title": f"호감도 {appr}% (누적 싫어요 {dis_diag['total_dislikes']:,}개 · 주의 영상 {dis_diag['spike_count']}편)",
+                               "detail": (f"특히 '{top_d['title'][:28]}'에서 싫어요 {top_d['dislikes']}개(호감도 {top_d['approval']}%)가 집중되어 알고리즘 신뢰도에 악영향을 줍니다."
+                                          if top_d else "좋아요 대비 싫어요 비중이 높아 추천 노출에 제동이 걸릴 수 있습니다.")})
+                actions.append({"pri": "P0" if appr < 88.0 else "P1", "area": "싫어요 해소",
+                                "what": "싫어요 집중 영상의 댓글·내용 원인 점검 및 톤 보정",
+                                "how": (f"'{top_d['title'][:26]}'(싫어요 {top_d['dislikes']}개)처럼 과장·편향·낚시로 오해받을 제목/표현을 줄이고 1차 근거 제시를 강화하세요."
+                                        if top_d else "과장·자극 표현을 완화하고 시청자 기대와 본문 일치도를 높이세요."),
+                                "evidence": f"호감도 {appr}% · 싫어요 {dis_diag['total_dislikes']}개"})
+
+        # (e) 댓글 단점 집중
+        if cm_diag["ok"] and cm_cats:
+            top_c = cm_cats[0]
+            if cm_diag["crit_rate"] >= 8.0 or top_c["count"] >= 3:
+                causes.append({"sev": "bad" if cm_diag["crit_rate"] >= 15.0 else "warn", "area": "시청자 댓글 지적",
+                               "title": f"댓글 단점 1위 '{top_c['label']}' ({top_c['count']}건 · 전체 단점률 {cm_diag['crit_rate']}%)",
+                               "detail": f"분석 댓글 {cm_tot}개 중 {cm_crit_n}건이 제작 품질·내용 약점을 직접 지적했습니다."})
+                actions.append({"pri": "P1", "area": f"댓글 개선({top_c['label']})", "what": f"시청자 반복 지적 '{top_c['label']}' 즉시 해결",
+                                "how": top_c["fix"], "evidence": f"'{top_c['label']}' {top_c['count']}건"})
+
+        # (f) 업로드 주기 지연
+        if cad.get("late"):
+            causes.append({"sev": "warn", "area": "업로드 주기", "title": f"마지막 공개 {cad['since']:.0f}일 경과 (평소 {cad['target']:g}일 주기)",
+                           "detail": "발행 공백이 길어지면 기존 구독자 알림·홈 피드 노출 가중치가 급격히 떨어집니다."})
+            actions.append({"pri": "P1", "area": "업로드 리듬", "what": f"{cad['target']:g}일 주기로 예약 발행 재개",
+                            "how": f"{'성적이 높은 ' + best_wd['day'] + '요일 중심으로 ' if best_wd else ''}최소 2편 이상 예약 대기열을 유지하세요.",
+                            "evidence": f"공백 {cad['since']:.0f}일"})
+
+        # (g) 시청자 타겟 최적화 처방 (항상 1개 이상 구체적 제안)
+        if aud_sum.get("top_label") and len(actions) < 4:
+            top_q = (aud_sum.get("search") or [[""]])[0][0]
+            actions.append({"pri": "P2", "area": "타겟·유입 최적화",
+                            "what": f"핵심 시청층 '{aud_sum['top_label']}' 맞춤 소재·키워드 확장",
+                            "how": (f"유입 검색어 1위 '{top_q}'와 연관된 후속 주제를 제목 앞쪽에 배치해 비구독자({aud_sum.get('unsub_pct') or '-'}%) 유입을 넓히세요."
+                                    if top_q else "핵심 시청층의 관심사·어휘에 맞춰 썸네일 문구와 오프닝 예시를 설계하세요."),
+                            "evidence": f"주 시청자 {aud_sum['top_label']}"})
+        if not causes and not rc.get("ok") and not A:
+            causes.append({"sev": "info", "area": "분석 연동 필요", "title": "유튜브 분석 OAuth / 도달 데이터 미연동",
+                           "detail": "노출·클릭률·시청자·싫어요를 보려면 채널 주인 계정으로 한 번 OAuth 허용이 필요합니다."})
+            actions.append({"pri": "P1", "area": "데이터 연결", "what": "유효조회수_연결.py로 채널 OAuth 연결",
+                            "how": "채널 주인 구글 계정으로 1회 허용하면 노출·CTR·시청자·싫어요가 자동 수집됩니다.", "evidence": "미연동"})
+        if not actions:
+            actions.append({"pri": "P2", "area": "성장 가속", "what": "상위 성과 포맷 반복 + A/B 테스트 지속",
+                            "how": "현재 지표가 양호합니다. 잘 눌린 썸네일·도입부 공식을 유지하면서 인접 검색어로 시장을 넓히세요.",
+                            "evidence": "전반 양호"})
+
+        # ── 7) 종합 건강 점수 (0~100) & 등급
+        def _clamp(v):
+            return max(0, min(100, round(v)))
+        sub_reach = (85 if (imp_l or 0) >= 30000 else 72 if (imp_l or 0) >= 10000 else 55 if (imp_l or 0) >= 3000 else 30 if (imp_l or 0) >= 500 else 15) if rc.get("ok") and not shorts_led else (80 if (rc.get("views_s") or 0) >= 50000 else 65 if (rc.get("views_s") or 0) >= 10000 else 40 if rc.get("ok") else None)
+        sub_ctr = _clamp(20 + (ctr_l / 6.0) * 80) if (ctr_l is not None and longs) else (_clamp(kept_s * 1.15) if kept_s is not None else None)
+        sub_ret = _clamp((avp_l / hi_avp) * 85) if (avp_l is not None and not shorts_led) else (_clamp((avp_s / SHORT_AVP_GOOD) * 85) if avp_s is not None else None)
+        sub_react = _clamp(100 - max(0, (98.5 - dis_diag["approval"]) * 5.5)) if has_dis else None
+        sub_cm = _clamp(100 - cm_diag["crit_rate"] * 3.5) if cm_diag["ok"] else None
+        parts = [(sub_reach, 0.20), (sub_ctr, 0.28), (sub_ret, 0.27), (sub_react, 0.15), (sub_cm, 0.10)]
+        avail = [(v, w) for v, w in parts if v is not None]
+        has_core = (sub_ctr is not None or sub_ret is not None)
+        raw_score = sum(v * w for v, w in avail) / sum(w for _, w in avail) if (has_core and len(avail) >= 2) else None
+        bad_n = sum(1 for x in causes if x["sev"] == "bad")
+        warn_n = sum(1 for x in causes if x["sev"] == "warn")
+        score = _clamp(raw_score - bad_n * 9 - warn_n * 3) if raw_score is not None else None
+        if score is not None and bad_n >= 2:
+            score = min(score, 58)   # 핵심 병목 2개 이상이면 B 이상 부여 금지
+        grade = None if score is None else ("S" if score >= 85 else "A" if score >= 74 else "B" if score >= 60 else "C" if score >= 45 else "D")
+
+        headline = (causes[0]["title"] if causes else
+                    f"전반 지표 양호 (클릭률 {ctr_l}% · 시청률 {avp_l}%)" if (ctr_l and avp_l) else "정상 운영 중")
+        # 최근/중요 영상 정렬 (문제 영상 포함 최대 60편)
+        merged_v.sort(key=lambda x: (-(x["imp"] or 0), -x["views"]))
+        out_ch[name] = {
+            "name": name, "score": score, "grade": grade, "headline": headline, "shorts_led": shorts_led,
+            "subscores": {"reach": sub_reach, "ctr": sub_ctr, "retention": sub_ret, "reaction": sub_react, "comments": sub_cm},
+            "causes": causes, "actions": actions,
+            "funnel": {"imp": imp_l, "ctr": ctr_l, "views28": rc.get("views") if rc.get("ok") else None,
+                       "views_s": rc.get("views_s") if rc.get("ok") else None, "avp": avp_l, "avp_s": avp_s,
+                       "kept_s": kept_s, "approval": dis_diag.get("approval"), "dislikes": dis_diag.get("total_dislikes"),
+                       "crit_rate": cm_diag["crit_rate"] if cm_diag["ok"] else None, "basis": rc.get("basis")},
+            "audience": aud_sum, "ctr_diag": ctr_diag, "dislike_diag": dis_diag, "comment_diag": cm_diag,
+            "videos": merged_v[:60],
+        }
+    return {"at": now.strftime("%Y-%m-%d %H:%M"), "comments_at": (comments or {}).get("at"), "channels": out_ch,
+            "crit_cats": [{"key": k, "label": lab} for k, lab, _ in CRIT_CATS]}
 
 
 def insta_view(store, now):

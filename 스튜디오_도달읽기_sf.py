@@ -35,8 +35,8 @@ import sf  # noqa: E402
 KEY = 'studio_reach'
 BOUNDS = (3790, 975, 1336, 861)   # 11-09: 화면 1920x1080 두 개(0~3840) — 둘째 화면 오른쪽 아래 50x105 만 보임(업로드 도구와 같은 자리)
 FLOW_LOCK = '/Users/minjong/Desktop/유튜브 4채널/거대한비밀/episodes/_flow.lock'
-HOME_CH = 'UCTW1Dy2mEpRWAdZ12qVVL8A'   # 논스킵 — 다른 도구들이 기본 채널로 기대함
-HOME_HANDLE = '@논스킵'
+HOME_CH = 'UCTW1Dy2mEpRWAdZ12qVVL8A'   # 기본 복원 계정 — 다른 도구들이 기본 채널로 기대함
+HOME_HANDLE = '@jisikgamjeong'
 
 # 채널ID: (이름, channel_switcher 핸들) — 핸들이 None 이면 이 사파리 계정의 전환 목록에 없음
 CHANNELS = {
@@ -414,11 +414,19 @@ def capture_template(ch):
     test = ("(()=>{const J=(window.__jh||[]).filter(z=>/yta_web\\//.test(z.u)&&z.b&&z.h&&z.h.Authorization);"
             "for(const z of J.slice().reverse()){try{const b=JSON.parse(z.b); const e=((b.screenConfig||{}).entity||{}).channelId; if(e) return e;}catch(e){}}"
             "return null;})()")
-    for tab in ('tab-content', 'tab-overview', 'tab-build_audience'):
-        path = '/channel/%s/analytics/%s/period-default' % (ch, tab)
-        f("history.pushState({},'',%s); window.dispatchEvent(new PopStateEvent('popstate',{state:{}})); return 1" % json.dumps(path))
+    # 1) 실제 상단 탭 버튼 클릭(콘텐츠/시청자/개요)이 가장 확실하게 yta_web 요청을 새로 발생시킴
+    tab_clicks = [
+        "const t=[...document.querySelectorAll('tp-yt-paper-tab, [role=tab]')].find(e=>e.offsetWidth>0 && /콘텐츠|Content/i.test(e.innerText||'')); if(t){t.click(); return 'click-content';} return null;",
+        "const t=[...document.querySelectorAll('tp-yt-paper-tab, [role=tab]')].find(e=>e.offsetWidth>0 && /시청자|Audience/i.test(e.innerText||'')); if(t){t.click(); return 'click-audience';} return null;",
+        "const t=[...document.querySelectorAll('tp-yt-paper-tab, [role=tab]')].find(e=>e.offsetWidth>0 && /개요|Overview/i.test(e.innerText||'')); if(t){t.click(); return 'click-overview';} return null;",
+    ]
+    for idx, tab in enumerate(('tab-content', 'tab-build_audience', 'tab-overview')):
+        clicked = f(tab_clicks[idx])
+        if not clicked:
+            path = '/channel/%s/analytics/%s/period-default' % (ch, tab)
+            f("history.pushState({},'',%s); window.dispatchEvent(new PopStateEvent('popstate',{state:{}})); return 1" % json.dumps(path))
         t0 = time.time()
-        while time.time() - t0 < 25:
+        while time.time() - t0 < 18:
             time.sleep(1)
             e = q(test)
             if e == ch:
