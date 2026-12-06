@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06 22:15",
+ "at": "2026-12-06 22:45",
  "items": [
   {
    "key": "claude_seven_day",
@@ -23,7 +23,7 @@
    "short": true,
    "plan": "Pro",
    "used": 0.0,
-   "reset": "2026-12-07 02:52"
+   "reset": "2026-12-07 03:44"
   },
   {
    "key": "elevenlabs",
