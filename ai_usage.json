@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06 10:13",
+ "at": "2026-12-06 10:43",
  "items": [
   {
    "key": "claude_seven_day",
@@ -10,7 +10,9 @@
    "kind": "pct",
    "short": false,
    "used": 6.0,
-   "reset": "2026-12-11 20:00"
+   "reset": "2026-12-11 20:00",
+   "stale": "못 읽음(HTTP Error 429: Too Many Requests)",
+   "stale_at": "2026-12-06 10:13"
   },
   {
    "key": "gemini_ag",
@@ -20,7 +22,7 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 8.7,
+   "used": 12.8,
    "reset": "2026-12-06 11:52"
   },
   {
