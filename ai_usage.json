@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07 23:21",
+ "at": "2026-12-08 00:21",
  "items": [
   {
    "key": "claude_seven_day",
@@ -20,8 +20,8 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 4.1,
-   "reset": "2026-12-08 00:14"
+   "used": 0.0,
+   "reset": "2026-12-08 05:14"
   },
   {
    "key": "elevenlabs",
@@ -42,7 +42,7 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 220,
+   "today": 0,
    "week": 1417,
    "lim_today": 0,
    "last_ok": "2026-12-07 19:11",
@@ -57,7 +57,7 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 24,
+   "today": 0,
    "week": 24,
    "lim_today": 0,
    "last_ok": "2026-12-07 13:28",
