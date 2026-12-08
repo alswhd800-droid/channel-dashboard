@@ -293,22 +293,31 @@ a.item:hover .t { color: var(--accent); }
 .calnav button { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; height: 30px; padding: 0 10px; font-size: 12.5px; }
 
 /* ── 발굴 그리드 · AI 사용량 ── */
-.ytgrid { display: grid; gap: 20px 14px; }
+.ytgrid { display: grid; gap: 22px 14px; }
 .ytgrid.sh { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.ytgrid.lg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ytgrid.lg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 .yt { display: flex; flex-direction: column; min-width: 0; }
 .yt-th { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--surface-3); }
 .yt.sh .yt-th { aspect-ratio: 9 / 16; }
 .yt-th img { width: 100%; height: 100%; object-fit: cover; }
 .yt-x { position: absolute; left: 6px; top: 6px; background: var(--down); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; }
-.yt-d { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.76); color: #fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+.yt-d { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.78); color: #fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 4px; font-variant-numeric: tabular-nums; }
 .yt-t { margin-top: 8px; font-weight: 640; font-size: 13.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .yt:hover .yt-t { color: var(--accent); }
 .yt-m { color: var(--muted); font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pager { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin: 22px 0 4px; }
-.pager button { min-width: 32px; height: 32px; padding: 0 9px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+.yt-m + .yt-m { margin-top: 0; }
+.yt-s { color: var(--ink-2); font-size: 11.5px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hsearch { font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 200px; max-width: 100%; }
+.hsearch:focus { outline: none; border-color: var(--accent); }
+.hunt-sub { font-size: 12.5px; color: var(--muted); margin: -6px 0 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+#huntTop { scroll-margin-top: 72px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin: 24px 0 4px; }
+.pager button { min-width: 32px; height: 32px; padding: 0 9px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pager button:hover:not(:disabled) { border-color: var(--line-2); color: var(--ink); }
 .pager button.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .pager button:disabled { opacity: .4; cursor: default; }
+.pager .gap { color: var(--muted); padding: 0 3px; font-size: 12.5px; }
+.pager .cnt { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 12px; margin-top: 6px; }
 .airow { display: grid; grid-template-columns: 160px minmax(0, 1fr) 110px; gap: 18px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line); }
 .airow:first-child { border-top: 0; padding-top: 2px; }
 .airow .pc { text-align: right; }
@@ -345,6 +354,10 @@ a.item:hover .t { color: var(--accent); }
   .airow .mid { grid-column: 1 / -1; grid-row: 2; }
   .ytgrid.sh { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ytgrid.lg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ytgrid.lg { grid-template-columns: minmax(0, 1fr); }
+  .hsearch { width: 100%; }
 }
 </style>
 </head>
@@ -399,7 +412,7 @@ const S = Object.assign({
   dgosort: "score", hsort: "default",
   schtab: "up", sch: "all", stype: "all", schdays: 3,
   ctab: "vids", vch: "all", vtype: "all", vper: "30", vsort: "gain",
-  htype: "short", hsort2: "score", hage: "all", hpage: 1,
+  htype: "short", hbase: "mult", hkind: "all", hage: "all", hsort2: "score", hcsort: "score", hpg: 1, hpgk: "",
   otab: "ads",
 }, store.get("dash3", {}));
 const remember = () => store.set("dash3", S);
@@ -896,6 +909,104 @@ function pageSchedule() {
 }
 
 /* ───────── 5. 콘텐츠 · 발굴 (#videos / #hunt / #ig) ───────── */
+const HUNT_PER = 12;
+let huntQ = "";
+const agoH = h => h == null ? "" : h < 1 ? Math.max(1, Math.round(h * 60)) + "분 전" : h < 24 ? Math.round(h) + "시간 전" : h < 24 * 7 ? Math.round(h / 24) + "일 전" : Math.round(h / 24 / 7) + "주 전";
+const xN = m => m >= 10 ? Math.round(m).toLocaleString("ko-KR") : (+m || 0).toFixed(1);
+const chanKind = r => { if (r.kind !== undefined && r.kind !== null) return r.kind; const b = r.base || {}, s = b.s != null, l = b.l != null; return s && l ? "mix" : s ? "short" : l ? "long" : null; };
+const ytImg = (r, kind) => `<img src="https://i.ytimg.com/vi/${esc(r.id)}/${kind}.jpg" data-fb="${esc(r.thumb || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=120&&this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}">`;
+const huntCard = (r, isSh, sk, base) => {
+  const subsTxt = r.subs == null ? "비공개" : man(r.subs);
+  const subLine = base === "new"
+    ? `${r.started ? esc(r.started.slice(0, 7)) + " 개설 · " : ""}구독 ${subsTxt}`
+    : (sk === "vph" || !r.base ? `시간당 ${man(r.vph)}회 · 구독 ${subsTxt}` : `구독 ${subsTxt} · 평소 ${man(r.base)}회`);
+  return `<a class="yt ${isSh ? "sh" : "lg"}" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.title)} · 구독 ${subsTxt}${r.base ? ` · 평소 ${man(r.base)}회` : ""} · 시간당 ${man(r.vph)}회">
+    <div class="yt-th">${ytImg(r, isSh ? "oar2" : "hq720")}${r.mult != null && r.mult >= 3 ? `<span class="yt-x">평소의 ${xN(r.mult)}배</span>` : ""}${r.sec != null ? `<span class="yt-d">${dur(r.sec)}</span>` : ""}</div>
+    <div class="yt-t">${esc(r.title)}</div><div class="yt-m">${esc(r.ch)}</div><div class="yt-m">조회 ${man(r.views)}회${r.age_h != null ? ` · ${agoH(r.age_h)}` : ""}</div>
+    <div class="yt-s">${subLine}</div></a>`;
+};
+function huntPager(k, n, cur) {
+  const pages = Math.ceil(n / HUNT_PER); if (pages <= 1) return "";
+  const btn = (p, l, dis, on) => `<button type="button" data-hpg="${p}" class="${on ? "on" : ""}" ${dis ? "disabled" : ""}>${l}</button>`;
+  const show = [...new Set([1, cur - 2, cur - 1, cur, cur + 1, cur + 2, pages])].filter(p => p >= 1 && p <= pages).sort((x, y) => x - y);
+  const nums = show.map((p, i) => (i && p - show[i - 1] > 1 ? '<span class="gap">…</span>' : "") + btn(p, p, false, p === cur)).join("");
+  const from = (cur - 1) * HUNT_PER + 1, to = Math.min(n, cur * HUNT_PER);
+  return `<nav class="pager" data-k="${esc(k)}" aria-label="쪽 넘기기">${btn(cur - 1, "‹ 이전", cur === 1)}${nums}${btn(cur + 1, "다음 ›", cur === pages)}<div class="cnt">${full(n)}개 중 ${from}~${to}</div></nav>`;
+}
+function huntData() {
+  const o = D.outliers; if (!o) return null;
+  const htype = ["short", "long", "chan"].includes(S.htype) ? S.htype : "short";
+  const isCh = htype === "chan", isSh = htype === "short";
+  const hasBig = !!((o.big_shorts && o.big_shorts.length) || (o.big_long && o.big_long.length));
+  const hasNew = !!(o.new_hits && o.new_hits.length);
+  const base = S.hbase === "views" && hasBig ? "views" : S.hbase === "new" && hasNew ? "new" : "mult";
+  const newSh = (o.new_hits || []).filter(r => r.short), newLg = (o.new_hits || []).filter(r => !r.short);
+  const SL = base === "views" ? (o.big_shorts || []) : base === "new" ? newSh : (o.shorts || []);
+  const LL = base === "views" ? (o.big_long || []) : base === "new" ? newLg : (o.long || []);
+  const chans = k => (o.channels || []).filter(r => k === "all" || chanKind(r) === k);
+  const age = ["3", "7"].includes(String(S.hage)) ? +S.hage : 0;
+  const kind = ["all", "long", "short"].includes(S.hkind) ? S.hkind : "all";
+  const sk = isCh ? (["score", "per_day", "pct_day", "subs"].includes(S.hcsort) ? S.hcsort : "score") : (["score", "mult", "vph", "views"].includes(S.hsort2) ? S.hsort2 : "score");
+  const q = huntQ.trim().toLowerCase();
+  let list = isCh ? chans(kind) : (isSh ? SL : LL);
+  if (!isCh && age) list = list.filter(r => (r.age_h ?? 9999) <= age * 24);
+  if (q) list = list.filter(r => isCh ? (r.title || "").toLowerCase().includes(q) : ((r.title || "").toLowerCase().includes(q) || (r.ch || "").toLowerCase().includes(q)));
+  const sorted = [...list].sort((a, b) => (b[sk] ?? -1) - (a[sk] ?? -1) || (b.views || 0) - (a.views || 0));
+  const pk = `${htype}/${isCh ? kind : age + "/" + base}/${sk}/${q}`;
+  const pages = Math.max(1, Math.ceil(sorted.length / HUNT_PER));
+  const pg = S.hpgk === pk ? Math.min(Math.max(1, +S.hpg || 1), pages) : 1;
+  const from = (pg - 1) * HUNT_PER, shown = sorted.slice(from, from + HUNT_PER);
+  return { o, htype, isCh, isSh, hasBig, hasNew, base, SL, LL, allChN: chans("all").length, age, kind, sk, sorted, pk, pg, from, shown };
+}
+function renderHuntResults(h) {
+  const KT = { long: "롱폼만", short: "쇼츠만", mix: "롱폼+쇼츠" };
+  const crow = (r, i) => {
+    const b = r.base || {}, k = chanKind(r);
+    return `<a class="item" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="muted num" style="width:26px;text-align:right;font-weight:700">${h.from + i + 1}</span>
+      <div style="min-width:0"><div class="t">${KT[k] ? `<span class="pill">${KT[k]}</span> ` : ""}${esc(r.title)}</div>
+      <div class="m">구독 ${man(r.subs)} · 영상 ${man(r.video_count)}개${r.started ? " · " + esc(r.started) + " 개설" : ""}${b.s ? " · 평소 쇼츠 " + man(b.s) : ""}${b.l ? " · 본편 " + man(b.l) : ""}</div></div>
+      <div class="r"><b class="up">+${man(r.per_day)}/일</b><span class="muted" style="font-size:12px">${r.pct_day}%/일 · ${r.days}일간 +${man(r.gain)}</span></div></a>`;
+  };
+  const none = `<div class="card empty">${huntQ.trim() ? `"${esc(huntQ.trim())}"에 맞는 결과가 없어요` : "조건에 맞는 떡상 후보가 없어요"}</div>`;
+  const grid = h.isCh
+    ? (h.shown.length ? `<div class="card"><div class="list">${h.shown.map(crow).join("")}</div></div>` : none)
+    : (h.shown.length ? `<div class="ytgrid ${h.isSh ? "sh" : "lg"}">${h.shown.map(r => huntCard(r, h.isSh, h.sk, h.base)).join("")}</div>` : none);
+  const desc = h.isCh ? "구독자가 갑자기 빠르게 느는 국내 채널"
+    : h.base === "views" ? "조회수 많음 = 쇼츠 30만·본편 5만 회 이상(종합은 조회수+속도 반반)"
+    : h.base === "new" ? "개설 1년 이내 신생 채널에서 터진 영상(쇼츠 2만·본편 5천 회 이상)"
+    : "빨간 딱지 = 그 채널 최근 영상 중간값 대비 배수(3배 이상), 속도 = 시간당 조회수";
+  return `${grid}${huntPager(h.pk, h.sorted.length, h.pg)}
+    <div class="note">살펴본 채널 ${man(h.o.pool)}곳 · ${desc} · 방송사·기업·언론 채널 제외</div>`;
+}
+function bindHuntEvents() {
+  const bindPagers = () => $$("[data-hpg]").forEach(b => b.onclick = () => {
+    S.hpg = +b.dataset.hpg; S.hpgk = b.closest(".pager").dataset.k; remember();
+    const h = huntData();
+    if (h && $("#huntResults")) {
+      $("#huntResults").innerHTML = renderHuntResults(h);
+      if ($("#huntCnt")) $("#huntCnt").textContent = `${full(h.sorted.length)}${h.isCh ? "곳" : "편"}`;
+      bindPagers();
+      const t = $("#huntTop"); if (t) t.scrollIntoView({ block: "start" });
+    } else render();
+  });
+  bindPagers();
+  const qEl = $("#hsearch");
+  if (qEl) {
+    let comp = false;
+    const apply = () => {
+      huntQ = qEl.value;
+      const h = huntData();
+      if (h && $("#huntResults")) {
+        $("#huntResults").innerHTML = renderHuntResults(h);
+        if ($("#huntCnt")) $("#huntCnt").textContent = `${full(h.sorted.length)}${h.isCh ? "곳" : "편"}`;
+        bindPagers();
+      }
+    };
+    qEl.addEventListener("compositionstart", () => { comp = true; });
+    qEl.addEventListener("compositionend", () => { comp = false; apply(); });
+    qEl.addEventListener("input", () => { if (!comp) apply(); });
+  }
+}
 function pageContent(forcedTab = null) {
   if (forcedTab) { S.ctab = forcedTab; remember(); }
   const tab = ["vids", "hunt", "ig"].includes(S.ctab) ? S.ctab : "vids";
@@ -915,15 +1026,27 @@ function pageContent(forcedTab = null) {
           <td class="hide-m">${v.dislikes != null ? `<b class="${v.approval != null && v.approval < 90 ? "down" : ""}">${full(v.dislikes)}</b><small>${v.approval != null ? pctf(v.approval) : ""}</small>` : "-"}</td></tr>`).join("")}
       </tbody></table></div></div>`;
   } else if (tab === "hunt") {
-    const H = D.outliers || {}, isSh = S.htype !== "long";
-    const items = (H.items || []).filter(r => !!r.short === isSh && (S.hage === "all" || r.age_h <= +S.hage * 24));
-    const sk = S.hsort2 || "score";
-    items.sort(sk === "vph" ? (a, b) => (b.vph || 0) - (a.vph || 0) : sk === "views" ? (a, b) => (b.views || 0) - (a.views || 0) : (a, b) => (b.score || 0) - (a.score || 0));
-    const per = 12, pages = Math.max(1, Math.ceil(items.length / per)), pg = Math.min(pages, Math.max(1, +S.hpage || 1));
-    const slice = items.slice((pg - 1) * per, pg * per);
-    body = `<div class="bar"><div class="bar-l">${seg("htype", [["short", "쇼츠"], ["long", "본편"]], isSh ? "short" : "long")}${seg("hage", [["all", "전체"], ["3", "3일"], ["7", "7일"]], S.hage)}${seg("hsort2", [["score", "배수순"], ["vph", "속도순"], ["views", "조회수순"]], sk)}</div><span class="muted" style="font-size:12.5px">${items.length}편</span></div>
-      ${slice.length ? `<div class="ytgrid ${isSh ? "sh" : "lg"}">${slice.map(r => `<a class="yt ${isSh ? "sh" : "lg"}" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="yt-th"><img src="${esc(r.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="yt-x">${Math.round(r.mult || 0)}배</span><span class="yt-d">${dur(r.dur)}</span></div><div class="yt-t">${esc(r.title)}</div><div class="yt-m">${esc(r.ch)} · 조회 ${man(r.views)}</div></a>`).join("")}</div>
-      <div class="pager"><button type="button" data-hp="${pg - 1}" ${pg <= 1 ? "disabled" : ""}>이전</button><span class="muted" style="padding:0 10px;font-size:12.5px">${pg} / ${pages}</span><button type="button" data-hp="${pg + 1}" ${pg >= pages ? "disabled" : ""}>다음</button></div>` : '<div class="card empty">조건에 맞는 떡상 영상이 없어요</div>'}`;
+    const h = huntData();
+    if (!h) {
+      body = '<div class="card empty">아직 수집된 떡상 발굴 데이터가 없어요. 한국시간 06·14·21시에 자동 수집됩니다.</div>';
+    } else {
+      const baseOpts = [["mult", "평소보다 터짐"]];
+      if (h.hasBig) baseOpts.push(["views", "조회수 많음"]);
+      if (h.hasNew) baseOpts.push(["new", "신규 채널"]);
+      const subTxt = h.isCh ? "구독자가 갑자기 빠르게 느는 국내 채널"
+        : h.base === "views" ? "채널 크기와 상관없이 2주 안에 조회수가 크게 나온 국내 영상"
+        : h.base === "new" ? "개설 1년 이내 신생 채널에서 터진 영상"
+        : "그 채널 평소보다 몇 배 빨리 크는 영상";
+      body = `<div class="hunt-sub" id="huntTop"><span>${subTxt} · ${esc(h.o.at)} 기준 (06·14·21시 수집)</span><span id="huntCnt" class="num">${full(h.sorted.length)}${h.isCh ? "곳" : "편"}</span></div>
+        <div class="bar"><div class="bar-l">
+          ${seg("htype", [["short", `쇼츠 ${h.SL.length}`], ["long", `본편 ${h.LL.length}`], ["chan", `급성장 채널 ${h.allChN}`]], h.htype)}
+          ${!h.isCh && baseOpts.length > 1 ? seg("hbase", baseOpts, h.base) : ""}
+          ${h.isCh ? seg("hkind", [["all", "전체"], ["long", "롱폼만"], ["short", "쇼츠만"]], h.kind) : seg("hage", [["all", "2주 안"], ["7", "7일 안"], ["3", "3일 안"]], h.age ? String(h.age) : "all")}
+          ${h.isCh ? seg("hcsort", [["score", "종합"], ["per_day", "하루 증가"], ["pct_day", "증가율"], ["subs", "구독자"]], h.sk) : seg("hsort2", [["score", "종합"], ["mult", "배수"], ["vph", "속도"], ["views", "조회수"]], h.sk)}
+        </div>
+        <input id="hsearch" class="hsearch" type="search" value="${esc(huntQ)}" placeholder="${h.isCh ? "채널명 검색" : "제목 · 채널 검색"}" autocomplete="off"></div>
+        <div id="huntResults">${renderHuntResults(h)}</div>`;
+    }
   } else {
     body = IGOK.length ? `<div class="card"><div class="tblwrap"><table class="tbl"><thead><tr><th>계정</th><th>팔로워</th><th>7일 증감</th><th>7일 도달</th><th class="hide-m">28일 조회</th><th class="hide-m">게시물</th></tr></thead><tbody>
       ${IGOK.map(a => { const d = igDaily(a).slice(-28), p = a.profile; return `<tr><td><div class="who">${avatar(p.pic)}<div><div class="n">${esc(p.name || p.username)}</div><div class="h">@${esc(p.username)}</div></div></div></td>
@@ -985,7 +1108,7 @@ function render() {
   const h = decodeURIComponent(location.hash.slice(1) || "home"), [p, a] = h.split("/");
   let navKey = "home", activeCh = null, html = "";
   if (p === "ch" && a) { navKey = "diag"; activeCh = a; html = pageChannel(a); }
-  else if (p === "diag" && a) { navKey = "diag"; activeCh = a; html = pageChannel(a, "why"); }
+  else if (p === "diag" && a) { navKey = "diag"; activeCh = a; history.replaceState(null, "", "#ch/" + encodeURIComponent(a)); html = pageChannel(a, "why"); }
   else if (p === "diag" || p === "channels") { navKey = "diag"; html = pageDiagAll(); }
   else if (p === "schedule") { navKey = "schedule"; html = pageSchedule(); }
   else if (p === "videos") { navKey = "videos"; html = pageContent("vids"); }
@@ -1001,13 +1124,14 @@ function render() {
   document.title = (activeCh ? activeCh + " · " : "") + "채널 대시보드";
   mountCharts();
 
+  const CHASH = { vids: "#videos", hunt: "#hunt", ig: "#ig" };
   $$("[data-seg]").forEach(b => b.onclick = () => { const k = b.dataset.seg, v = b.dataset.val; S[k] = isNaN(+v) || v === "" ? v : +v; remember(); render(); });
   $$("[data-chtab]").forEach(b => b.onclick = () => { S.chtab = b.dataset.chtab; remember(); render(); });
   $$("[data-schtab]").forEach(b => b.onclick = () => { S.schtab = b.dataset.schtab; remember(); render(); });
-  $$("[data-ctab]").forEach(b => b.onclick = () => { S.ctab = b.dataset.ctab; remember(); render(); });
-  $$("[data-otab]").forEach(b => b.onclick = () => { S.otab = b.dataset.otab; remember(); render(); });
+  $$("[data-ctab]").forEach(b => b.onclick = () => { const k = b.dataset.ctab, nh = CHASH[k] || "#videos"; S.ctab = k; remember(); if (location.hash === nh) render(); else location.hash = nh; });
+  $$("[data-otab]").forEach(b => b.onclick = () => { const k = b.dataset.otab, nh = "#money/" + k; S.otab = k; remember(); if (location.hash === nh) render(); else location.hash = nh; });
   $$("[data-dgcmcat]").forEach(b => b.onclick = () => { S.dgcmcat = b.dataset.dgcmcat; remember(); render(); });
-  $$("[data-hp]").forEach(b => b.onclick = () => { S.hpage = +b.dataset.hp; remember(); render(); scrollTo(0, 0); });
+  if (p === "hunt") bindHuntEvents();
   $$("[data-d]").forEach(b => b.onclick = () => { schDay = b.dataset.d; render(); });
   $$("[data-sd]").forEach(b => b.onclick = () => { schDay = b.dataset.sd; schMon = schDay.slice(0, 7); S.schtab = "cal"; remember(); render(); });
   $$("[data-m]").forEach(b => b.onclick = () => {
