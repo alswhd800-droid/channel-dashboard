@@ -1674,14 +1674,15 @@ def pipeline(videos, vhist, med3, topics, now):
                            if v["ch"] == ch and parse_time(v["published"]) >= picked - timedelta(days=1) and topic_match(p, v["title"]))
             vid = cands[0][1] if cands else None
         row = {k: p.get(k) for k in ("id", "ch", "picked_at", "rec_at", "rank", "소재", "제목", "대상", "총점", "최신")}
-        row.update(folder=folder, status="upload" if vid else ("making" if folder else "picked"), video=vinfo(vid) if vid else None)
+        row.update(ch=ch, folder=folder, status="upload" if vid else ("making" if folder else "picked"), video=vinfo(vid) if vid else None)
         items.append(row)
     hits = []
     for ch, cv in ((topics or {}).get("channels") or {}).items():
+        ch_cur = alias.get(ch, ch)
         for h in ((cv.get("calib") or {}).get("hits") or []):
             vid = re.split(r"[/=]", h.get("url") or "")[-1]
             if vid in videos:
-                hits.append({"ch": ch, "소재": h.get("소재"), "추천점수": h.get("추천점수"), "추천시각": h.get("추천시각"), "video": vinfo(vid)})
+                hits.append({"ch": ch_cur, "소재": h.get("소재"), "추천점수": h.get("추천점수"), "추천시각": h.get("추천시각"), "video": vinfo(vid)})
     hits.sort(key=lambda h: h["video"]["published"], reverse=True)
     rs = [h["video"]["ratio"] for h in hits if h["video"]["ratio"]]
     return {"items": items, "hits": hits[:30], "hit_n": len(hits), "hit_ratio": round(statistics.median(rs), 2) if rs else None,
