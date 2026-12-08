@@ -31,12 +31,12 @@ KST = timezone(timedelta(hours=9))
 KEEP_DAYS = 14                                     # 이보다 오래된 기록은 버린다(공개된 건 API 쪽에 다 있다)
 
 # 채널 폴더 → 대시보드 채널 이름(channels.json 의 name)
-FOLDERS = {"거대한비밀": "거대한비밀", "널포인트": "널포인트",   # 거인의무덤 → 스튜디오 이면(11-04) → 널포인트(폴더도 널포인트/)
+FOLDERS = {"거대한비밀": "거대한비밀", "파이터열전": "파이터 열전",   # 거인의무덤 → 스튜디오 이면 → 널포인트 → 12-08 UFC 채널 파이터 열전(폴더 파이터열전/, 널포인트 폴더는 삭제)
            "더그아웃리포트": "더그아웃 리포트",   # 옛 밑바닥부터(공통/단계엔진/편) 폐기 → 야구 채널(11-29)
            "축구채널": "피치리포트",
            "근력과학": "몸리학",
            "스튜디오K": "스튜디오K",              # 옛 클리니 폐기 → 스튜디오K(12-03)
-           "겜판독기": "겜판독기",                # 옛 새벽서랍/낮달 → 겜판독기(12-01)
+           "겜판독기": "겜카피",                  # 옛 새벽서랍/낮달 → 겜판독기(12-01) → 겜카피(@gamcapy, 폴더명은 겜판독기/ 유지)
            "오름": "플레이트미디어", "플레이트미디어": "플레이트미디어",   # 오름/ 폴더 = 플레이트미디어 편(이름만 오름)
            "오름_숏폼": "오름"}   # 옛 동네검증단 채널 → 오름(@oreum_kr)
 # 11-30 사라진 채널(사각지대·감춰둔 이야기·지구 이력서) + 12-04 폐기·정지 채널(지식감정단·클리니·낮달) 제외
@@ -219,7 +219,7 @@ def scan():
         num, label = episode(p, chdir)
         sub = p.parent.name                            # 편 폴더 안 쇼츠/ · 쇼츠1_등수/ (10-27 몸리학 028 쇼츠 4개가 한 칸으로 겹쳐 1개만 뜸)
         up = [q.name for q in p.relative_to(chdir).parents]   # 감춰둔이야기/쇼츠/S05_…/ 처럼 쇼츠 폴더가 편 폴더 위에 있어도(11-15)
-        base_kind = "쇼츠" if "쇼츠" in p.name or any(n.startswith("쇼츠") for n in up) else "본편"
+        base_kind = "쇼츠" if ("쇼츠" in p.name or any(n.startswith("쇼츠") or re.match(r"^[sS]\d+", n) for n in up)) else "본편"
         slot_no = (re.search(r"쇼츠(\d)", p.name) or re.match(r"쇼츠(\d)", sub) or [None, ""])[1]
         src = str(p.relative_to(BASE))
         if p.suffix == ".json":

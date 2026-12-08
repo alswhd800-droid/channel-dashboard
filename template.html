@@ -419,6 +419,14 @@ const remember = () => store.set("dash3", S);
 
 /* ── 데이터 헬퍼 ── */
 const CH = (D && D.channels) || [];
+const ALIAS = (D && D.aliases) || {};
+const resolveCh = n => (!n || n === "all") ? n : (ALIAS[n] || n);
+{ const ok = n => CH.some(c => c.name === n);
+  let dirty = false;
+  if (S.sch && S.sch !== "all") { const r = resolveCh(S.sch); const nv = ok(r) ? r : "all"; if (nv !== S.sch) { S.sch = nv; dirty = true; } }
+  if (S.vch && S.vch !== "all") { const r = resolveCh(S.vch); const nv = ok(r) ? r : "all"; if (nv !== S.vch) { S.vch = nv; dirty = true; } }
+  if (dirty) remember();
+}
 const IG = (D && D.insta && D.insta.accounts) || [];
 const IGOK = IG.filter(a => a.profile);
 const AUD = (D && D.audience && D.audience.channels) || {};
@@ -563,7 +571,8 @@ function side(cur, activeCh = null) {
     <nav class="nav">${MENU.map(([k, ic, l]) => `<a href="#${k}" class="${cur === k && !activeCh ? "on" : ""}">${icon(ic)}<span>${l}</span>${badge(k)}</a>`).join("")}</nav>
     <div><div class="nav-sec">내 채널 (${CH.length})</div><div class="side-chs">${CH.map(c => {
       const d = diagOf(c.name), g = d && d.grade;
-      return `<a class="side-ch ${activeCh === c.name ? "on" : ""}" href="#ch/${encodeURIComponent(c.name)}"><span class="dot" style="background:${colorOf(c.name)}"></span><span class="nm">${esc(c.name)}</span><span class="g ${g || "none"}">${g || "·"}</span></a>`;
+      const tip = `${c.name}${c.prev_name ? ` (구 ${c.prev_name})` : ""}${c.handle ? ` · ${c.handle}` : ""}`;
+      return `<a class="side-ch ${activeCh === c.name ? "on" : ""}" href="#ch/${encodeURIComponent(c.name)}" title="${esc(tip)}"><span class="dot" style="background:${colorOf(c.name)}"></span><span class="nm">${esc(c.name)}</span><span class="g ${g || "none"}">${g || "·"}</span></a>`;
     }).join("")}</div></div>
     <div class="foot"><div>${esc(D.updated)} 기준</div>
       <div class="theme">${[["auto", "자동"], ["light", "밝게"], ["dark", "어둡게"]].map(([k, l]) => `<button type="button" data-th="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>`;
@@ -702,7 +711,8 @@ function growthChart(c, A) {
 }
 
 function pageChannel(name, forcedTab = null) {
-  const c = CH.find(x => x.name === name);
+  const rn = resolveCh(name);
+  const c = CH.find(x => x.name === rn);
   if (!c) return ph("채널을 찾지 못했어요") + '<a class="btn" href="#home">← 홈으로</a>';
   if (forcedTab) { S.chtab = forcedTab; remember(); }
   const d = diagOf(c.name) || {}, A = aud(c.name), f = d.funnel || {}, au = d.audience || {}, ct = d.ctr_diag || {}, dd = d.dislike_diag || {}, cd = d.comment_diag || {};
@@ -828,7 +838,7 @@ function pageChannel(name, forcedTab = null) {
   }
 
   return mobileChBar(c.name)
-    + `<div class="chead">${avatar(c.thumb, "lg")}<div><div class="n">${esc(c.name)} ${gradeTag(d.grade, d.score)}</div><div class="h">${esc(c.handle)} · 구독 ${c.hidden ? "비공개" : full(c.subs)}명 · 영상 ${c.shorts_count + c.long_count}개(본편 ${c.long_count} · 쇼츠 ${c.shorts_count})</div></div>
+    + `<div class="chead">${avatar(c.thumb, "lg")}<div><div class="n">${esc(c.name)} ${gradeTag(d.grade, d.score)}${c.prev_name ? `<span class="pill" title="이전 채널명: ${esc((c.old_names || [c.prev_name]).join(" · "))}">구 ${esc(c.prev_name)}</span>` : ""}</div><div class="h">${esc(c.handle)} · 구독 ${c.hidden ? "비공개" : full(c.subs)}명 · 영상 ${c.shorts_count + c.long_count}개(본편 ${c.long_count} · 쇼츠 ${c.shorts_count})</div></div>
       <div class="links"><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">유튜브 ↗</a><a class="btn" href="https://studio.youtube.com/channel/${esc(c.id)}/analytics" target="_blank" rel="noopener">스튜디오 ↗</a></div></div>`
     + `<div class="tabs">${[
       ["why", "진단 · 처방", (d.causes || []).filter(x => x.sev === "bad").length ? `<span class="tc bad">${d.causes.filter(x => x.sev === "bad").length}</span>` : ""],
@@ -1107,8 +1117,8 @@ function render() {
   CHARTS = []; hideTT();
   const h = decodeURIComponent(location.hash.slice(1) || "home"), [p, a] = h.split("/");
   let navKey = "home", activeCh = null, html = "";
-  if (p === "ch" && a) { navKey = "diag"; activeCh = a; html = pageChannel(a); }
-  else if (p === "diag" && a) { navKey = "diag"; activeCh = a; history.replaceState(null, "", "#ch/" + encodeURIComponent(a)); html = pageChannel(a, "why"); }
+  if (p === "ch" && a) { const rn = resolveCh(a); if (rn !== a) history.replaceState(null, "", "#ch/" + encodeURIComponent(rn)); navKey = "diag"; activeCh = rn; html = pageChannel(rn); }
+  else if (p === "diag" && a) { const rn = resolveCh(a); navKey = "diag"; activeCh = rn; history.replaceState(null, "", "#ch/" + encodeURIComponent(rn)); html = pageChannel(rn, "why"); }
   else if (p === "diag" || p === "channels") { navKey = "diag"; html = pageDiagAll(); }
   else if (p === "schedule") { navKey = "schedule"; html = pageSchedule(); }
   else if (p === "videos") { navKey = "videos"; html = pageContent("vids"); }

@@ -288,12 +288,104 @@ def median_early(early, videos, ch, short, hour, exclude):
     return statistics.median(vals) if vals else None
 
 
+def sync_live_channels(channels, by_id):
+    """유튜브 API 에서 받은 실제 채널명·핸들이 channels.json 과 다르면 자동 동기화한다.
+    기존 이름은 old_names 맨 앞에 보존해 과거 기록·링크·필터가 100% 끊기지 않게 잇는다."""
+    changed = False
+    for entry in channels:
+        ch = by_id.get(entry.get("id"))
+        if not ch:
+            continue
+        sn = ch.get("snippet") or {}
+        live_title = (sn.get("title") or "").strip()
+        live_handle = (sn.get("customUrl") or "").strip()
+        if live_handle and not live_handle.startswith("@"):
+            live_handle = "@" + live_handle
+        if live_title and live_title != entry.get("name"):
+            old_n = entry.get("name")
+            olds = [x for x in (entry.get("old_names") or []) if x and x != live_title]
+            if old_n and old_n not in olds:
+                olds.insert(0, old_n)
+            entry["name"] = live_title
+            if olds:
+                entry["old_names"] = olds
+            changed = True
+            print(f"↻ 채널명 자동 동기화: {old_n} → {live_title}" + (f" ({live_handle})" if live_handle else ""))
+        if live_handle:
+            hs = list(entry.get("handles") or [])
+            if not hs or hs[0].lower() != live_handle.lower():
+                hs = [live_handle] + [h for h in hs if h.lower() != live_handle.lower()]
+                entry["handles"] = hs
+                changed = True
+    if changed:
+        try:
+            lines = ["["] + [
+                "  " + json.dumps(e, ensure_ascii=False) + ("," if idx < len(channels) - 1 else "")
+                for idx, e in enumerate(channels)
+            ] + ["]\n"]
+            (ROOT / "channels.json").write_text("\n".join(lines), encoding="utf-8")
+        except OSError:
+            pass
+    return changed
+
+
+def migrate_aux_stores(channels):
+    """engaged · audience · reach · comments · booked · bench 저장 파일의 옛 채널명 키를 새 이름으로 일괄 이관한다."""
+    alias = {o: e["name"] for e in channels for o in e.get("old_names", [])}
+    listed = {e["name"] for e in channels if e.get("name")}
+    if not alias:
+        return
+    for fname, dict_keys, list_key in (
+        ("engaged.json", ("channels", "ypp"), None),
+        ("audience.json", ("channels",), None),
+        ("reach.json", ("channels",), None),
+        ("comments.json", ("channels",), None),
+        ("booked.json", ("channels",), "items"),
+    ):
+        d = load(fname, None)
+        if not isinstance(d, dict):
+            continue
+        dirty = False
+        for dk in dict_keys:
+            if isinstance(d.get(dk), dict):
+                nd = _remap_dict(d[dk], alias, listed)
+                if nd != d[dk]:
+                    d[dk] = nd
+                    dirty = True
+        if list_key and isinstance(d.get(list_key), list):
+            new_items = []
+            for x in d[list_key]:
+                if isinstance(x, dict):
+                    nc = alias.get(x.get("ch"), x.get("ch"))
+                    if nc in listed:
+                        if nc != x.get("ch"):
+                            dirty = True
+                        new_items.append(dict(x, ch=nc))
+                    else:
+                        dirty = True
+            if dirty:
+                d[list_key] = new_items
+        if dirty:
+            save(fname, d)
+    b = load("bench.json", None)
+    if isinstance(b, dict) and isinstance(b.get("channels"), list):
+        dirty = False
+        for c in b["channels"]:
+            if isinstance(c, dict) and c.get("for") in alias:
+                c["for"] = alias[c["for"]]
+                dirty = True
+        if dirty:
+            save("bench.json", b)
+
+
 def rename_channels(channels, hist, money_hist, videos, alerts):
     """channels.json의 old_names(예전 표시 이름) 기록을 새 이름으로 옮긴다 — 채널 이름을 바꿔도 그래프·주간 기록이 이어진다.
     같은 채널을 두 이름으로 잠깐 같이 모은 때(2026-09-27 이유상자 = The Paradox Desk)는 새 이름 기록을 두고 옛 이름 쪽을 지운다(두 번 더해지지 않게)."""
     for entry in channels:
         new = entry["name"]
+        q_new = urllib.parse.quote(new)
         for old in entry.get("old_names", []):
+            q_old = urllib.parse.quote(old)
             for snap in list(hist["daily"].values()) + [h["ch"] for h in hist["hourly"]]:
                 if old in snap:
                     snap.setdefault(new, snap.pop(old))
@@ -306,6 +398,9 @@ def rename_channels(channels, hist, money_hist, videos, alerts):
             for a in alerts["items"]:
                 if a.get("ch") == old:
                     a["ch"] = new
+                u = a.get("url") or ""
+                if u and (f"/{old}" in u or f"/{q_old}" in u):
+                    a["url"] = u.replace(f"/{q_old}", f"/{q_new}").replace(f"/{old}", f"/{new}")
             # 목표 알림 기록 키에도 채널 이름이 들어간다 → 같이 옮긴다. 안 옮기면 이름 바꾼 날 이미 지난 목표가 다시 뜬다
             # (11-09 거인의무덤→스튜디오 이면 5건·오름→플레이트미디어 1건). 이미 다시 뜬 것은 지운다
             seen, again = alerts["seen"], set()
@@ -1144,7 +1239,16 @@ def collect():
     alerts = load("alerts.json", None)
     first_run = alerts is None
     alerts = alerts or {"items": [], "seen": []}
+    snap, info = {}, []
+    # 10-22: 채널 ID 가 있으면 ID 로 한 번에(핸들이 바뀌어도 안 빠지고, 채널 수만큼 쓰던 할당량이 1로)
+    by_id, want = {}, [e["id"] for e in channels if e.get("id")]
+    for k in range(0, len(want), 50):
+        for it in get("channels", part="snippet,statistics,contentDetails", id=",".join(want[k:k + 50])).get("items", []):
+            by_id[it["id"]] = it
+    # 12-09: 유튜브에서 바꾼 채널명·핸들을 자동 동기화한 뒤 모든 저장소(history·videos·alerts·engaged·audience·reach·comments·booked·bench) 일괄 이관
+    sync_live_channels(channels, by_id)
     rename_channels(channels, hist, money_hist, videos, alerts)
+    migrate_aux_stores(channels)
     seen = set(alerts["seen"])
     state = load("state.json", {})
     new_alerts = []
@@ -1163,15 +1267,11 @@ def collect():
         alerts["items"].insert(0, item)
         new_alerts.append(item)
 
-    snap, info = {}, []
-    # 10-22: 채널 ID 가 있으면 ID 로 한 번에(핸들이 바뀌어도 안 빠지고, 채널 수만큼 쓰던 할당량이 1로)
-    by_id, want = {}, [e["id"] for e in channels if e.get("id")]
-    for k in range(0, len(want), 50):
-        for it in get("channels", part="snippet,statistics,contentDetails", id=",".join(want[k:k + 50])).get("items", []):
-            by_id[it["id"]] = it
     for entry in channels:
         ch = by_id.get(entry.get("id"))
         handle = ch["snippet"].get("customUrl") or (entry.get("handles") or [""])[0] if ch else None
+        if handle and not handle.startswith("@"):
+            handle = "@" + handle
         for h in ([] if ch else entry.get("handles", [])):
             r = get("channels", part="snippet,statistics,contentDetails", forHandle=h)
             if r.get("items"):
@@ -1378,9 +1478,12 @@ def collect_bench(now, state):
     path = ROOT / "benchmarks.json"
     if not path.exists():
         return bench
-    if bench.get("at") and now - datetime.fromisoformat(bench["at"]) < timedelta(hours=BENCH_EVERY_HOURS):
-        return bench
     targets = json.loads(path.read_text(encoding="utf-8"))
+    alias = name_alias()
+    want_sigs = sorted((b.get("handle", "").lower(), alias.get(b.get("for", ""), b.get("for", ""))) for b in targets)
+    have_sigs = sorted((c.get("handle", "").lower(), alias.get(c.get("for", ""), c.get("for", ""))) for c in (bench.get("channels") or []))
+    if bench.get("at") and want_sigs == have_sigs and now - datetime.fromisoformat(bench["at"]) < timedelta(hours=BENCH_EVERY_HOURS):
+        return bench
     old = bench.get("videos", {})
     chans, vids = [], {}
     for b in targets:
@@ -1419,16 +1522,24 @@ def load_costs(chans):
     nfc = lambda x: unicodedata.normalize("NFC", x)
     views = {nfc(x["name"]): (x["shorts_views"] + x["long_views"]) for x in chans}
     alias = name_alias()
-    kept = []
+    kept = {}
     for ch in c.get("채널", []):
-        ch["name"] = alias.get(nfc(ch["name"]), nfc(ch["name"]))
-        if views and ch["name"] not in views:
+        nm = alias.get(nfc(ch["name"]), nfc(ch["name"]))
+        if views and nm not in views:
             continue
+        if nm not in kept:
+            kept[nm] = dict(ch, name=nm)
+        else:
+            for fk in ("편수", "합계krw", "그림", "사진", "기타이미지", "글자"):
+                if fk in ch and isinstance(ch[fk], (int, float)):
+                    kept[nm][fk] = (kept[nm].get(fk) or 0) + ch[fk]
+    out_ch = []
+    for ch in kept.values():
         v = views.get(ch["name"])
         ch["조회수"] = v
         ch["천회당krw"] = round(ch["합계krw"] / v * 1000) if v else None
-        kept.append(ch)
-    c["채널"] = kept
+        out_ch.append(ch)
+    c["채널"] = out_ch
     c["집계일"] = c.get("생성")
     return c
 
@@ -1529,7 +1640,12 @@ def pipeline(videos, vhist, med3, topics, now):
     만들기로 함 → 제작 중(고른 뒤 새 편 폴더가 생김, 폴더 목록은 맥이 올리는 topics/done.json) → 업로드(채널에 올라감 + 3일 조회수).
     추천 적중 = 소재추천.py 가 맞춰 둔 hits(추천 뒤에 올라온, 추천과 제목이 겹치는 우리 영상)."""
     picks = read_json(ROOT / "topics" / "picks.json", {"items": []})
-    done = read_json(ROOT / "topics" / "done.json", {})
+    done_raw = read_json(ROOT / "topics" / "done.json", {})
+    alias = name_alias()
+    done = {}
+    for k, v in (done_raw or {}).items():
+        nk = alias.get(k, k)
+        done.setdefault(nk, []).extend(v or [])
 
     def vinfo(vid):
         v = videos[vid]
@@ -1543,7 +1659,7 @@ def pipeline(videos, vhist, med3, topics, now):
 
     items = []
     for p in picks.get("items", []):
-        ch = p.get("ch")
+        ch = alias.get(p.get("ch"), p.get("ch"))
         try:
             picked = datetime.fromisoformat(str(p.get("picked_at")).replace(" ", "T")).replace(tzinfo=KST)
         except Exception:
@@ -1958,16 +2074,21 @@ def build(ctx):
     listed = listed_channels()
     listed_set = set(listed)
     alias = name_alias()
+    ch_cfg = {e["name"]: e for e in read_json(ROOT / "channels.json", []) if e.get("name")}
+    ch_cfg_by_id = {e["id"]: e for e in ch_cfg.values() if e.get("id")}
     if listed:
         order = {n: i for i, n in enumerate(listed)}
         seen_c = {}
         for c in info:
-            nk = alias.get(c["name"], c["name"])
+            cfg_e = ch_cfg_by_id.get(c.get("id"))
+            nk = cfg_e["name"] if cfg_e else alias.get(c["name"], c["name"])
             if nk in listed_set and (nk not in seen_c or c["name"] == nk):
-                seen_c[nk] = dict(c, name=nk)
+                cfg_h = ((cfg_e or ch_cfg.get(nk) or {}).get("handles") or [None])[0]
+                seen_c[nk] = dict(c, name=nk, handle=(cfg_h if c["name"] != nk and cfg_h else c.get("handle") or cfg_h or ""))
         info = sorted(seen_c.values(), key=lambda c: order.get(c["name"], 999))
         videos = {k: dict(v, ch=alias.get(v["ch"], v["ch"])) for k, v in videos.items() if alias.get(v["ch"], v["ch"]) in listed_set}
         hist = {**hist, "daily": {d: _remap_dict(snap, alias, listed_set) for d, snap in hist["daily"].items()}}
+        money_hist = {d: _remap_dict(m, alias, listed_set) for d, m in (money_hist or {}).items()}
     days = sorted(hist["daily"])
     today = now.strftime("%Y-%m-%d") if now.strftime("%Y-%m-%d") in hist["daily"] else days[-1]
     prev_day = max([d for d in days if d < today], default=None)
@@ -1986,7 +2107,9 @@ def build(ctx):
         if not s:
             continue
         mine = [v for v in videos.values() if v["ch"] == c["name"]]
+        olds = list((ch_cfg.get(c["name"]) or {}).get("old_names") or [])
         chans.append({**c, **s, "url": f"https://www.youtube.com/channel/{c['id']}",
+                      **({"prev_name": olds[0], "old_names": olds} if olds else {}),
                       "d_subs": delta(c["name"], "subs"), "d_views": delta(c["name"], "views"),
                       "d_shorts": delta(c["name"], "shorts_views"), "d_long": delta(c["name"], "long_views"),
                       "likes": sum(v["likes"] for v in mine), "comments": sum(v["comments"] for v in mine),
@@ -2104,14 +2227,15 @@ def build(ctx):
         if len(filtered_alerts) >= 120:
             break
     eng_ch = _remap_dict(engaged.get("channels"), alias, listed_set if listed else None)
-    data = {"updated": now.strftime("%Y-%m-%d %H:%M"), "prev_day": prev_day, "channels": chans,
+    bench_chans = [dict(b, **{"for": alias.get(b.get("for"), b.get("for"))}) for b in (bench.get("channels") or [])]
+    data = {"updated": now.strftime("%Y-%m-%d %H:%M"), "prev_day": prev_day, "channels": chans, "aliases": alias,
             "totals": {k: total(k) for k in ("subs", "views", "shorts_views", "long_views", "d_subs", "d_views", "d_shorts", "d_long")},
             "series": {"dates": series_days[1:], "by_channel": by_ch,
                        # 기록이 빠진 날이 있으면 그 칸의 증가는 며칠치가 합쳐져 있다 → 화면에 'N일치'로 표시
                        "span": [(datetime.fromisoformat(b) - datetime.fromisoformat(a)).days for a, b in zip(series_days, series_days[1:])]},
             "videos": vids,
             "alerts": filtered_alerts, "weekly": weekly, "timing": timing,
-            "bench": {"at": bench.get("at"), "channels": bench.get("channels", []), "videos": bvids[:40]},
+            "bench": {"at": bench.get("at"), "channels": bench_chans, "videos": bvids[:40]},
             "costs": costs, "outliers": load_outliers(), "topics": topics,
             "pipeline": pipeline(videos, vhist, med3, topics, now), "efficiency": efficiency(chans, vids, hist, costs, weekly, now),
             "schedule": sched, "cadence": cadence(videos, now, sched),
