@@ -324,7 +324,8 @@ a.item:hover .t { color: var(--accent); }
 .airow .pc b { font-size: 22px; font-weight: 780; font-variant-numeric: tabular-nums; }
 .airow .pc small { display: block; font-size: 11.5px; color: var(--muted); }
 .subsum { display: flex; gap: 28px; flex-wrap: wrap; margin: 0 0 12px; }
-.subsum span { display: block; font-size: 11.5px; color: var(--muted); }
+.subsum > div > span { display: block; font-size: 11.5px; color: var(--muted); }
+.subsum .subd { font-size: 12px; margin-top: 2px; font-weight: 600; color: var(--muted); }
 .subsum b { font-size: 18px; font-weight: 760; font-variant-numeric: tabular-nums; }
 .m-chbar { display: none; }
 
@@ -492,11 +493,15 @@ function drawChart(el, c) {
     const bw = Math.max(2, Math.min(22, step * 0.64));
     for (let i = 0; i < n; i++) {
       let pos = 0, neg = 0;
+      const isEst = !!(c.est && c.est[i]);
       c.series.forEach(s => {
         const v = s.data[i]; if (!v) return;
-        const x0 = xc(i) - bw / 2, fo = s.op ? ` fill-opacity="${s.op}"` : "";
-        if (v > 0) { const y1 = y(pos + v), y0 = y(pos); pos += v; if (y0 - y1 > 0.3) body += `<rect x="${x0}" y="${y1}" width="${bw}" height="${y0 - y1}" rx="2.5" fill="${s.color}"${fo}/>`; }
-        else { const y0 = y(neg), y1 = y(neg + v); neg += v; if (y1 - y0 > 0.3) body += `<rect x="${x0}" y="${y0}" width="${bw}" height="${y1 - y0}" rx="2.5" fill="${s.color}"${fo}/>`; }
+        const x0 = xc(i) - bw / 2;
+        const opVal = isEst ? 0.45 : s.op;
+        const fo = opVal ? ` fill-opacity="${opVal}"` : "";
+        const stAttr = isEst ? ` stroke="${s.color}" stroke-width="1.2" stroke-dasharray="3 2"` : "";
+        if (v > 0) { const y1 = y(pos + v), y0 = y(pos); pos += v; if (y0 - y1 > 0.3) body += `<rect x="${x0}" y="${y1}" width="${bw}" height="${y0 - y1}" rx="2.5" fill="${s.color}"${fo}${stAttr}/>`; }
+        else { const y0 = y(neg), y1 = y(neg + v); neg += v; if (y1 - y0 > 0.3) body += `<rect x="${x0}" y="${y0}" width="${bw}" height="${y1 - y0}" rx="2.5" fill="${s.color}"${fo}${stAttr}/>`; }
       });
     }
   } else {
@@ -591,32 +596,53 @@ function pageHome() {
   const lowAI = ((D.ai && D.ai.items) || []).filter(i => i.kind === "pct" && !i.short && !i.stale && !i.err && (+i.used || 0) >= 80);
   const badChs = CH.map(c => ({ c, d: diagOf(c.name) })).filter(x => x.d && ((x.d.causes || []).some(k => k.sev === "bad") || (x.d.score != null && x.d.score < 60))).sort((a, b) => (a.d.score ?? 999) - (b.d.score ?? 999));
 
+  const allD = dates(), today = (D.updated || "").slice(0, 10), yday = addDay(today, -1);
+  let yi = allD.lastIndexOf(yday);
+  if (yi < 0) { yi = allD.length - 1; while (yi >= 0 && allD[yi] > yday) yi--; }
+  const prevYi = yi > 0 ? yi - 1 : -1;
+  const d7Target = addDay(yday, -7);
+  let i7 = -1;
+  for (let k = allD.length - 1; k >= 0; k--) { if (allD[k] <= d7Target) { i7 = k; break; } }
+  if (i7 < 0 && allD.length >= 8) i7 = allD.length - 8;
+
+  let totYPrev = 0, totYCur = 0, tot7Prev = 0, tot7Cur = 0;
   const rows = CH.map(c => {
     const s = ser(c.name) || {}, v7 = sum(lastN(s.views, 7)), sg = s.subs || [];
-    const d7 = sg.length >= 8 && sg.at(-1) != null && sg.at(-8) != null ? sg.at(-1) - sg.at(-8) : null;
+    const yCur = (!c.hidden && yi >= 0 && sg[yi] != null) ? sg[yi] : (!c.hidden ? c.subs : null);
+    const yPrev = (!c.hidden && prevYi >= 0 && sg[prevYi] != null) ? sg[prevYi] : null;
+    const yGain = (yCur != null && yPrev != null) ? yCur - yPrev : null;
+    const p7 = (!c.hidden && i7 >= 0 && sg[i7] != null) ? sg[i7] : null;
+    const curS = !c.hidden ? c.subs : null;
+    const d7 = (curS != null && p7 != null) ? curS - p7 : null;
+    if (yPrev != null && yCur != null) { totYPrev += yPrev; totYCur += yCur; }
+    if (p7 != null && curS != null) { tot7Prev += p7; tot7Cur += curS; }
     const d = diagOf(c.name) || {}, f = d.funnel || {}, dd = d.dislike_diag || {};
     const nx = upcoming(c.name)[0];
-    return { c, v7, d7, d, f, dd, nx, v14: lastN(s.views, 14) };
+    return { c, v7, d7, p7, yPrev, yCur, yGain, d, f, dd, nx, v14: lastN(s.views, 14) };
   });
   if (S.hsort === "views7") rows.sort((a, b) => b.v7 - a.v7);
   else if (S.hsort === "subs") rows.sort((a, b) => (b.c.subs || 0) - (a.c.subs || 0));
   else if (S.hsort === "score") rows.sort((a, b) => (a.d.score ?? 999) - (b.d.score ?? 999));
 
+  const subKpiSub = totYPrev > 0
+    ? `<span style="white-space:nowrap">어제(${md(yday)}) ${full(totYPrev)}→${full(totYCur)} (${delta(totYCur - totYPrev)})</span> · <span style="white-space:nowrap">7일 ${delta(tot7Cur - tot7Prev)}</span>`
+    : `오늘 ${delta(T.d_subs)} · ${CH.length}개 채널`;
+
   return ph("한눈에", `${esc(D.updated)} 기준 · 유튜브 ${CH.length}개 · 인스타 ${IGOK.length}개`)
     + mobileChBar(null)
     + (lowAI.length ? `<a class="banner bad" href="#money/ai"><span><b>AI 한도 주의</b> · ${lowAI.map(i => `${esc(i.name)} ${Math.max(0, Math.round((100 - (+i.used || 0)) * 10) / 10)}% 남음`).join(" · ")}</span><span class="act">AI 사용량 보기 ›</span></a>` : "")
     + `<div class="grid g4" style="margin-bottom:20px">
-      ${stat("총 구독자", man(T.subs), `오늘 ${delta(T.d_subs)} · ${CH.length}개 채널`, "#diag")}
+      ${stat("총 구독자", `${full(T.subs)}명`, subKpiSub, "#diag")}
       ${stat("최근 7일 조회수", man(v7a), chg == null ? "유튜브 전체" : `지난 주 대비 ${delta(chg, "%")}`, "#videos")}
       ${stat("예약 대기", `${ups.length}개`, ups.length ? `${fmtCount(ups)} · 다음 ${dayName(ups[0].t.slice(0, 10))} ${ups[0].t.slice(11)}` : "예약된 영상 없음", "#schedule")}
       ${stat("집중 개선 필요", `${badChs.length}곳`, badChs.length ? badChs.slice(0, 2).map(x => esc(x.c.name)).join(" · ") : "전 채널 안정적", "#diag")}
     </div>`
     + `<div class="card"><div class="card-h"><div><h2>채널 현황</h2><div class="hint">채널을 누르면 원인·처방·시청자·클릭률·싫어요·댓글을 한곳에서 봅니다</div></div>
       ${seg("hsort", [["default", "기본순"], ["score", "문제 먼저"], ["views7", "7일 조회"], ["subs", "구독자"]], S.hsort)}</div>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>채널</th><th>구독자</th><th>7일 조회</th><th class="hide-m">추이(14일)</th><th class="hide-m">클릭률</th><th class="hide-m">호감도</th><th class="hide-m">다음 예약</th><th>진단</th></tr></thead><tbody>
-        ${rows.map(({ c, v7, d7, d, f, dd, nx, v14 }) => `<tr class="click" data-go="#ch/${encodeURIComponent(c.name)}">
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>채널</th><th>구독자 (변화)</th><th>7일 조회</th><th class="hide-m">추이(14일)</th><th class="hide-m">클릭률</th><th class="hide-m">호감도</th><th class="hide-m">다음 예약</th><th>진단</th></tr></thead><tbody>
+        ${rows.map(({ c, v7, d7, p7, yPrev, yCur, yGain, d, f, dd, nx, v14 }) => `<tr class="click" data-go="#ch/${encodeURIComponent(c.name)}">
           <td><div class="who">${avatar(c.thumb)}<div style="min-width:0"><div class="n">${esc(c.name)}</div><div class="h">${esc(c.handle)}</div></div></div></td>
-          <td><b>${c.hidden ? "비공개" : man(c.subs)}</b><small>7일 ${delta(d7)}</small></td>
+          <td><b>${c.hidden ? "비공개" : full(c.subs) + "명"}</b>${c.hidden ? "" : `<small>어제 ${yPrev != null && yCur != null ? `${full(yPrev)}→${full(yCur)} (${delta(yGain)})` : "-"}</small><small>7일 ${p7 != null ? `${full(p7)}→${full(c.subs)} (${delta(d7)})` : "-"}</small>`}</td>
           <td><b>${man(v7)}</b></td>
           <td class="hide-m">${spark(v14, colorOf(c.name))}</td>
           <td class="hide-m">${f.ctr != null ? `<b class="${ctrCls(f.ctr)}">${pctf(f.ctr, 2)}</b>` : '<span class="muted">-</span>'}</td>
@@ -689,25 +715,144 @@ function pageDiagAll() {
 /* ───────── 3. 통합 채널 워크스페이스 (#ch/<채널>, 5개 깔끔한 탭!) ───────── */
 function growthChart(c, A) {
   const s = ser(c.name) || {}, per = +S.gper || 30, yday = addDay(D.updated.slice(0, 10), -1), all = dates();
-  let days = [], series = [], fmt = man;
+  const pubMap = {};
+  all.forEach((d, k) => {
+    pubMap[d] = {
+      views: (s.views || [])[k],
+      shorts: (s.shorts || [])[k],
+      long: (s.long || [])[k],
+      subs: (s.subs || [])[k],
+      subs_gain: (s.subs_gain || [])[k],
+    };
+  });
+
+  let days = [], est = [], gained = [], lost = [], net = [], viewsArr = [], watchArr = [], series = [], fmt = man;
+  let lastRealDay = null, hasAnalytics = false;
+
   if (A && A.daily && A.daily.rows.length) {
-    let rows = A.daily.rows.filter(r => r[0] <= yday);
-    const first = rows.findIndex(r => r[1] > 0); if (first > 0) rows = rows.slice(first);
+    hasAnalytics = true;
+    let rows = A.daily.rows.filter(r => r[0] <= yday).map(r => ({
+      d: r[0], views: r[1] || 0, min: r[3] || 0, g: r[5] || 0, l: r[6] || 0, est: false,
+    }));
+    const first = rows.findIndex(r => r.views > 0 || r.g > 0 || r.l > 0);
+    if (first > 0) rows = rows.slice(first);
+    if (rows.length) {
+      lastRealDay = rows.at(-1).d;
+      const tail = rows.slice(-14);
+      const sumV = sum(tail.map(r => r.views));
+      const avgV = tail.length ? Math.round(sumV / tail.length) : 0;
+      const minPerV = sumV > 0 ? sum(tail.map(r => r.min)) / sumV : 0;
+      const gainPerV = sumV > 0 ? sum(tail.map(r => r.g)) / sumV : 0;
+      const lostPerV = sumV > 0 ? sum(tail.map(r => r.l)) / sumV : 0;
+      let curD = addDay(lastRealDay, 1);
+      while (curD <= yday) {
+        const pub = pubMap[curD];
+        const vEst = (pub && pub.views != null && pub.views > 0) ? pub.views : avgV;
+        const mEst = Math.round(vEst * minPerV);
+        let gEst = Math.round(vEst * gainPerV), lEst = Math.round(vEst * lostPerV);
+        if (!c.hidden && pub && pub.subs_gain != null) {
+          if ((c.subs || 0) < 1000) {
+            const nExact = pub.subs_gain;
+            lEst = Math.max(0, Math.round(vEst * lostPerV));
+            if (nExact < 0) lEst = Math.max(lEst, -nExact);
+            gEst = Math.max(0, nExact + lEst);
+          } else if (pub.subs_gain !== 0) {
+            lEst = Math.max(0, Math.round(vEst * lostPerV));
+            if (pub.subs_gain < 0) lEst = Math.max(lEst, -pub.subs_gain);
+            gEst = Math.max(0, pub.subs_gain + lEst);
+          }
+        }
+        rows.push({ d: curD, views: vEst, min: mEst, g: gEst, l: lEst, est: true });
+        curD = addDay(curD, 1);
+      }
+    }
     rows = rows.slice(-per);
-    days = rows.map(r => r[0]);
-    if (S.grow === "views") series = [{ name: "조회수", data: rows.map(r => r[1]), color: "var(--accent)" }];
-    else if (S.grow === "subs") series = [{ name: "구독+", data: rows.map(r => r[5]), color: "var(--accent)" }, { name: "취소", data: rows.map(r => -r[6]), color: "var(--down)" }];
-    else { series = [{ name: "시청 시간", data: rows.map(r => Math.round(r[3] / 60)), color: "var(--up)" }]; fmt = v => man(v) + "시간"; }
+    days = rows.map(r => r.d);
+    est = rows.map(r => r.est);
+    viewsArr = rows.map(r => r.views);
+    watchArr = rows.map(r => Math.round(r.min / 60));
+    gained = rows.map(r => r.g);
+    lost = rows.map(r => r.l);
+    net = rows.map(r => r.g - r.l);
+    if (S.grow === "views") series = [{ name: "조회수", data: viewsArr, color: "var(--accent)" }];
+    else if (S.grow === "subs") series = [{ name: "구독+", data: gained, color: "var(--accent)" }, { name: "취소", data: lost.map(v => -v), color: "var(--down)" }];
+    else { series = [{ name: "시청 시간", data: watchArr, color: "var(--up)" }]; fmt = v => man(v) + "시간"; }
   } else {
     let end = all.length; while (end && all[end - 1] > yday) end--;
     const st = Math.max(0, end - per), cut = a => (a || []).slice(st, end);
     days = all.slice(st, end);
-    if (S.grow === "views") series = [{ name: "쇼츠", data: cut(s.shorts), color: "var(--accent)" }, { name: "본편", data: cut(s.long), color: "var(--s2)" }];
-    else if (S.grow === "subs") series = [{ name: "구독 증가", data: cut(s.subs_gain), color: "var(--accent)" }];
+    est = days.map(() => false);
+    const sh = cut(s.shorts), lg = cut(s.long), sg = cut(s.subs_gain);
+    viewsArr = cut(s.views).map(v => v == null ? 0 : v);
+    net = sg.map(v => v == null ? 0 : v);
+    gained = net.map(v => Math.max(0, v));
+    lost = net.map(v => Math.max(0, -v));
+    if (S.grow === "views") series = [{ name: "쇼츠", data: sh, color: "var(--accent)" }, { name: "본편", data: lg, color: "var(--s2)" }];
+    else if (S.grow === "subs") series = [{ name: "구독 순증", data: sg, color: "var(--accent)" }];
   }
-  return `<div class="card"><div class="card-h"><div><h2>성장 추이</h2><div class="hint">${A ? "유튜브 분석 기준" : "공개 통계 기준"}</div></div>
+
+  // 일별 누적 구독자 (전날 → 당일) 역산: 어제 기준 실제 총 구독자에서 일별 순증으로 연속 계산
+  const endSubs = !c.hidden ? ((pubMap[yday] && pubMap[yday].subs != null) ? pubMap[yday].subs : (c.subs ?? null)) : null;
+  const subFrom = [], subTo = [];
+  if (endSubs != null && days.length) {
+    let cur = endSubs;
+    for (let i = days.length - 1; i >= 0; i--) {
+      subTo[i] = cur;
+      const nVal = net[i] || 0;
+      const prev = Math.max(0, cur - nVal);
+      subFrom[i] = prev;
+      cur = prev;
+    }
+  }
+
+  const estDays = days.filter((_, i) => est[i]);
+  const hint = hasAnalytics
+    ? (estDays.length ? `유튜브 분석 ~${md(lastRealDay)} · ${md(estDays[0])}${estDays.length > 1 ? `~${md(estDays.at(-1))}` : ""} 추정(공개집계·점선)` : `유튜브 분석 기준 (~${md(lastRealDay)})`)
+    : `공개 통계 기준 (~${md(days.at(-1) || yday)})`;
+
+  const deltaFull = (v, unit = "") => v == null ? '<span class="muted">-</span>' : `<span class="${v > 0 ? "up" : v < 0 ? "down" : "muted"}">${v > 0 ? "+" : ""}${full(v)}${unit}</span>`;
+  let summary = "";
+  if (days.length && S.grow === "subs" && endSubs != null) {
+    const startSubs = subFrom[0];
+    const perNet = endSubs - startSubs;
+    const yFrom = subFrom.at(-1), yTo = subTo.at(-1), yNet = net.at(-1) || 0, yEst = est.at(-1);
+    const w7Idx = Math.max(0, days.length - 7);
+    const w7From = subFrom[w7Idx], w7Net = endSubs - w7From;
+    summary = `<div class="subsum">
+      <div><span>${per}일 변화 (${md(days[0])}~${md(days.at(-1))})</span><b>${full(startSubs)} → ${full(endSubs)}명</b><div class="subd">${deltaFull(perNet, "명")}</div></div>
+      <div><span>어제 (${md(days.at(-1))}${yEst ? " · 추정" : ""})</span><b>${full(yFrom)} → ${full(yTo)}명</b><div class="subd">${deltaFull(yNet, "명")}</div></div>
+      <div><span>최근 7일</span><b>${full(w7From)} → ${full(endSubs)}명</b><div class="subd">${deltaFull(w7Net, "명")}</div></div>
+      ${hasAnalytics ? `<div><span>${per}일 구독+ / 취소</span><b>+${full(sum(gained))} / -${full(sum(lost))}</b><div class="subd">순증 ${deltaFull(sum(net), "명")}</div></div>` : ""}
+    </div>`;
+  } else if (days.length && S.grow === "views") {
+    const lastV = viewsArr.at(-1) || 0, yEst = est.at(-1);
+    summary = `<div class="subsum">
+      <div><span>${per}일 총 조회 (${md(days[0])}~${md(days.at(-1))})</span><b>${man(sum(viewsArr))}회</b></div>
+      <div><span>어제 (${md(days.at(-1))}${yEst ? " · 추정" : ""})</span><b>${full(lastV)}회</b></div>
+      <div><span>최근 7일 조회</span><b>${man(sum(viewsArr.slice(-7)))}회</b></div>
+    </div>`;
+  } else if (days.length && S.grow === "watch" && hasAnalytics) {
+    const lastH = watchArr.at(-1) || 0, yEst = est.at(-1);
+    summary = `<div class="subsum">
+      <div><span>${per}일 총 시청 시간</span><b>${full(sum(watchArr))}시간</b></div>
+      <div><span>어제 (${md(days.at(-1))}${yEst ? " · 추정" : ""})</span><b>${full(lastH)}시간</b></div>
+      <div><span>최근 7일 시청</span><b>${full(sum(watchArr.slice(-7)))}시간</b></div>
+    </div>`;
+  }
+
+  const tipExtra = i => {
+    const parts = [];
+    if (S.grow === "subs" && subFrom[i] != null && subTo[i] != null) {
+      parts.push(`<div style="margin-top:4px;font-weight:650">누적 ${full(subFrom[i])} → ${full(subTo[i])}명 (순증 ${deltaFull(net[i], "명")})</div>`);
+    }
+    if (est[i]) parts.push(`<div class="muted" style="margin-top:3px">※ 분석 API 반영 전 추정치(공개집계 기준)</div>`);
+    return parts.join("");
+  };
+
+  return `<div class="card"><div class="card-h"><div><h2>성장 추이</h2><div class="hint">${hint}</div></div>
     <div class="bar-l">${seg("grow", [["views", "조회수"], ["subs", "구독자"], ["watch", "시청 시간"]], S.grow)}${seg("gper", [[30, "30일"], [90, "90일"]], per)}</div></div>
-    ${series.length ? chartBox({ type: "bar", stack: true, x: days.map(md), xl: days.map(d => `${md(d)}(${wday(d)})`), series, h: 200, fmt, skipNull: true }) : '<div class="empty">시청 시간은 유튜브 분석 연동 후 표시됩니다</div>'}</div>`;
+    ${summary}
+    ${series.length ? chartBox({ type: "bar", stack: true, x: days.map(md), xl: days.map((d, i) => `${md(d)}(${wday(d)})${est[i] ? " · 추정" : ""}`), series, est, h: 200, fmt, skipNull: true, tipExtra }) : '<div class="empty">시청 시간은 유튜브 분석 연동 후 표시됩니다</div>'}</div>`;
 }
 
 function pageChannel(name, forcedTab = null) {
@@ -1082,8 +1227,28 @@ function pageOps(forcedTab = null) {
           <td style="text-align:left"><div class="prog"><i class="${ad.done ? "done" : ""}" style="width:${Math.max(1, ad.overall)}%"></i></div><small>${ad.done ? "조건 달성" : pctf(ad.overall)}</small></td><td>${block}</td></tr>`; }).join("")}
     </tbody></table></div></div>${m ? `<div class="note">2027년 2월 1일부터 신규 신청 기준이 본편 8,000시간 또는 쇼츠 2,000만 회로 변경됩니다 (D-${m.days_left}).</div>` : ""}`;
   } else if (tab === "rev") {
+    const yday = addDay(D.updated.slice(0, 10), -1), allD = dates();
     const rows = CH.map(c => ({ c, A: aud(c.name) })).filter(x => x.A && x.A.revenue && x.A.revenue.length);
-    body = rows.length ? rows.map(({ c, A }) => { const rv = A.revenue.slice(-90); return `<div class="card" style="margin-bottom:14px"><div class="card-h"><div><h2>${esc(c.name)}</h2><div class="hint">28일 ${won(sum(rv.slice(-28).map(r => r[1])))} · 90일 ${won(sum(rv.map(r => r[1])))}</div></div></div>${chartBox({ type: "bar", x: rv.map(r => md(r[0])), xl: rv.map(r => `${md(r[0])}(${wday(r[0])})`), series: [{ name: "예상 수익", data: rv.map(r => r[1]), color: "var(--up)" }], h: 190, fmt: v => man(v) + "원" })}</div>`; }).join("") : '<div class="card empty">수익 읽기 권한이 연결된 파트너 채널이 아직 없습니다</div>';
+    body = rows.length ? rows.map(({ c, A }) => {
+      const s = ser(c.name) || {}, pubV = {};
+      allD.forEach((d, k) => { pubV[d] = (s.views || [])[k]; });
+      const aV = {}; ((A.daily && A.daily.rows) || []).forEach(r => { aV[r[0]] = r[1]; });
+      let rv = A.revenue.filter(r => r[0] <= yday).map(r => ({ d: r[0], v: r[1], est: false }));
+      if (rv.length) {
+        const lastD = rv.at(-1).d, tail = rv.slice(-14);
+        const tv = sum(tail.map(r => aV[r.d] || 0)), tr = sum(tail.map(r => r.v));
+        const rpm = tv > 0 ? tr / tv : 0, avgR = Math.round(tr / Math.max(1, tail.length));
+        let cd = addDay(lastD, 1);
+        while (cd <= yday) {
+          const vEst = (pubV[cd] != null && pubV[cd] > 0) ? pubV[cd] : 0;
+          rv.push({ d: cd, v: vEst > 0 && rpm > 0 ? Math.round(vEst * rpm) : avgR, est: true });
+          cd = addDay(cd, 1);
+        }
+      }
+      rv = rv.slice(-90);
+      const estD = rv.filter(r => r.est);
+      return `<div class="card" style="margin-bottom:14px"><div class="card-h"><div><h2>${esc(c.name)}</h2><div class="hint">28일 ${won(sum(rv.slice(-28).map(r => r.v)))} · 90일 ${won(sum(rv.map(r => r.v)))}${estD.length ? ` · ${md(estD[0])}${estD.length > 1 ? `~${md(estD.at(-1))}` : ""} 추정` : ""}</div></div></div>${chartBox({ type: "bar", x: rv.map(r => md(r.d)), xl: rv.map(r => `${md(r.d)}(${wday(r.d)})${r.est ? " · 추정" : ""}`), est: rv.map(r => r.est), series: [{ name: "예상 수익", data: rv.map(r => r.v), color: "var(--up)" }], h: 190, fmt: v => man(v) + "원" })}</div>`;
+    }).join("") : '<div class="card empty">수익 읽기 권한이 연결된 파트너 채널이 아직 없습니다</div>';
   } else if (tab === "cost") {
     const C = D.costs;
     body = C ? `<div class="grid g4" style="margin-bottom:16px">${stat("총 제작비", won(C.합계krw), `${C.편수}편`)}${stat("1편 평균", won(Math.round(C.합계krw / Math.max(1, C.편수))))}${stat("생성 이미지", man(sum(C.채널.map(c => c.그림 + c.사진 + c.기타이미지))) + "장")}${stat("음성 글자", man(sum(C.채널.map(c => c.글자))) + "자")}</div>
@@ -1099,9 +1264,9 @@ function pageOps(forcedTab = null) {
   } else {
     const w = D.weekly || {};
     body = `<div class="grid g2">
-      <div class="card"><div class="card-h"><div><h2>주간 성적 (${md(w.from)} ~ ${md(w.to)})</h2><div class="hint">총 조회 +${man((w.total || {}).d_views)} · 구독 +${man((w.total || {}).d_subs)}</div></div></div>
-        <div class="tblwrap"><table class="tbl"><thead><tr><th>채널</th><th>조회 증가</th><th>구독 증가</th><th>업로드</th></tr></thead><tbody>
-          ${(w.channels || []).map(c => `<tr class="click" data-go="#ch/${encodeURIComponent(c.name)}"><td><b>${esc(c.name)}</b></td><td class="up">+${man(c.d_views)}</td><td>${delta(c.d_subs)}</td><td>${c.uploads}편</td></tr>`).join("")}
+      <div class="card"><div class="card-h"><div><h2>주간 성적 (${md(w.from)} ~ ${md(w.to)})</h2><div class="hint">총 조회 +${man((w.total || {}).d_views)} · 구독 ${delta((w.total || {}).d_subs)}명</div></div></div>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>채널</th><th>조회 증가</th><th>구독 변화</th><th>업로드</th></tr></thead><tbody>
+          ${(w.channels || []).map(c => { const chObj = CH.find(x => x.name === c.name); const nowS = chObj && !chObj.hidden ? chObj.subs : null; const prevS = nowS != null && c.d_subs != null ? Math.max(0, nowS - c.d_subs) : null; return `<tr class="click" data-go="#ch/${encodeURIComponent(c.name)}"><td><b>${esc(c.name)}</b></td><td>${delta(c.d_views)}</td><td><b>${delta(c.d_subs, "명")}</b>${prevS != null ? `<small>${full(prevS)}→${full(nowS)}명</small>` : ""}</td><td>${c.uploads}편</td></tr>`; }).join("")}
         </tbody></table></div></div>
       <div class="card"><div class="card-h"><div><h2>최근 알림</h2><div class="hint">급등 · 목표 · 새 영상</div></div></div>
         <div class="scrollbox"><div class="list">${(D.alerts || []).slice(0, 15).map(a => `<a class="item" href="${esc(a.url || "#")}" ${a.url && a.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}><div style="min-width:0"><div class="t">${esc(a.title)}</div><div class="m">${esc(a.ch)}${a.detail ? ` · ${esc(a.detail)}` : ""}</div></div><span class="r muted">${ago(a.t)}</span></a>`).join("") || '<div class="empty">알림이 없어요</div>'}</div></div></div>
