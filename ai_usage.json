@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12 00:50",
+ "at": "2026-12-12 01:20",
  "items": [
   {
    "key": "claude_seven_day",
@@ -20,8 +20,8 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 14.3,
-   "reset": "2026-12-12 01:09"
+   "used": 3.9,
+   "reset": "2026-12-12 06:09"
   },
   {
    "key": "elevenlabs",
@@ -30,8 +30,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Pro",
-   "used": 99.3,
-   "n_used": 1258266,
+   "used": 99.5,
+   "n_used": 1260973,
    "n_limit": 1266696,
    "unit": "자",
    "reset": "2026-12-18 15:05"
