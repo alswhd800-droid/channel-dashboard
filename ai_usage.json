@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14 15:25",
+ "at": "2026-12-14 15:55",
  "items": [
   {
    "key": "claude_seven_day",
@@ -9,7 +9,7 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 43.0,
+   "used": 44.0,
    "reset": "2026-12-18 20:00"
   },
   {
@@ -45,7 +45,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 247,
-   "week": 1193,
+   "week": 1183,
    "lim_today": 0,
    "last_ok": "2026-12-14 12:26",
    "last_limit": null,
