@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17 13:23",
+ "at": "2026-12-17 16:08",
  "items": [
   {
    "key": "claude_seven_day",
@@ -10,7 +10,9 @@
    "kind": "pct",
    "short": false,
    "used": 99.0,
-   "reset": "2026-12-18 20:00"
+   "reset": "2026-12-18 20:00",
+   "stale": "못 읽음(<urlopen error [Errno 8] nodename nor servname provided, or )",
+   "stale_at": "2026-12-17 13:53"
   },
   {
    "key": "gemini_ag",
@@ -36,7 +38,9 @@
    "n_used": 1474552,
    "n_limit": 1509120,
    "unit": "자",
-   "reset": "2026-12-18 15:05"
+   "reset": "2026-12-18 15:05",
+   "stale": "못 읽음(<urlopen error [Errno 8] nodename nor servname provided, or )",
+   "stale_at": "2026-12-17 13:53"
   },
   {
    "key": "gemini",
@@ -45,7 +49,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 0,
-   "week": 1170,
+   "week": 1114,
    "lim_today": 0,
    "last_ok": "2026-12-16 23:58",
    "last_limit": null,
