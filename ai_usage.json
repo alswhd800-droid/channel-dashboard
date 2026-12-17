@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17 16:08",
+ "at": "2026-12-17 16:39",
  "items": [
   {
    "key": "claude_seven_day",
@@ -9,10 +9,8 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 99.0,
-   "reset": "2026-12-18 20:00",
-   "stale": "못 읽음(<urlopen error [Errno 8] nodename nor servname provided, or )",
-   "stale_at": "2026-12-17 13:53"
+   "used": 100.0,
+   "reset": "2026-12-18 20:00"
   },
   {
    "key": "gemini_ag",
@@ -38,9 +36,7 @@
    "n_used": 1474552,
    "n_limit": 1509120,
    "unit": "자",
-   "reset": "2026-12-18 15:05",
-   "stale": "못 읽음(<urlopen error [Errno 8] nodename nor servname provided, or )",
-   "stale_at": "2026-12-17 13:53"
+   "reset": "2026-12-18 15:05"
   },
   {
    "key": "gemini",
