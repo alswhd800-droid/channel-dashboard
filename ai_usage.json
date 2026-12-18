@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19 01:17",
+ "at": "2026-12-19 01:47",
  "items": [
   {
    "key": "claude_seven_day",
@@ -11,7 +11,7 @@
    "short": false,
    "used": 0.0,
    "reset": "2026-12-25 20:00",
-   "stale": "로그인 만료 — Claude Code 를 한 번 쓰면 다시 읽혀요",
+   "stale": "못 읽음(HTTP Error 429: Too Many Requests)",
    "stale_at": "2026-12-18 22:46"
   },
   {
@@ -47,7 +47,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 0,
-   "week": 1063,
+   "week": 1060,
    "lim_today": 0,
    "last_ok": "2026-12-18 19:22",
    "last_limit": null,
