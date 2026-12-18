@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18 14:14",
+ "at": "2026-12-18 15:14",
  "items": [
   {
    "key": "claude_seven_day",
@@ -10,9 +10,7 @@
    "kind": "pct",
    "short": false,
    "used": 100.0,
-   "reset": "2026-12-18 20:00",
-   "stale": "못 읽음(HTTP Error 429: Too Many Requests)",
-   "stale_at": "2026-12-18 10:43"
+   "reset": "2026-12-18 20:00"
   },
   {
    "key": "gemini_ag",
@@ -34,8 +32,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Pro",
-   "used": 96.3,
-   "n_used": 1511766,
+   "used": 97.0,
+   "n_used": 1522636,
    "n_limit": 1569726,
    "unit": "자",
    "reset": "2026-12-18 15:05"
@@ -46,10 +44,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 0,
-   "week": 1003,
+   "today": 41,
+   "week": 1044,
    "lim_today": 0,
-   "last_ok": "2026-12-17 18:37",
+   "last_ok": "2026-12-18 15:10",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
