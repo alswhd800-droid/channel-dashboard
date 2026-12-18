@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18 18:15",
+ "at": "2026-12-18 18:45",
  "items": [
   {
    "key": "claude_seven_day",
@@ -31,12 +31,12 @@
    "app": "목소리",
    "label": "이번 달 글자",
    "kind": "pct",
-   "plan": "Pro",
-   "used": 97.0,
-   "n_used": 1522636,
-   "n_limit": 1569726,
+   "plan": "Payg",
+   "used": 5.6,
+   "n_used": 1742,
+   "n_limit": 31346,
    "unit": "자",
-   "reset": "2026-12-18 15:05"
+   "reset": "2027-01-18 06:19"
   },
   {
    "key": "gemini",
