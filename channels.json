@@ -1,6 +1,6 @@
 [
   {"name": "거대한비밀", "id": "UCvv5gDOhB164Ao_IB2zC0nA", "handles": ["@거대한비밀"]},
-  {"name": "파이터 열전", "id": "UCiQOGLTz89s8ZhWGxMp1JfA", "handles": ["@fighterchronicle", "@nullpoint_kr", "@스튜디오이면", "@거인의무덤"], "old_names": ["널포인트", "스튜디오 이면", "거인의무덤"]},
+  {"name": "시국 zip", "pin_name": "시국 zip", "id": "UCiQOGLTz89s8ZhWGxMp1JfA", "handles": ["@musclescan", "@fighterchronicle", "@nullpoint_kr", "@스튜디오이면", "@거인의무덤"], "old_names": ["머슬스캔", "파이터 열전", "널포인트", "스튜디오 이면", "거인의무덤"]},
   {"name": "더그아웃 리포트", "id": "UC0N5pdcVXvvZ9fVqTiRKXSA", "handles": ["@dugoutreport_kr", "@mitbadakbuteo"], "old_names": ["밑바닥부터", "계급실험실"]},
   {"name": "피치리포트", "id": "UCycc1xkob7ZPZznuOGK19Eg", "handles": ["@pitchreport_kr"], "old_names": ["축구채널"]},
   {"name": "몸리학", "id": "UCrjSI-EYrWrxNUOEo06tS0w", "handles": ["@momrihak"]},

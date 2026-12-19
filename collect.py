@@ -301,6 +301,14 @@ def sync_live_channels(channels, by_id):
         live_handle = (sn.get("customUrl") or "").strip()
         if live_handle and not live_handle.startswith("@"):
             live_handle = "@" + live_handle
+        # pin_name: 유튜브 이름 변경 한도(14일 2회)로 실제 이름이 아직 옛 이름일 때 새 이름을 먼저 보이게 고정.
+        # 실제 이름이 pin_name 과 같아지면 고정을 스스로 푼다(12-19 머슬스캔 → 시국 zip, 유튜브 변경은 12-23 부터).
+        pin = (entry.get("pin_name") or "").strip()
+        if pin:
+            if live_title == pin:
+                entry.pop("pin_name", None)
+                changed = True
+            live_title = ""
         if live_title and live_title != entry.get("name"):
             old_n = entry.get("name")
             olds = [x for x in (entry.get("old_names") or []) if x and x != live_title]
