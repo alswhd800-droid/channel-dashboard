@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19 21:04",
+ "at": "2026-12-19 22:04",
  "items": [
   {
    "key": "claude_seven_day",
@@ -9,10 +9,8 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 8.0,
-   "reset": "2026-12-25 20:00",
-   "stale": "못 읽음(HTTP Error 429: Too Many Requests)",
-   "stale_at": "2026-12-19 18:33"
+   "used": 9.0,
+   "reset": "2026-12-25 20:00"
   },
   {
    "key": "gemini_ag",
