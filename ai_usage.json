@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19 11:50",
+ "at": "2026-12-19 12:20",
  "items": [
   {
    "key": "claude_seven_day",
@@ -32,8 +32,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Payg",
-   "used": 28.7,
-   "n_used": 8993,
+   "used": 29.1,
+   "n_used": 9122,
    "n_limit": 31346,
    "unit": "자",
    "reset": "2027-01-18 06:19"
