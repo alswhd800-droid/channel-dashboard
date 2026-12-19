@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19 18:03",
+ "at": "2026-12-19 19:03",
  "items": [
   {
    "key": "claude_seven_day",
@@ -10,7 +10,9 @@
    "kind": "pct",
    "short": false,
    "used": 8.0,
-   "reset": "2026-12-25 20:00"
+   "reset": "2026-12-25 20:00",
+   "stale": "로그인 만료 — Claude Code 를 한 번 쓰면 다시 읽혀요",
+   "stale_at": "2026-12-19 18:33"
   },
   {
    "key": "gemini_ag",
