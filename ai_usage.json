@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19 19:03",
+ "at": "2026-12-19 19:33",
  "items": [
   {
    "key": "claude_seven_day",
@@ -11,7 +11,7 @@
    "short": false,
    "used": 8.0,
    "reset": "2026-12-25 20:00",
-   "stale": "로그인 만료 — Claude Code 를 한 번 쓰면 다시 읽혀요",
+   "stale": "못 읽음(HTTP Error 429: Too Many Requests)",
    "stale_at": "2026-12-19 18:33"
   },
   {
