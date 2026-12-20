@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20 13:37",
+ "at": "2026-12-20 14:07",
  "items": [
   {
    "key": "claude_seven_day",
@@ -31,12 +31,12 @@
    "app": "목소리",
    "label": "이번 달 글자",
    "kind": "pct",
-   "plan": "Payg",
-   "used": 84.8,
-   "n_used": 26571,
-   "n_limit": 31346,
+   "plan": "Creator",
+   "used": 7.4,
+   "n_used": 9678,
+   "n_limit": 130560,
    "unit": "자",
-   "reset": "2027-01-18 06:19"
+   "reset": "2027-01-20 13:41"
   },
   {
    "key": "gemini",
@@ -44,10 +44,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 49,
-   "week": 1148,
+   "today": 50,
+   "week": 1149,
    "lim_today": 0,
-   "last_ok": "2026-12-20 13:28",
+   "last_ok": "2026-12-20 13:55",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
