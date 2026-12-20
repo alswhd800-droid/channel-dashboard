@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20 10:37",
+ "at": "2026-12-20 11:07",
  "items": [
   {
    "key": "claude_seven_day",
@@ -32,8 +32,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Payg",
-   "used": 62.8,
-   "n_used": 19685,
+   "used": 63.8,
+   "n_used": 19986,
    "n_limit": 31346,
    "unit": "자",
    "reset": "2027-01-18 06:19"
@@ -45,7 +45,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 3,
-   "week": 1179,
+   "week": 1136,
    "lim_today": 0,
    "last_ok": "2026-12-20 00:00",
    "last_limit": null,
