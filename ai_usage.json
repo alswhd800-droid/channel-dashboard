@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20 23:10",
+ "at": "2026-12-20 23:40",
  "items": [
   {
    "key": "claude_seven_day",
@@ -47,7 +47,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 53,
-   "week": 1086,
+   "week": 1085,
    "lim_today": 0,
    "last_ok": "2026-12-20 15:47",
    "last_limit": null,
