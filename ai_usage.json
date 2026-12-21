@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21 18:15",
+ "at": "2026-12-21 18:45",
  "items": [
   {
    "key": "claude_five_hour",
@@ -10,7 +10,9 @@
    "kind": "pct",
    "short": true,
    "used": 6.0,
-   "reset": "2026-12-21 22:40"
+   "reset": "2026-12-21 22:40",
+   "stale": "못 읽음(HTTP Error 403: Forbidden)",
+   "stale_at": "2026-12-21 18:15"
   },
   {
    "key": "claude_seven_day",
@@ -21,7 +23,9 @@
    "kind": "pct",
    "short": false,
    "used": 1.0,
-   "reset": "2026-12-25 20:00"
+   "reset": "2026-12-25 20:00",
+   "stale": "못 읽음(HTTP Error 403: Forbidden)",
+   "stale_at": "2026-12-21 18:15"
   },
   {
    "key": "gemini_ag",
@@ -55,10 +59,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 47,
-   "week": 856,
+   "today": 48,
+   "week": 813,
    "lim_today": 0,
-   "last_ok": "2026-12-21 17:46",
+   "last_ok": "2026-12-21 18:15",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
