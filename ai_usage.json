@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21 14:13",
+ "at": "2026-12-21 14:43",
  "items": [
   {
    "key": "claude_seven_day",
@@ -9,7 +9,7 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 19.0,
+   "used": 22.0,
    "reset": "2026-12-25 20:00"
   },
   {
@@ -32,8 +32,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Creator",
-   "used": 40.8,
-   "n_used": 53206,
+   "used": 41.9,
+   "n_used": 54691,
    "n_limit": 130560,
    "unit": "자",
    "reset": "2027-01-20 13:41"
