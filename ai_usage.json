@@ -1,6 +1,17 @@
 {
- "at": "2026-12-21 17:14",
+ "at": "2026-12-21 17:44",
  "items": [
+  {
+   "key": "claude_five_hour",
+   "name": "클로드",
+   "app": "Claude Code",
+   "plan": "Max 20x",
+   "label": "5시간 한도",
+   "kind": "pct",
+   "short": true,
+   "used": 0.0,
+   "reset": null
+  },
   {
    "key": "claude_seven_day",
    "name": "클로드",
@@ -9,7 +20,7 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 29.0,
+   "used": 0.0,
    "reset": "2026-12-25 20:00"
   },
   {
@@ -32,8 +43,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Creator",
-   "used": 57.5,
-   "n_used": 75047,
+   "used": 64.5,
+   "n_used": 84214,
    "n_limit": 130560,
    "unit": "자",
    "reset": "2027-01-20 13:41"
@@ -44,10 +55,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 8,
-   "week": 820,
+   "today": 46,
+   "week": 855,
    "lim_today": 0,
-   "last_ok": "2026-12-21 16:22",
+   "last_ok": "2026-12-21 17:44",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
