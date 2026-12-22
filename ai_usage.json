@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22 15:50",
+ "at": "2026-12-22 16:20",
  "items": [
   {
    "key": "claude_five_hour",
@@ -9,8 +9,8 @@
    "label": "5시간 한도",
    "kind": "pct",
    "short": true,
-   "used": 0.0,
-   "reset": null
+   "used": 8.0,
+   "reset": "2026-12-22 20:50"
   },
   {
    "key": "claude_seven_day",
@@ -20,7 +20,7 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 12.0,
+   "used": 13.0,
    "reset": "2026-12-25 20:00"
   },
   {
