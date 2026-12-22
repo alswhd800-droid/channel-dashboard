@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22 16:20",
+ "at": "2026-12-22 16:50",
  "items": [
   {
    "key": "claude_five_hour",
@@ -9,7 +9,7 @@
    "label": "5시간 한도",
    "kind": "pct",
    "short": true,
-   "used": 8.0,
+   "used": 16.0,
    "reset": "2026-12-22 20:50"
   },
   {
@@ -20,7 +20,7 @@
    "label": "주간 한도 · 모든 모델",
    "kind": "pct",
    "short": false,
-   "used": 13.0,
+   "used": 14.0,
    "reset": "2026-12-25 20:00"
   },
   {
@@ -43,8 +43,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Creator",
-   "used": 80.4,
-   "n_used": 104935,
+   "used": 82.1,
+   "n_used": 107206,
    "n_limit": 130560,
    "unit": "자",
    "reset": "2027-01-20 13:41"
