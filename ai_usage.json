@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24 01:37",
+ "at": "2026-12-24 02:07",
  "items": [
   {
    "key": "claude_five_hour",
@@ -9,7 +9,7 @@
    "label": "5시간 한도",
    "kind": "pct",
    "short": true,
-   "used": 17.0,
+   "used": 18.0,
    "reset": "2026-12-24 03:00"
   },
   {
@@ -55,10 +55,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 195,
-   "week": 1642,
+   "today": 205,
+   "week": 1652,
    "lim_today": 0,
-   "last_ok": "2026-12-24 01:36",
+   "last_ok": "2026-12-24 02:00",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
