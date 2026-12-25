@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 10:14",
+ "at": "2026-12-25 11:14",
  "items": [
   {
    "key": "claude_five_hour",
@@ -10,7 +10,7 @@
    "kind": "pct",
    "short": true,
    "used": 0.0,
-   "reset": null
+   "reset": "2026-12-25 16:00"
   },
   {
    "key": "claude_seven_day",
