@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 19:29",
+ "at": "2026-12-25 19:59",
  "items": [
   {
    "key": "claude_five_hour",
@@ -10,7 +10,9 @@
    "kind": "pct",
    "short": true,
    "used": 1.0,
-   "reset": "2026-12-26 00:20"
+   "reset": "2026-12-26 00:20",
+   "stale": "로그인 만료 — Claude Code 를 한 번 쓰면 다시 읽혀요",
+   "stale_at": "2026-12-25 19:29"
   },
   {
    "key": "claude_seven_day",
@@ -21,7 +23,9 @@
    "kind": "pct",
    "short": false,
    "used": 6.0,
-   "reset": "2026-12-25 20:00"
+   "reset": "2026-12-25 20:00",
+   "stale": "로그인 만료 — Claude Code 를 한 번 쓰면 다시 읽혀요",
+   "stale_at": "2026-12-25 19:29"
   },
   {
    "key": "gemini_ag",
