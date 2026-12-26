@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26 10:32",
+ "at": "2026-12-26 11:02",
  "items": [
   {
    "key": "claude_five_hour",
@@ -56,7 +56,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 0,
-   "week": 2559,
+   "week": 2556,
    "lim_today": 0,
    "last_ok": "2026-12-25 16:16",
    "last_limit": null,
