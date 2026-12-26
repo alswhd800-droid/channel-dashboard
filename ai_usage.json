@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26 12:02",
+ "at": "2026-12-26 12:32",
  "items": [
   {
    "key": "claude_five_hour",
@@ -10,7 +10,7 @@
    "kind": "pct",
    "short": true,
    "used": 0.0,
-   "reset": null
+   "reset": "2026-12-26 17:30"
   },
   {
    "key": "claude_seven_day",
@@ -44,7 +44,7 @@
    "kind": "pct",
    "plan": "Creator",
    "used": 89.0,
-   "n_used": 311900,
+   "n_used": 312116,
    "n_limit": 350560,
    "unit": "자",
    "reset": "2027-01-20 13:41"
