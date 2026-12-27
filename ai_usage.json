@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27 18:08",
+ "at": "2026-12-27 18:38",
  "items": [
   {
    "key": "claude_five_hour",
@@ -9,8 +9,8 @@
    "label": "5시간 한도",
    "kind": "pct",
    "short": true,
-   "used": 7.0,
-   "reset": "2026-12-27 18:20"
+   "used": 0.0,
+   "reset": null
   },
   {
    "key": "claude_seven_day",
@@ -42,12 +42,12 @@
    "app": "목소리",
    "label": "이번 달 글자",
    "kind": "pct",
-   "plan": "Creator",
-   "used": 100.0,
-   "n_used": 350560,
-   "n_limit": 350560,
+   "plan": "Pro",
+   "used": 0.5,
+   "n_used": 2711,
+   "n_limit": 600000,
    "unit": "자",
-   "reset": "2027-01-20 13:41"
+   "reset": "2027-01-27 18:30"
   },
   {
    "key": "gemini",
