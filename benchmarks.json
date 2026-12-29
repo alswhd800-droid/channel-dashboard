@@ -1,5 +1,8 @@
 [
   {"name": "사물궁이", "handle": "@사물궁이", "for": "거대한비밀"},
-  {"name": "격하다", "handle": "@dommakr", "for": "파이터 열전"},
-  {"name": "차도르", "handle": "@Chador", "for": "파이터 열전"}
+  {"name": "격하다", "handle": "@dommakr", "for": "파이트컷"},
+  {"name": "차도르", "handle": "@Chador", "for": "파이트컷"},
+  {"name": "오늘의 머슬한입", "handle": "@musclehanip", "for": "몸리학"},
+  {"name": "스포츠한입", "handle": "@spobite", "for": "더그아웃 리포트"},
+  {"name": "인류 세이브포인트", "handle": "@savepoint_human", "for": "종이인류"}
 ]

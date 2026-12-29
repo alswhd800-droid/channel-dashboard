@@ -1418,8 +1418,27 @@ def collect():
         print(f"! 인스타 실패: {type(e).__name__}")
 
     # 주간 리포트: 월요일 오전 9시 이후 첫 실행에 한 번
-    ctx = dict(now=now, info=info, videos=videos, vhist=vhist, hist=hist, early=early, money_hist=money_hist, alerts=alerts, bench=bench)
+    ctx = dict(now=now, info=info, videos=videos, vhist=vhist, vhour=vhour, hist=hist, early=early, money_hist=money_hist, alerts=alerts, bench=bench)
     data = build(ctx)
+    # 매일 아침 9시 브리핑 (평일·주말 09:00 이후 1회): 어제 성과 + 오늘 예약 + 확인 대기 편 → 대시보드 직행 링크
+    if now.hour >= 9 and state.get("daily_brief_sent") != today and data["channels"]:
+        prod = data.get("production") or {}
+        ps = prod.get("summary") or {}
+        today_ups = [x for x in (data.get("schedule") or {}).get("items", []) if (x.get("t") or "").startswith(today) and x.get("st") in ("예약", "공개중")]
+        tot = data.get("totals") or {}
+        y_views = sum((v.get("gain") or 0) for v in data.get("videos") or [] if v.get("public", True))
+        top_v = max([v for v in (data.get("videos") or []) if v.get("gain")], key=lambda v: v.get("gain") or 0, default=None)
+        blines = [
+            f"☀️ 오늘의 스튜디오 브리핑 ({today})",
+            f"• 전체 구독 {fmt(tot.get('subs') or 0)}명 · 어제 영상 조회 +{fmt(y_views)}회",
+            f"• 오늘 공개 예정: {len(today_ups)}편" + (f" (첫 공개 {today_ups[0]['t'][11:]} {today_ups[0]['ch']})" if today_ups else ""),
+            f"• 제작 관제: 확인 대기 {ps.get('attention', 0)}건 · 진행 중 {ps.get('active', 0)}편",
+        ]
+        if top_v:
+            blines.append(f"• 어제 최고 반응: [{top_v['ch']}] {top_v['title'][:26]} (+{fmt(top_v['gain'])})")
+        if telegram("\n".join(blines) + f"\n\n🎬 관제실 바로 열기: {DASHBOARD_URL}#studio"):
+            print("· 텔레그램 아침 브리핑 전송")
+        state["daily_brief_sent"] = today
     if now.weekday() == 0 and now.hour >= 9 and state.get("weekly_sent") != today and data["weekly"]["days"] >= 2:
         w = data["weekly"]
         lines = [f"🗓️ 주간 리포트 (최근 {w['days']}일)", f"전체 조회수 +{fmt(w['total']['d_views'])} · 구독자 +{fmt(w['total']['d_subs'])}", ""]
@@ -2141,6 +2160,7 @@ def build(ctx):
     week_start = max([d for d in days if d <= (datetime.fromisoformat(today) - timedelta(days=7)).strftime("%Y-%m-%d")], default=days[0])
     engaged = engaged_raw
     ev = engaged.get("videos") or {}
+    vhour = ctx.get("vhour") or load("video_hourly.json", {})
     vids = []
     for vid, v in videos.items():
         h = vhist.get(vid, {})
@@ -2153,10 +2173,21 @@ def build(ctx):
             if str(hour) in e:
                 med = median_early(early, videos, v["ch"], v["short"], hour, vid)
                 checks[str(hour)] = {"views": e[str(hour)][1], "ratio": round(e[str(hour)][1] / med, 2) if med else None, "median": med}
+        # 최근 시간당 조회수(vph) 계산 (video_hourly.json 기준)
+        vph = None
+        pts = vhour.get(vid) or []
+        if len(pts) >= 2:
+            ref = views_near(pts[:-1], now - timedelta(hours=3), timedelta(hours=2.5))
+            if ref:
+                gh = (now - ref[0]).total_seconds() / 3600
+                if gh >= 0.4:
+                    dv = max(0, v["views"] - ref[1])
+                    vph = round(dv / gh, 1)
         pub_kst = parse_time(v["published"]).astimezone(KST)
         vids.append({"id": vid, "ch": v["ch"], "title": v["title"], "short": bool(v["short"]), "views": v["views"],
                      "gain": (v["views"] - h[before]) if before else None,
                      "gain7": (v["views"] - h[min(week)]) if week else None,
+                     **({"vph": vph} if vph is not None and vph > 0 else {}),
                      "per_day": round(v["views"] / max(1.0, age), 1), "age": round(age, 2),
                      "published": pub_kst.strftime("%Y-%m-%d"), "hm": pub_kst.strftime("%H:%M"), "pub_wd": pub_kst.weekday(), "pub_hour": pub_kst.hour,
                      "dur": v["dur"], "thumb": v["thumb"], "likes": v["likes"], "comments": v["comments"],
@@ -2248,6 +2279,7 @@ def build(ctx):
             "costs": costs, "outliers": load_outliers(), "topics": topics,
             "pipeline": pipeline(videos, vhist, med3, topics, now), "efficiency": efficiency(chans, vids, hist, costs, weekly, now),
             "schedule": sched, "cadence": cadence(videos, now, sched),
+            "production": read_json(ROOT / "production.json", {}),
             "ai": read_json(ROOT / "ai_usage.json", {}),   # 🤖 AI 사용량(11-30, 맥 AI사용량.py 가 올림)
             "engaged": {"at": engaged.get("at"), "err": engaged.get("err"), "channels": eng_ch},
             "telegram": bool(env_value("TELEGRAM_BOT_TOKEN") and env_value("TELEGRAM_CHAT_ID")) or bool(os.environ.get("TELEGRAM_ON")),
@@ -2685,7 +2717,7 @@ def rebuild():
     if not hist:
         sys.exit("저장된 데이터가 없습니다. 먼저 collect.py를 실행하세요")
     ctx = dict(now=datetime.now(KST), info=load("channels_info.json", []), videos=load("videos.json", {}), vhist=load("video_views.json", {}),
-               hist=hist, early=load("video_early.json", {}), money_hist=load("money_hist.json", {}),
+               vhour=load("video_hourly.json", {}), hist=hist, early=load("video_early.json", {}), money_hist=load("money_hist.json", {}),
                alerts=load("alerts.json", {"items": [], "seen": []}), bench=load("bench.json", {}))
     data = build(ctx)
     write_page(data)

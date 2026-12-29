@@ -24,3 +24,5 @@ topics/_demand_cache.json
 topics/_demand_block.json
 topics/_buzz_cache.json
 topics/_wiki_cache.json
+동기화.log
+로컬브릿지.log
