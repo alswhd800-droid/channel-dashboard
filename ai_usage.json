@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29 20:52",
+ "at": "2026-12-29 21:22",
  "items": [
   {
    "key": "claude_five_hour",
@@ -31,8 +31,8 @@
    "kind": "pct",
    "short": true,
    "plan": "Pro",
-   "used": 9.5,
-   "reset": "2026-12-29 21:04"
+   "used": 1.0,
+   "reset": "2026-12-30 02:04"
   },
   {
    "key": "elevenlabs",
@@ -53,10 +53,10 @@
    "app": "그림(웹)",
    "label": "만든 그림",
    "kind": "count",
-   "today": 158,
-   "week": 2636,
+   "today": 159,
+   "week": 2637,
    "lim_today": 0,
-   "last_ok": "2026-12-29 19:17",
+   "last_ok": "2026-12-29 20:53",
    "last_limit": null,
    "limit_note": "",
    "blocked": false,
