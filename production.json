@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30 11:05",
+ "at": "2026-12-30 11:09",
  "summary": {
   "total": 53,
   "attention": 9,
-  "running": 2,
+  "running": 3,
   "active": 20,
   "scheduled": 5,
   "stale": 28
@@ -65,6 +65,17 @@
    "latest_ep": "001_한명더"
   },
   {
+   "name": "더그아웃 리포트",
+   "folder": "더그아웃리포트",
+   "is_yt": true,
+   "active": 2,
+   "attention": 0,
+   "running": 1,
+   "scheduled": 1,
+   "latest_at": "2026-12-30 11:09",
+   "latest_ep": "040_잠실담장5m당겨진다"
+  },
+  {
    "name": "스튜디오K",
    "folder": "스튜디오K",
    "is_yt": true,
@@ -76,17 +87,6 @@
    "latest_ep": "031_리센느_김성규_전참시_생애첫덕질_제나_실물영접"
   },
   {
-   "name": "더그아웃 리포트",
-   "folder": "더그아웃리포트",
-   "is_yt": true,
-   "active": 2,
-   "attention": 0,
-   "running": 0,
-   "scheduled": 1,
-   "latest_at": "2026-12-30 10:50",
-   "latest_ep": "040_잠실담장5m당겨진다"
-  },
-  {
    "name": "시국 zip",
    "folder": "시국zip",
    "is_yt": true,
@@ -94,7 +94,7 @@
    "attention": 0,
    "running": 0,
    "scheduled": 3,
-   "latest_at": "2026-12-30 09:25",
+   "latest_at": "2026-12-30 11:08",
    "latest_ep": "새방식_2026-12-30"
   },
   {
@@ -122,6 +122,69 @@
  ],
  "episodes": [
   {
+   "id": "더그아웃리포트/영상/040_잠실담장5m당겨진다",
+   "ch": "더그아웃 리포트",
+   "folder": "더그아웃리포트",
+   "is_yt": true,
+   "ep": "040_잠실담장5m당겨진다",
+   "rel": "더그아웃리포트/영상/040_잠실담장5m당겨진다",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "클로드",
+   "stage": "완성본 렌더·검사 통과 → 유튜브 예약 업로드 중(12/30 15:00)",
+   "next": "업로드결과.json 확인 → after_040.py <영상ID> 분리 실행 → 작업메모",
+   "blocker": "",
+   "updated": "2026-12-30 11:09",
+   "ts": 1798596540,
+   "age_min": 0,
+   "alive_pids": [
+    77925
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": true,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "더그아웃리포트/영상/040_잠실담장5m당겨진다 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "12-30 09:02 [클로드 6fa5e779] 폴더 생성, 근거 수집 중",
+    "12-30 09:18 [클로드 6fa5e779] 대본 88줄(8분 34초)·근거표 47묶음 완성, 모델교차검증+예상반박 돌리는 중",
+    "12-30 09:49 [클로드 6fa5e779] 녹음 끝(96줄, 8.7분)·화면 초안·썸네일 3장·업로드 정보·번역·업로드 도구(upload_040_sched.py) 준비"
+   ]
+  },
+  {
+   "id": "시국zip/채널정보/새방식_2026-12-30",
+   "ch": "시국 zip",
+   "folder": "시국zip",
+   "is_yt": true,
+   "ep": "새방식_2026-12-30",
+   "rel": "시국zip/채널정보/새방식_2026-12-30",
+   "status": "진행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "클로드",
+   "stage": "미사 목소리는 울림이 섞여 있어(말끝 160ms·지워도 150ms) 부적합 → 울림 적은 후보 스텔라(40~70ms)·서연·미나·민수 비교 파일과 스텔라 샘플(seed 21, 더듬음 없음, 38초) 완성",
+   "next": "사용자가 ①목소리 ②소재 방향 ③009편 원가 문장 처리 고르면 CLAUDE.md 제작 규칙 v9 로 바꾸고 011편 제작. 소리 자동 재생 금지(사용자 '소리꺼줘'), 공개 영상은 답 없이 안 바꿈",
+   "blocker": "",
+   "updated": "2026-12-30 11:08",
+   "ts": 1798596480,
+   "age_min": 1,
+   "alive_pids": [],
+   "yt_ids": [],
+   "artifacts": {
+    "video": true,
+    "script": false,
+    "thumb": false
+   },
+   "resume_prompt": "시국zip/채널정보/새방식_2026-12-30 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "12-30 09:25 [클로드 0f8a4c6c] 새 그래픽 엔진(시국_무대.py)+35초 샘플(미사 목소리)+목소리 6명 비교 완성·검수 끝",
+    "12-30 11:08 [클로드 0f8a4c6c] 미사 목소리는 울림이 섞여 있어(말끝 160ms·지워도 150ms) 부적합 → 울림 적은 후보 스텔라(40~70ms)·서연·미나·민수 비교 파일과 스텔라 샘플(seed…"
+   ]
+  },
+  {
    "id": "축구채널/영상/쇼츠_114_랭킹교체3종",
    "ch": "피치리포트",
    "folder": "축구채널",
@@ -137,7 +200,7 @@
    "blocker": "",
    "updated": "2026-12-30 11:05",
    "ts": 1798596300,
-   "age_min": 0,
+   "age_min": 4,
    "alive_pids": [
     72784
    ],
@@ -151,37 +214,6 @@
    "recent": [
     "12-30 10:27 [클로드 088e3e4a] 교체 4편(S102·S112·S114·S115) 설계·렌더·근거까지 끝, 독립 감사·교차검증 2차 도는 중",
     "12-30 11:05 [클로드 088e3e4a] 사용자 지적(순위마다 다른 사람) 반영 — 새 편 S114·S117·S118·S120~S125 설계 끝, 9편 렌더 중. 옛 위반 편은 _보류/"
-   ]
-  },
-  {
-   "id": "더그아웃리포트/영상/040_잠실담장5m당겨진다",
-   "ch": "더그아웃 리포트",
-   "folder": "더그아웃리포트",
-   "is_yt": true,
-   "ep": "040_잠실담장5m당겨진다",
-   "rel": "더그아웃리포트/영상/040_잠실담장5m당겨진다",
-   "status": "진행중",
-   "attention": false,
-   "attention_reason": "",
-   "who": "클로드",
-   "stage": "3차(마지막) 렌더 중",
-   "next": "완성본 확인 → upload_040_sched.py (15:00 예약) → after_040.py <영상ID>",
-   "blocker": "",
-   "updated": "2026-12-30 10:50",
-   "ts": 1798595400,
-   "age_min": 15,
-   "alive_pids": [],
-   "yt_ids": [],
-   "artifacts": {
-    "video": true,
-    "script": true,
-    "thumb": false
-   },
-   "resume_prompt": "더그아웃리포트/영상/040_잠실담장5m당겨진다 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
-   "recent": [
-    "12-30 09:02 [클로드 6fa5e779] 폴더 생성, 근거 수집 중",
-    "12-30 09:18 [클로드 6fa5e779] 대본 88줄(8분 34초)·근거표 47묶음 완성, 모델교차검증+예상반박 돌리는 중",
-    "12-30 09:49 [클로드 6fa5e779] 녹음 끝(96줄, 8.7분)·화면 초안·썸네일 3장·업로드 정보·번역·업로드 도구(upload_040_sched.py) 준비"
    ]
   },
   {
@@ -200,7 +232,7 @@
    "blocker": "",
    "updated": "2026-12-30 10:49",
    "ts": 1798595340,
-   "age_min": 16,
+   "age_min": 20,
    "alive_pids": [
     50975
    ],
@@ -233,7 +265,7 @@
    "blocker": "사용자 답 대기 · 첫 공개 S01 오늘 20:15",
    "updated": "2026-12-30 10:39",
    "ts": 1798594740,
-   "age_min": 26,
+   "age_min": 30,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -264,7 +296,7 @@
    "blocker": "",
    "updated": "2026-12-30 10:09",
    "ts": 1798592940,
-   "age_min": 56,
+   "age_min": 60,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -277,35 +309,6 @@
     "12-30 08:39 [클로드 088e3e4a] 더그아웃 랭킹 쇼츠 v8.1 규칙·엔진·파이트컷 묶음 방식 읽음, 피치리포트로 옮기기 시작 (사용자 12-30 '더그아웃리포트처럼 완벽하게 이식해서 랭킹숏폼 20개 만…",
     "12-30 09:06 [클로드 088e3e4a] 원본 99개·근거 A/B 끝, 12편 설계(S94~S104·S106)",
     "12-30 09:17 [클로드 088e3e4a] 20편 설계·컷 검사 끝, 렌더 중"
-   ]
-  },
-  {
-   "id": "시국zip/채널정보/새방식_2026-12-30",
-   "ch": "시국 zip",
-   "folder": "시국zip",
-   "is_yt": true,
-   "ep": "새방식_2026-12-30",
-   "rel": "시국zip/채널정보/새방식_2026-12-30",
-   "status": "진행중",
-   "attention": false,
-   "attention_reason": "",
-   "who": "클로드",
-   "stage": "새 그래픽 엔진(시국_무대.py)+35초 샘플(미사 목소리)+목소리 6명 비교 완성·검수 끝",
-   "next": "사용자가 목소리·화면·소재 고르면 CLAUDE.md 제작 규칙 v9 로 바꾸고 011편 제작 / 009편 원가 문장 처리 결정",
-   "blocker": "",
-   "updated": "2026-12-30 09:25",
-   "ts": 1798590300,
-   "age_min": 100,
-   "alive_pids": [],
-   "yt_ids": [],
-   "artifacts": {
-    "video": true,
-    "script": false,
-    "thumb": false
-   },
-   "resume_prompt": "시국zip/채널정보/새방식_2026-12-30 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
-   "recent": [
-    "12-30 09:25 [클로드 0f8a4c6c] 새 그래픽 엔진(시국_무대.py)+35초 샘플(미사 목소리)+목소리 6명 비교 완성·검수 끝"
    ]
   },
   {
@@ -324,7 +327,7 @@
    "blocker": "",
    "updated": "2026-12-30 08:00",
    "ts": 1798585200,
-   "age_min": 185,
+   "age_min": 189,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -355,7 +358,7 @@
    "blocker": "",
    "updated": "2026-12-29 13:52",
    "ts": 1798519920,
-   "age_min": 1273,
+   "age_min": 1277,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -384,7 +387,7 @@
    "blocker": "",
    "updated": "2026-12-29 08:20",
    "ts": 1798500000,
-   "age_min": 1605,
+   "age_min": 1609,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -415,7 +418,7 @@
    "blocker": "",
    "updated": "2026-12-29 07:34",
    "ts": 1798497240,
-   "age_min": 1651,
+   "age_min": 1655,
    "alive_pids": [],
    "yt_ids": [
     "xyrKvGz6lS4"
@@ -447,7 +450,7 @@
    "blocker": "",
    "updated": "2026-12-29 07:34",
    "ts": 1798497240,
-   "age_min": 1651,
+   "age_min": 1655,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -477,7 +480,7 @@
    "blocker": "",
    "updated": "2026-12-29 01:08",
    "ts": 1798474080,
-   "age_min": 2037,
+   "age_min": 2041,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -508,7 +511,7 @@
    "blocker": "",
    "updated": "2026-12-28 22:53",
    "ts": 1798465980,
-   "age_min": 2172,
+   "age_min": 2176,
    "alive_pids": [],
    "yt_ids": [
     "WlVLh5mNz98"
@@ -541,7 +544,7 @@
    "blocker": "",
    "updated": "2026-12-28 20:51",
    "ts": 1798458660,
-   "age_min": 2294,
+   "age_min": 2298,
    "alive_pids": [],
    "yt_ids": [
     "BWxI3LE1djo"
@@ -574,7 +577,7 @@
    "blocker": "",
    "updated": "2026-12-28 20:43",
    "ts": 1798458180,
-   "age_min": 2302,
+   "age_min": 2306,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -605,7 +608,7 @@
    "blocker": "",
    "updated": "2026-12-28 13:53",
    "ts": 1798433580,
-   "age_min": 2712,
+   "age_min": 2716,
    "alive_pids": [],
    "yt_ids": [
     "uXJivyWXp_4",
@@ -639,7 +642,7 @@
    "blocker": "",
    "updated": "2026-12-28 12:10",
    "ts": 1798427400,
-   "age_min": 2815,
+   "age_min": 2819,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -668,7 +671,7 @@
    "blocker": "",
    "updated": "2026-12-27 17:38",
    "ts": 1798360680,
-   "age_min": 3927,
+   "age_min": 3931,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -699,7 +702,7 @@
    "blocker": "",
    "updated": "2026-12-27 16:22",
    "ts": 1798356120,
-   "age_min": 4003,
+   "age_min": 4007,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -730,7 +733,7 @@
    "blocker": "",
    "updated": "2026-12-27 14:34",
    "ts": 1798349640,
-   "age_min": 4111,
+   "age_min": 4115,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -761,7 +764,7 @@
    "blocker": "",
    "updated": "2026-12-27 13:58",
    "ts": 1798347480,
-   "age_min": 4147,
+   "age_min": 4151,
    "alive_pids": [],
    "yt_ids": [
     "ZhhE4nAL_Iw"
@@ -794,7 +797,7 @@
    "blocker": "",
    "updated": "2026-12-26 09:34",
    "ts": 1798245240,
-   "age_min": 5851,
+   "age_min": 5855,
    "alive_pids": [],
    "yt_ids": [
     "UvXW_NCVHmw"
@@ -827,7 +830,7 @@
    "blocker": "더듬검사 bad=1",
    "updated": "2026-12-24 22:31",
    "ts": 1798119060,
-   "age_min": 7954,
+   "age_min": 7958,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -858,7 +861,7 @@
    "blocker": "",
    "updated": "2026-12-24 19:34",
    "ts": 1798108440,
-   "age_min": 8131,
+   "age_min": 8135,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -887,7 +890,7 @@
    "blocker": "사용자 공개 지시 기다림(먼저 공개를 권하지 않음)",
    "updated": "2026-12-24 08:11",
    "ts": 1798067460,
-   "age_min": 8814,
+   "age_min": 8818,
    "alive_pids": [],
    "yt_ids": [
     "zz_cFDqquzw"
@@ -920,7 +923,7 @@
    "blocker": "",
    "updated": "2026-12-23 14:52",
    "ts": 1798005120,
-   "age_min": 9853,
+   "age_min": 9857,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -949,7 +952,7 @@
    "blocker": "",
    "updated": "2026-12-22 22:16",
    "ts": 1797945360,
-   "age_min": 10849,
+   "age_min": 10853,
    "alive_pids": [],
    "yt_ids": [
     "PWFzKJp4LO0"
@@ -982,7 +985,7 @@
    "blocker": "",
    "updated": "2026-12-22 22:10",
    "ts": 1797945000,
-   "age_min": 10855,
+   "age_min": 10859,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1013,7 +1016,7 @@
    "blocker": "",
    "updated": "2026-12-22 13:49",
    "ts": 1797914940,
-   "age_min": 11356,
+   "age_min": 11360,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1044,7 +1047,7 @@
    "blocker": "",
    "updated": "2026-12-22 12:13",
    "ts": 1797909180,
-   "age_min": 11452,
+   "age_min": 11456,
    "alive_pids": [],
    "yt_ids": [
     "tu3DRgUJxc0"
@@ -1077,7 +1080,7 @@
    "blocker": "사용자 결정 대기: 소재 고르기 · 하루 2편 세팅 (242편 제목은 신청 뒤)",
    "updated": "2026-12-22 11:28",
    "ts": 1797906480,
-   "age_min": 11497,
+   "age_min": 11501,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1107,7 +1110,7 @@
    "blocker": "",
    "updated": "2026-12-21 16:16",
    "ts": 1797837360,
-   "age_min": 12649,
+   "age_min": 12653,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1138,7 +1141,7 @@
    "blocker": "",
    "updated": "2026-12-21 04:14",
    "ts": 1797794040,
-   "age_min": 13371,
+   "age_min": 13375,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1169,7 +1172,7 @@
    "blocker": "",
    "updated": "2026-12-20 18:08",
    "ts": 1797757680,
-   "age_min": 13977,
+   "age_min": 13981,
    "alive_pids": [],
    "yt_ids": [
     "Jv4yMbchDgY"
@@ -1202,7 +1205,7 @@
    "blocker": "",
    "updated": "2026-12-20 17:23",
    "ts": 1797754980,
-   "age_min": 14022,
+   "age_min": 14026,
    "alive_pids": [],
    "yt_ids": [
     "dxaGfLqS8is"
@@ -1235,7 +1238,7 @@
    "blocker": "",
    "updated": "2026-12-20 12:52",
    "ts": 1797738720,
-   "age_min": 14293,
+   "age_min": 14297,
    "alive_pids": [],
    "yt_ids": [
     "ltYc-KBLHsY",
@@ -1269,7 +1272,7 @@
    "blocker": "",
    "updated": "2026-12-20 12:34",
    "ts": 1797737640,
-   "age_min": 14311,
+   "age_min": 14315,
    "alive_pids": [],
    "yt_ids": [
     "E0Ua1f9aHQM"
@@ -1302,7 +1305,7 @@
    "blocker": "",
    "updated": "2026-12-19 22:18",
    "ts": 1797686280,
-   "age_min": 15167,
+   "age_min": 15171,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1332,7 +1335,7 @@
    "blocker": "기존 녹음 인식 재점검 v030·056·060",
    "updated": "2026-12-19 21:36",
    "ts": 1797683760,
-   "age_min": 15209,
+   "age_min": 15213,
    "alive_pids": [],
    "yt_ids": [
     "1WyKKZFoLAQ"
@@ -1365,7 +1368,7 @@
    "blocker": "P1 rc=1",
    "updated": "2026-12-19 18:30",
    "ts": 1797672600,
-   "age_min": 15395,
+   "age_min": 15399,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1396,7 +1399,7 @@
    "blocker": "",
    "updated": "2026-12-19 17:52",
    "ts": 1797670320,
-   "age_min": 15433,
+   "age_min": 15437,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1427,7 +1430,7 @@
    "blocker": "",
    "updated": "2026-12-19 11:51",
    "ts": 1797648660,
-   "age_min": 15794,
+   "age_min": 15798,
    "alive_pids": [],
    "yt_ids": [
     "5T7QMKxVZnA"
@@ -1459,7 +1462,7 @@
    "blocker": "",
    "updated": "2026-12-19 11:40",
    "ts": 1797648000,
-   "age_min": 15805,
+   "age_min": 15809,
    "alive_pids": [],
    "yt_ids": [
     "iF0vx-5YEsg"
@@ -1490,7 +1493,7 @@
    "blocker": "",
    "updated": "2026-12-19 08:49",
    "ts": 1797637740,
-   "age_min": 15976,
+   "age_min": 15980,
    "alive_pids": [],
    "yt_ids": [
     "Ha4DCOcS1OM"
@@ -1523,7 +1526,7 @@
    "blocker": "sched rc=2",
    "updated": "2026-12-18 14:51",
    "ts": 1797573060,
-   "age_min": 17054,
+   "age_min": 17058,
    "alive_pids": [],
    "yt_ids": [
     "5h0L1yPRX8E"
@@ -1556,7 +1559,7 @@
    "blocker": "",
    "updated": "2026-12-17 19:33",
    "ts": 1797503580,
-   "age_min": 18212,
+   "age_min": 18216,
    "alive_pids": [],
    "yt_ids": [
     "RpwnaY1TYHg"
@@ -1589,7 +1592,7 @@
    "blocker": "",
    "updated": "2026-12-17 18:50",
    "ts": 1797501000,
-   "age_min": 18255,
+   "age_min": 18259,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1618,7 +1621,7 @@
    "blocker": "",
    "updated": "2026-12-17 18:38",
    "ts": 1797500280,
-   "age_min": 18267,
+   "age_min": 18271,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1649,7 +1652,7 @@
    "blocker": "",
    "updated": "2026-12-16 23:58",
    "ts": 1797433080,
-   "age_min": 19387,
+   "age_min": 19391,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1680,7 +1683,7 @@
    "blocker": "",
    "updated": "2026-12-16 11:50",
    "ts": 1797389400,
-   "age_min": 20115,
+   "age_min": 20119,
    "alive_pids": [],
    "yt_ids": [
     "CJ4BErh5NJ8"
@@ -1713,7 +1716,7 @@
    "blocker": "",
    "updated": "2026-12-16 01:06",
    "ts": 1797350760,
-   "age_min": 20759,
+   "age_min": 20763,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1744,7 +1747,7 @@
    "blocker": "",
    "updated": "2026-12-16 01:06",
    "ts": 1797350760,
-   "age_min": 20759,
+   "age_min": 20763,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1773,7 +1776,7 @@
    "blocker": "",
    "updated": "2026-12-15 22:37",
    "ts": 1797341820,
-   "age_min": 20908,
+   "age_min": 20912,
    "alive_pids": [],
    "yt_ids": [
     "YFIDIt4m5iA",
