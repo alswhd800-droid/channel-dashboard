@@ -1,5 +1,5 @@
 #!/bin/bash
-# 하루 2번(07·15시, ~/Library/LaunchAgents/com.minjong.sojae.plist) AI 소재 추천을 만들어 대시보드(🎯 소재 탭)에 올린다.
+# 하루 2번(07·15시, ~/Library/LaunchAgents/com.minjong.sojae.plist) 돈다. 12-30부터 소재 추천은 멈추고 인스타 토큰 연장만 한다.
 # 맥이 그 시각에 자고 있으면 깨어날 때 한 번 돈다. 기록은 같은 폴더의 소재추천.log
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -19,18 +19,5 @@ if ! git pull --rebase --autostash -q 2>>"$LOG"; then
 fi
 # 10-22 인스타 토큰(60일짜리) 연장 — 7일 넘은 것만, 깃허브 비밀값 IG_OAUTH 도 같이 바꾼다
 /usr/bin/python3 인스타_연결.py --refresh >> "$LOG" 2>&1 || say "! 인스타 토큰 연장 실패 — 60일 안에 다시 연결 필요할 수 있음"
-if ! /usr/bin/python3 소재추천.py >> "$LOG" 2>&1; then say "✘ 추천 실패"; exit 1; fi
-git add topics/latest.json topics/history.jsonl
-if git diff --cached --quiet; then say "바뀐 것 없음"; exit 0; fi
-git -c user.name="dashboard-bot" -c user.email="dashboard-bot@users.noreply.github.com" \
-    commit -q -m "소재 추천 $(date '+%Y-%m-%d %H:%M')" 2>>"$LOG"
-if git pull --rebase --autostash -q 2>>"$LOG" && git push -q 2>>"$LOG"; then
-  # 2026-09-29 사용자 "끝나면 바로 대시보드에 반영해줘" — 10분마다 도는 수집을 기다리지 않고 바로 한 번 돌린다
-  if gh workflow run update.yml -R alswhd800-droid/channel-dashboard >/dev/null 2>>"$LOG"; then
-    say "✔ 올림 · 대시보드 갱신 바로 요청(몇 분 안에 반영)"
-  else
-    say "✔ 올림 (갱신 요청 실패 — 다음 수집 때, 10분 안)"
-  fi
-else
-  say "✘ 올리기 실패 — 다음 차례에 다시 시도"
-fi
+# 2026-12-30 사용자 "소재추천은 이제 필요없어 하지마" — AI 소재 추천(소재추천.py)은 멈춤. 위의 인스타 토큰 연장만 계속 돈다.
+say "소재 추천 멈춤 상태 — 인스타 토큰 연장만 확인"
