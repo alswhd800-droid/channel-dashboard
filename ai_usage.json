@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30 17:58",
+ "at": "2026-12-30 18:28",
  "items": [
   {
    "key": "claude_five_hour",
@@ -9,7 +9,7 @@
    "label": "5시간 한도",
    "kind": "pct",
    "short": true,
-   "used": 8.0,
+   "used": 15.0,
    "reset": "2026-12-30 22:00"
   },
   {
@@ -32,7 +32,9 @@
    "short": true,
    "plan": "Pro",
    "used": 27.6,
-   "reset": "2026-12-30 18:41"
+   "reset": "2026-12-30 18:41",
+   "stale": "제미나이 앱(앤티그래비티)이 꺼져 있어 못 읽음",
+   "stale_at": "2026-12-30 17:58"
   },
   {
    "key": "elevenlabs",
@@ -42,7 +44,7 @@
    "kind": "pct",
    "plan": "Pro",
    "used": 52.2,
-   "n_used": 313117,
+   "n_used": 313188,
    "n_limit": 600000,
    "unit": "자",
    "reset": "2027-01-27 18:30"
@@ -54,7 +56,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 172,
-   "week": 2391,
+   "week": 2388,
    "lim_today": 0,
    "last_ok": "2026-12-30 14:14",
    "last_limit": null,
