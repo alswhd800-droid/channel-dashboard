@@ -49,10 +49,9 @@ CHANNELS = {
     'UCXXfn98R1HsOQDEa1aHAmPg': ('스튜디오K', '@studiok_tv'),
     'UCFV6V_maFvbULk6EZJ1DLiQ': ('종이인류', '@종이인류'),
     'UCbVskN7P3vwHhL2UNrfzB6A': ('플레이트미디어', None),   # 다른 구글 계정(현우)
-    'UCCbtZv--gwZNVVGovQl2KBg': ('메디스튜디오', None),     # 다른 구글 계정(현우)
-    'UCglHOESio_m6yd-kkKZ9mzg': ('오름', '@oreum_kr'),
+    'UCD4gH0QN5TSpbjYrjWECl4g': ('깨진 알리바이', '@깨진알리바이'),
 }
-OTHER_ACCOUNT = {'UCbVskN7P3vwHhL2UNrfzB6A', 'UCCbtZv--gwZNVVGovQl2KBg'}
+OTHER_ACCOUNT = {'UCbVskN7P3vwHhL2UNrfzB6A'}
 DEFAULT = list(CHANNELS)
 
 # 스튜디오 채널을 건드리지 않는 도구(기다리지 않음)
