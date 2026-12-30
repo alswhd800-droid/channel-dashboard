@@ -3,7 +3,7 @@
  "summary": {
   "total": 59,
   "attention": 9,
-  "running": 8,
+  "running": 9,
   "active": 23,
   "scheduled": 4,
   "stale": 32
@@ -21,6 +21,17 @@
    "latest_ep": "롱폼_정신사나움_2026-12-30"
   },
   {
+   "name": "깨진 알리바이",
+   "folder": "사건기록",
+   "is_yt": true,
+   "active": 2,
+   "attention": 2,
+   "running": 1,
+   "scheduled": 0,
+   "latest_at": "2026-12-30 22:54",
+   "latest_ep": "001_해나페인_911시민체포총격사건"
+  },
+  {
    "name": "몸리학",
    "folder": "근력과학",
    "is_yt": true,
@@ -30,17 +41,6 @@
    "scheduled": 0,
    "latest_at": "2026-12-30 22:44",
    "latest_ep": "108_걷기1시간vs근력30분_10년수명관절"
-  },
-  {
-   "name": "깨진 알리바이",
-   "folder": "사건기록",
-   "is_yt": true,
-   "active": 2,
-   "attention": 2,
-   "running": 0,
-   "scheduled": 0,
-   "latest_at": "2026-12-30 22:48",
-   "latest_ep": "001_해나페인_911시민체포총격사건"
   },
   {
    "name": "피치리포트",
@@ -128,17 +128,19 @@
    "is_yt": true,
    "ep": "001_해나페인_911시민체포총격사건",
    "rel": "사건기록/episodes/001_해나페인_911시민체포총격사건",
-   "status": "확인대기",
+   "status": "실행중",
    "attention": true,
    "attention_reason": "전화 인증(youtube.com/verify, 사장님만 가능)",
    "who": "클로드",
-   "stage": "사장님 전화 인증 완료·'문제없는지 점검하고 바로 공개' 지시(12-30 22:4x). 사실 신선도 PASS·완성본 재확인 끝, 비공개 업로드→저작권 검사 진행",
-   "next": "저작권 검사 깨끗하면 공개로 전환, 걸리면 공개하지 말고 구간 정리해 보고",
+   "stage": "중급 기능 사용 설정됨 확인(22:50). 001 비공개 업로드 실행 중(up001_sf.py run)",
+   "next": "저작권 검사 결과 읽어 메인에 보고(공개는 메인 지시 뒤)",
    "blocker": "전화 인증(youtube.com/verify, 사장님만 가능)",
-   "updated": "2026-12-30 22:48",
-   "ts": 1798638480,
-   "age_min": 6,
-   "alive_pids": [],
+   "updated": "2026-12-30 22:54",
+   "ts": 1798638840,
+   "age_min": 0,
+   "alive_pids": [
+    51293
+   ],
    "yt_ids": [],
    "artifacts": {
     "video": true,
