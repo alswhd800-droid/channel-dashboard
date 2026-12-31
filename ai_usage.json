@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01 07:06",
+ "at": "2027-01-01 08:06",
  "items": [
   {
    "key": "claude_five_hour",
@@ -10,7 +10,7 @@
    "kind": "pct",
    "short": true,
    "used": 0.0,
-   "reset": null
+   "reset": "2027-01-01 13:00"
   },
   {
    "key": "claude_seven_day",
@@ -43,8 +43,8 @@
    "label": "이번 달 글자",
    "kind": "pct",
    "plan": "Pro",
-   "used": 59.6,
-   "n_used": 357882,
+   "used": 60.1,
+   "n_used": 360349,
    "n_limit": 600000,
    "unit": "자",
    "reset": "2027-01-27 18:30"
