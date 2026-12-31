@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31 22:04",
+ "at": "2026-12-31 22:34",
  "items": [
   {
    "key": "claude_five_hour",
@@ -44,7 +44,7 @@
    "kind": "pct",
    "plan": "Pro",
    "used": 59.2,
-   "n_used": 355344,
+   "n_used": 355381,
    "n_limit": 600000,
    "unit": "자",
    "reset": "2027-01-27 18:30"
@@ -56,7 +56,7 @@
    "label": "만든 그림",
    "kind": "count",
    "today": 17,
-   "week": 1544,
+   "week": 1542,
    "lim_today": 0,
    "last_ok": "2026-12-31 00:09",
    "last_limit": null,
