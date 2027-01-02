@@ -1,10 +1,10 @@
 {
- "at": "2027-01-03 04:31",
+ "at": "2027-01-03 04:34",
  "summary": {
-  "total": 61,
+  "total": 66,
   "attention": 7,
-  "running": 4,
-  "active": 23,
+  "running": 11,
+  "active": 28,
   "scheduled": 3,
   "stale": 35
  },
@@ -24,12 +24,12 @@
    "name": "거대한비밀",
    "folder": "거대한비밀",
    "is_yt": true,
-   "active": 13,
+   "active": 18,
    "attention": 1,
-   "running": 3,
+   "running": 10,
    "scheduled": 0,
-   "latest_at": "2027-01-03 02:30",
-   "latest_ep": "324-경북_봉화_백두대간_지하46m_시드볼트"
+   "latest_at": "2027-01-03 04:32",
+   "latest_ep": "322-군함도_하시마섬_바다밑1km_해저탄광"
   },
   {
    "name": "피치리포트",
@@ -122,6 +122,260 @@
  ],
  "episodes": [
   {
+   "id": "거대한비밀/episodes/322-군함도_하시마섬_바다밑1km_해저탄광",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "322-군함도_하시마섬_바다밑1km_해저탄광",
+   "rel": "거대한비밀/episodes/322-군함도_하시마섬_바다밑1km_해저탄광",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "구출 준비 완료(veo_auto prep 끝, 1~4컷만 재생성)",
+   "next": "PID 79581 종료 직후 PID 27042가 clips→render→publish 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/322-군함도_하시마섬_바다밑1km_해저탄광 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-02 12:19 [세션 3856b714] 자동화 그림 단계(2027-01-02 07:00 예정)",
+    "01-02 12:28 [세션 3856b714] 자동화 클립 단계(2027-01-02 07:00 예정)",
+    "01-03 04:32 [세션 3856b714] 구출 준비 완료(veo_auto prep 끝, 1~4컷만 재생성)"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/330-경부고속도로_옥천_당재터널_13번붕괴",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "330-경부고속도로_옥천_당재터널_13번붕괴",
+   "rel": "거대한비밀/episodes/330-경부고속도로_옥천_당재터널_13번붕괴",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료",
+   "next": "07:05 KST 리셋 후 PID 27042가 2모델 fact_gate→voice_auto→이미지·클립·4K렌더·예약업로드 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/330-경부고속도로_옥천_당재터널_13번붕괴 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-03 04:32 [세션 3856b714] v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/329-삼풍백화점_옥상냉각탑3대_5층기둥단면",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "329-삼풍백화점_옥상냉각탑3대_5층기둥단면",
+   "rel": "거대한비밀/episodes/329-삼풍백화점_옥상냉각탑3대_5층기둥단면",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료",
+   "next": "07:05 KST 리셋 후 PID 27042가 2모델 fact_gate→voice_auto→이미지·클립·4K렌더·예약업로드 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/329-삼풍백화점_옥상냉각탑3대_5층기둥단면 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-03 04:32 [세션 3856b714] v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/326-울산_현대차공장_전용부두_자동차운반선",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "326-울산_현대차공장_전용부두_자동차운반선",
+   "rel": "거대한비밀/episodes/326-울산_현대차공장_전용부두_자동차운반선",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료",
+   "next": "07:05 KST 리셋 후 PID 27042가 2모델 fact_gate→voice_auto→이미지·클립·4K렌더·예약업로드 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/326-울산_현대차공장_전용부두_자동차운반선 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-03 04:32 [세션 3856b714] v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/327-청계천_한강유지용수_관로_벽뒤하수길",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "327-청계천_한강유지용수_관로_벽뒤하수길",
+   "rel": "거대한비밀/episodes/327-청계천_한강유지용수_관로_벽뒤하수길",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료",
+   "next": "07:05 KST 리셋 후 PID 27042가 2모델 fact_gate→voice_auto→이미지·클립·4K렌더·예약업로드 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/327-청계천_한강유지용수_관로_벽뒤하수길 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-03 04:32 [세션 3856b714] v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/320-부산항대교_영도_360도_회전램프",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "320-부산항대교_영도_360도_회전램프",
+   "rel": "거대한비밀/episodes/320-부산항대교_영도_360도_회전램프",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "구출 준비 완료(veo_auto prep 끝, 1~4컷만 재생성)",
+   "next": "PID 79581 종료 직후 PID 27042가 clips→render→publish 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/320-부산항대교_영도_360도_회전램프 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-02 19:41 [세션 3856b714] 자동화 그림 단계(2027-01-02 16:00 예정)",
+    "01-02 23:23 [세션] 자동화 클립 단계(2027-01-03 10:00 예정)",
+    "01-03 04:32 [세션 3856b714] 구출 준비 완료(veo_auto prep 끝, 1~4컷만 재생성)"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/328-남산_외인아파트_22년_도심발파해체",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "328-남산_외인아파트_22년_도심발파해체",
+   "rel": "거대한비밀/episodes/328-남산_외인아파트_22년_도심발파해체",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료",
+   "next": "07:05 KST 리셋 후 PID 27042가 2모델 fact_gate→voice_auto→이미지·클립·4K렌더·예약업로드 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/328-남산_외인아파트_22년_도심발파해체 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-03 04:32 [세션 3856b714] v5.2 빌드·중복관문 PASS·1차 교차검증 수정·제미나이 0오류 확인 완료"
+   ]
+  },
+  {
+   "id": "거대한비밀/episodes/323-강원도_정선_예미랩_지하1000m_실험실",
+   "ch": "거대한비밀",
+   "folder": "거대한비밀",
+   "is_yt": true,
+   "ep": "323-강원도_정선_예미랩_지하1000m_실험실",
+   "rel": "거대한비밀/episodes/323-강원도_정선_예미랩_지하1000m_실험실",
+   "status": "실행중",
+   "attention": false,
+   "attention_reason": "",
+   "who": "세션",
+   "stage": "구출 준비 완료(veo_auto prep 끝, 1~4컷만 재생성)",
+   "next": "PID 79581 종료 직후 PID 27042가 clips→render→publish 자동 완주",
+   "blocker": "",
+   "updated": "2027-01-03 04:32",
+   "ts": 1798918320,
+   "age_min": 2,
+   "alive_pids": [
+    27042
+   ],
+   "yt_ids": [],
+   "artifacts": {
+    "video": false,
+    "script": true,
+    "thumb": false
+   },
+   "resume_prompt": "거대한비밀/episodes/323-강원도_정선_예미랩_지하1000m_실험실 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
+   "recent": [
+    "01-02 15:29 [세션 3856b714] 자동화 그림 단계(2027-01-02 10:00 예정)",
+    "01-02 15:37 [세션 3856b714] 자동화 클립 단계(2027-01-02 10:00 예정)",
+    "01-03 04:32 [세션 3856b714] 구출 준비 완료(veo_auto prep 끝, 1~4컷만 재생성)"
+   ]
+  },
+  {
    "id": "시국zip/영상/013_국민연금_2026년성적_미리안알려줌",
    "ch": "시국 zip",
    "folder": "시국zip",
@@ -137,7 +391,7 @@
    "blocker": "",
    "updated": "2027-01-03 04:31",
    "ts": 1798918260,
-   "age_min": 0,
+   "age_min": 3,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -168,7 +422,7 @@
    "blocker": "",
    "updated": "2027-01-03 04:20",
    "ts": 1798917600,
-   "age_min": 11,
+   "age_min": 14,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -199,7 +453,7 @@
    "blocker": "감사 CLEAN 전 녹음 금지 · 업로드는 사장님 지시 뒤에만",
    "updated": "2027-01-03 04:14",
    "ts": 1798917240,
-   "age_min": 17,
+   "age_min": 20,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -230,7 +484,7 @@
    "blocker": "사장님 화풍 번호 선택 기다림",
    "updated": "2027-01-03 03:59",
    "ts": 1798916340,
-   "age_min": 32,
+   "age_min": 35,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -261,7 +515,7 @@
    "blocker": "",
    "updated": "2027-01-03 03:54",
    "ts": 1798916040,
-   "age_min": 37,
+   "age_min": 40,
    "alive_pids": [
     79317
    ],
@@ -294,7 +548,7 @@
    "blocker": "",
    "updated": "2027-01-03 03:33",
    "ts": 1798914780,
-   "age_min": 58,
+   "age_min": 61,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -325,7 +579,7 @@
    "blocker": "",
    "updated": "2027-01-03 02:30",
    "ts": 1798911000,
-   "age_min": 121,
+   "age_min": 124,
    "alive_pids": [
     79581
    ],
@@ -340,38 +594,6 @@
     "01-02 22:36 [세션] Phase A 완료(중복PASS·팩트PASS·음성PASS 108.1s) → 독립 워커 인계",
     "01-03 02:22 [세션] 자동화 그림 단계(2027-01-03 16:00 예정)",
     "01-03 02:30 [세션] 자동화 클립 단계(2027-01-03 16:00 예정)"
-   ]
-  },
-  {
-   "id": "거대한비밀/episodes/320-부산항대교_영도_360도_회전램프",
-   "ch": "거대한비밀",
-   "folder": "거대한비밀",
-   "is_yt": true,
-   "ep": "320-부산항대교_영도_360도_회전램프",
-   "rel": "거대한비밀/episodes/320-부산항대교_영도_360도_회전램프",
-   "status": "실행중",
-   "attention": false,
-   "attention_reason": "",
-   "who": "세션",
-   "stage": "자동화 클립 단계(2027-01-03 10:00 예정)",
-   "next": "일꾼이 이어서 함",
-   "blocker": "",
-   "updated": "2027-01-02 23:23",
-   "ts": 1798899780,
-   "age_min": 308,
-   "alive_pids": [
-    79581
-   ],
-   "yt_ids": [],
-   "artifacts": {
-    "video": false,
-    "script": true,
-    "thumb": false
-   },
-   "resume_prompt": "거대한비밀/episodes/320-부산항대교_영도_360도_회전램프 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
-   "recent": [
-    "01-02 19:41 [세션 3856b714] 자동화 그림 단계(2027-01-02 16:00 예정)",
-    "01-02 23:23 [세션] 자동화 클립 단계(2027-01-03 10:00 예정)"
    ]
   },
   {
@@ -390,7 +612,7 @@
    "blocker": "",
    "updated": "2027-01-02 22:36",
    "ts": 1798896960,
-   "age_min": 355,
+   "age_min": 358,
    "alive_pids": [
     79581
    ],
@@ -403,66 +625,6 @@
    "resume_prompt": "거대한비밀/episodes/325-서울_서대문형무소_부채꼴_방사형감옥 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
    "recent": [
     "01-02 22:36 [세션] Phase A 완료(중복PASS·팩트PASS·음성PASS 114.3s) → 독립 워커 인계"
-   ]
-  },
-  {
-   "id": "거대한비밀/episodes/323-강원도_정선_예미랩_지하1000m_실험실",
-   "ch": "거대한비밀",
-   "folder": "거대한비밀",
-   "is_yt": true,
-   "ep": "323-강원도_정선_예미랩_지하1000m_실험실",
-   "rel": "거대한비밀/episodes/323-강원도_정선_예미랩_지하1000m_실험실",
-   "status": "진행중",
-   "attention": false,
-   "attention_reason": "",
-   "who": "세션",
-   "stage": "자동화 클립 단계(2027-01-02 10:00 예정)",
-   "next": "일꾼이 이어서 함",
-   "blocker": "",
-   "updated": "2027-01-02 15:37",
-   "ts": 1798871820,
-   "age_min": 774,
-   "alive_pids": [],
-   "yt_ids": [],
-   "artifacts": {
-    "video": false,
-    "script": true,
-    "thumb": false
-   },
-   "resume_prompt": "거대한비밀/episodes/323-강원도_정선_예미랩_지하1000m_실험실 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
-   "recent": [
-    "01-02 15:29 [세션 3856b714] 자동화 그림 단계(2027-01-02 10:00 예정)",
-    "01-02 15:37 [세션 3856b714] 자동화 클립 단계(2027-01-02 10:00 예정)"
-   ]
-  },
-  {
-   "id": "거대한비밀/episodes/322-군함도_하시마섬_바다밑1km_해저탄광",
-   "ch": "거대한비밀",
-   "folder": "거대한비밀",
-   "is_yt": true,
-   "ep": "322-군함도_하시마섬_바다밑1km_해저탄광",
-   "rel": "거대한비밀/episodes/322-군함도_하시마섬_바다밑1km_해저탄광",
-   "status": "진행중",
-   "attention": false,
-   "attention_reason": "",
-   "who": "세션",
-   "stage": "자동화 클립 단계(2027-01-02 07:00 예정)",
-   "next": "일꾼이 이어서 함",
-   "blocker": "",
-   "updated": "2027-01-02 12:28",
-   "ts": 1798860480,
-   "age_min": 963,
-   "alive_pids": [],
-   "yt_ids": [],
-   "artifacts": {
-    "video": false,
-    "script": true,
-    "thumb": false
-   },
-   "resume_prompt": "거대한비밀/episodes/322-군함도_하시마섬_바다밑1km_해저탄광 이어서 진행해줘. 먼저 체크포인트.md 확인하고 다음 할 일부터 바로 진행해줘.",
-   "recent": [
-    "01-02 12:19 [세션 3856b714] 자동화 그림 단계(2027-01-02 07:00 예정)",
-    "01-02 12:28 [세션 3856b714] 자동화 클립 단계(2027-01-02 07:00 예정)"
    ]
   },
   {
@@ -481,7 +643,7 @@
    "blocker": "",
    "updated": "2027-01-02 10:38",
    "ts": 1798853880,
-   "age_min": 1073,
+   "age_min": 1076,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -512,7 +674,7 @@
    "blocker": "",
    "updated": "2027-01-01 23:11",
    "ts": 1798812660,
-   "age_min": 1760,
+   "age_min": 1763,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -543,7 +705,7 @@
    "blocker": "",
    "updated": "2027-01-01 11:39",
    "ts": 1798771140,
-   "age_min": 2452,
+   "age_min": 2455,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -574,7 +736,7 @@
    "blocker": "",
    "updated": "2027-01-01 08:44",
    "ts": 1798760640,
-   "age_min": 2627,
+   "age_min": 2630,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -605,7 +767,7 @@
    "blocker": "",
    "updated": "2027-01-01 08:08",
    "ts": 1798758480,
-   "age_min": 2663,
+   "age_min": 2666,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -636,7 +798,7 @@
    "blocker": "",
    "updated": "2027-01-01 07:42",
    "ts": 1798756920,
-   "age_min": 2689,
+   "age_min": 2692,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -667,7 +829,7 @@
    "blocker": "",
    "updated": "2026-12-31 12:15",
    "ts": 1798686900,
-   "age_min": 3856,
+   "age_min": 3859,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -698,7 +860,7 @@
    "blocker": "",
    "updated": "2026-12-31 07:23",
    "ts": 1798669380,
-   "age_min": 4148,
+   "age_min": 4151,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -729,7 +891,7 @@
    "blocker": "",
    "updated": "2026-12-31 04:00",
    "ts": 1798657200,
-   "age_min": 4351,
+   "age_min": 4354,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -760,7 +922,7 @@
    "blocker": "대본 승인 대기",
    "updated": "2026-12-30 22:45",
    "ts": 1798638300,
-   "age_min": 4666,
+   "age_min": 4669,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -790,7 +952,7 @@
    "blocker": "",
    "updated": "2026-12-30 18:23",
    "ts": 1798622580,
-   "age_min": 4928,
+   "age_min": 4931,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -821,7 +983,7 @@
    "blocker": "공개 여부는 사용자 답 대기",
    "updated": "2026-12-30 15:37",
    "ts": 1798612620,
-   "age_min": 5094,
+   "age_min": 5097,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -852,7 +1014,7 @@
    "blocker": "전화 인증 안 됨",
    "updated": "2026-12-30 14:01",
    "ts": 1798606860,
-   "age_min": 5190,
+   "age_min": 5193,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -883,7 +1045,7 @@
    "blocker": "",
    "updated": "2026-12-29 08:20",
    "ts": 1798500000,
-   "age_min": 6971,
+   "age_min": 6974,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -914,7 +1076,7 @@
    "blocker": "",
    "updated": "2026-12-29 01:08",
    "ts": 1798474080,
-   "age_min": 7403,
+   "age_min": 7406,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -945,7 +1107,7 @@
    "blocker": "",
    "updated": "2026-12-28 22:53",
    "ts": 1798465980,
-   "age_min": 7538,
+   "age_min": 7541,
    "alive_pids": [],
    "yt_ids": [
     "WlVLh5mNz98"
@@ -978,7 +1140,7 @@
    "blocker": "",
    "updated": "2026-12-28 13:53",
    "ts": 1798433580,
-   "age_min": 8078,
+   "age_min": 8081,
    "alive_pids": [],
    "yt_ids": [
     "uXJivyWXp_4",
@@ -1012,7 +1174,7 @@
    "blocker": "",
    "updated": "2026-12-28 12:10",
    "ts": 1798427400,
-   "age_min": 8181,
+   "age_min": 8184,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1041,7 +1203,7 @@
    "blocker": "",
    "updated": "2026-12-27 17:38",
    "ts": 1798360680,
-   "age_min": 9293,
+   "age_min": 9296,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1072,7 +1234,7 @@
    "blocker": "",
    "updated": "2026-12-27 16:22",
    "ts": 1798356120,
-   "age_min": 9369,
+   "age_min": 9372,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1103,7 +1265,7 @@
    "blocker": "",
    "updated": "2026-12-27 14:34",
    "ts": 1798349640,
-   "age_min": 9477,
+   "age_min": 9480,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1134,7 +1296,7 @@
    "blocker": "",
    "updated": "2026-12-27 13:58",
    "ts": 1798347480,
-   "age_min": 9513,
+   "age_min": 9516,
    "alive_pids": [],
    "yt_ids": [
     "ZhhE4nAL_Iw"
@@ -1167,7 +1329,7 @@
    "blocker": "",
    "updated": "2026-12-26 09:34",
    "ts": 1798245240,
-   "age_min": 11217,
+   "age_min": 11220,
    "alive_pids": [],
    "yt_ids": [
     "UvXW_NCVHmw"
@@ -1200,7 +1362,7 @@
    "blocker": "더듬검사 bad=1",
    "updated": "2026-12-24 22:31",
    "ts": 1798119060,
-   "age_min": 13320,
+   "age_min": 13323,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1231,7 +1393,7 @@
    "blocker": "",
    "updated": "2026-12-24 19:34",
    "ts": 1798108440,
-   "age_min": 13497,
+   "age_min": 13500,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1260,7 +1422,7 @@
    "blocker": "사용자 공개 지시 기다림(먼저 공개를 권하지 않음)",
    "updated": "2026-12-24 08:11",
    "ts": 1798067460,
-   "age_min": 14180,
+   "age_min": 14183,
    "alive_pids": [],
    "yt_ids": [
     "zz_cFDqquzw"
@@ -1293,7 +1455,7 @@
    "blocker": "",
    "updated": "2026-12-23 14:52",
    "ts": 1798005120,
-   "age_min": 15219,
+   "age_min": 15222,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1322,7 +1484,7 @@
    "blocker": "",
    "updated": "2026-12-22 22:16",
    "ts": 1797945360,
-   "age_min": 16215,
+   "age_min": 16218,
    "alive_pids": [],
    "yt_ids": [
     "PWFzKJp4LO0"
@@ -1355,7 +1517,7 @@
    "blocker": "",
    "updated": "2026-12-22 22:10",
    "ts": 1797945000,
-   "age_min": 16221,
+   "age_min": 16224,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1386,7 +1548,7 @@
    "blocker": "",
    "updated": "2026-12-22 13:49",
    "ts": 1797914940,
-   "age_min": 16722,
+   "age_min": 16725,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1417,7 +1579,7 @@
    "blocker": "",
    "updated": "2026-12-22 12:13",
    "ts": 1797909180,
-   "age_min": 16818,
+   "age_min": 16821,
    "alive_pids": [],
    "yt_ids": [
     "tu3DRgUJxc0"
@@ -1450,7 +1612,7 @@
    "blocker": "사용자 결정 대기: 소재 고르기 · 하루 2편 세팅 (242편 제목은 신청 뒤)",
    "updated": "2026-12-22 11:28",
    "ts": 1797906480,
-   "age_min": 16863,
+   "age_min": 16866,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1480,7 +1642,7 @@
    "blocker": "",
    "updated": "2026-12-21 16:16",
    "ts": 1797837360,
-   "age_min": 18015,
+   "age_min": 18018,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1511,7 +1673,7 @@
    "blocker": "",
    "updated": "2026-12-20 18:08",
    "ts": 1797757680,
-   "age_min": 19343,
+   "age_min": 19346,
    "alive_pids": [],
    "yt_ids": [
     "Jv4yMbchDgY"
@@ -1544,7 +1706,7 @@
    "blocker": "",
    "updated": "2026-12-20 17:23",
    "ts": 1797754980,
-   "age_min": 19388,
+   "age_min": 19391,
    "alive_pids": [],
    "yt_ids": [
     "dxaGfLqS8is"
@@ -1577,7 +1739,7 @@
    "blocker": "",
    "updated": "2026-12-20 12:52",
    "ts": 1797738720,
-   "age_min": 19659,
+   "age_min": 19662,
    "alive_pids": [],
    "yt_ids": [
     "ltYc-KBLHsY",
@@ -1611,7 +1773,7 @@
    "blocker": "",
    "updated": "2026-12-20 12:34",
    "ts": 1797737640,
-   "age_min": 19677,
+   "age_min": 19680,
    "alive_pids": [],
    "yt_ids": [
     "E0Ua1f9aHQM"
@@ -1644,7 +1806,7 @@
    "blocker": "",
    "updated": "2026-12-19 22:18",
    "ts": 1797686280,
-   "age_min": 20533,
+   "age_min": 20536,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1674,7 +1836,7 @@
    "blocker": "기존 녹음 인식 재점검 v030·056·060",
    "updated": "2026-12-19 21:36",
    "ts": 1797683760,
-   "age_min": 20575,
+   "age_min": 20578,
    "alive_pids": [],
    "yt_ids": [
     "1WyKKZFoLAQ"
@@ -1707,7 +1869,7 @@
    "blocker": "P1 rc=1",
    "updated": "2026-12-19 18:30",
    "ts": 1797672600,
-   "age_min": 20761,
+   "age_min": 20764,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1738,7 +1900,7 @@
    "blocker": "",
    "updated": "2026-12-19 17:52",
    "ts": 1797670320,
-   "age_min": 20799,
+   "age_min": 20802,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1769,7 +1931,7 @@
    "blocker": "",
    "updated": "2026-12-19 11:51",
    "ts": 1797648660,
-   "age_min": 21160,
+   "age_min": 21163,
    "alive_pids": [],
    "yt_ids": [
     "5T7QMKxVZnA"
@@ -1801,7 +1963,7 @@
    "blocker": "",
    "updated": "2026-12-19 11:40",
    "ts": 1797648000,
-   "age_min": 21171,
+   "age_min": 21174,
    "alive_pids": [],
    "yt_ids": [
     "iF0vx-5YEsg"
@@ -1832,7 +1994,7 @@
    "blocker": "",
    "updated": "2026-12-19 08:49",
    "ts": 1797637740,
-   "age_min": 21342,
+   "age_min": 21345,
    "alive_pids": [],
    "yt_ids": [
     "Ha4DCOcS1OM"
@@ -1865,7 +2027,7 @@
    "blocker": "sched rc=2",
    "updated": "2026-12-18 14:51",
    "ts": 1797573060,
-   "age_min": 22420,
+   "age_min": 22423,
    "alive_pids": [],
    "yt_ids": [
     "5h0L1yPRX8E"
@@ -1898,7 +2060,7 @@
    "blocker": "",
    "updated": "2026-12-17 19:33",
    "ts": 1797503580,
-   "age_min": 23578,
+   "age_min": 23581,
    "alive_pids": [],
    "yt_ids": [
     "RpwnaY1TYHg"
@@ -1931,7 +2093,7 @@
    "blocker": "",
    "updated": "2026-12-17 18:50",
    "ts": 1797501000,
-   "age_min": 23621,
+   "age_min": 23624,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1960,7 +2122,7 @@
    "blocker": "",
    "updated": "2026-12-17 18:38",
    "ts": 1797500280,
-   "age_min": 23633,
+   "age_min": 23636,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1991,7 +2153,7 @@
    "blocker": "",
    "updated": "2026-12-16 23:58",
    "ts": 1797433080,
-   "age_min": 24753,
+   "age_min": 24756,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -2022,7 +2184,7 @@
    "blocker": "",
    "updated": "2026-12-16 11:50",
    "ts": 1797389400,
-   "age_min": 25481,
+   "age_min": 25484,
    "alive_pids": [],
    "yt_ids": [
     "CJ4BErh5NJ8"
