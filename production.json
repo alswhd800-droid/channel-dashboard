@@ -1,9 +1,9 @@
 {
- "at": "2027-01-03 01:59",
+ "at": "2027-01-03 02:05",
  "summary": {
   "total": 63,
   "attention": 5,
-  "running": 6,
+  "running": 5,
   "active": 22,
   "scheduled": 4,
   "stale": 37
@@ -32,17 +32,6 @@
    "latest_ep": "004_브렌던밴필드_오페어이중살인사건"
   },
   {
-   "name": "이 차 왜 이래",
-   "folder": "이차왜이래",
-   "is_yt": true,
-   "active": 1,
-   "attention": 1,
-   "running": 1,
-   "scheduled": 0,
-   "latest_at": "2027-01-03 01:59",
-   "latest_ep": "이 차 왜 이래 (채널 공통)"
-  },
-  {
    "name": "파이트컷",
    "folder": "파이트컷",
    "is_yt": true,
@@ -52,6 +41,17 @@
    "scheduled": 0,
    "latest_at": "2027-01-03 01:48",
    "latest_ep": "파이트컷 (채널 공통)"
+  },
+  {
+   "name": "이 차 왜 이래",
+   "folder": "이차왜이래",
+   "is_yt": true,
+   "active": 1,
+   "attention": 1,
+   "running": 0,
+   "scheduled": 0,
+   "latest_at": "2027-01-03 02:05",
+   "latest_ep": "이 차 왜 이래 (채널 공통)"
   },
   {
    "name": "피치리포트",
@@ -128,20 +128,17 @@
    "is_yt": true,
    "ep": "이 차 왜 이래 (채널 공통)",
    "rel": "이차왜이래",
-   "status": "실행중",
+   "status": "확인대기",
    "attention": true,
    "attention_reason": "사장님 답 기다림(화풍·소재·성우)",
    "who": "세션",
-   "stage": "견본영상6 옴니 3클립 생성 중(O_btn 제출 완료) + 완료 즉시 자동 렌더·검수·드라이브 업로드 대기",
-   "next": "finish.log 완료 후 qa_omni3·qa_final12 확인 및 링크 보고",
+   "stage": "견본영상6(스톱앤고 ISG 53.5초 + 썸네일) 완성·검증·드라이브 업로드 완료",
+   "next": "qa_omni3.jpg·qa_final12.jpg 최종 육안 확인 및 사장님 보고",
    "blocker": "사장님 답 기다림(화풍·소재·성우)",
-   "updated": "2027-01-03 01:59",
-   "ts": 1798909140,
+   "updated": "2027-01-03 02:05",
+   "ts": 1798909500,
    "age_min": 0,
-   "alive_pids": [
-    4736,
-    7996
-   ],
+   "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
     "video": false,
@@ -171,7 +168,7 @@
    "blocker": "",
    "updated": "2027-01-03 01:53",
    "ts": 1798908780,
-   "age_min": 6,
+   "age_min": 12,
    "alive_pids": [
     2306,
     3526,
@@ -206,7 +203,7 @@
    "blocker": "",
    "updated": "2027-01-03 01:48",
    "ts": 1798908480,
-   "age_min": 11,
+   "age_min": 17,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -237,7 +234,7 @@
    "blocker": "",
    "updated": "2027-01-03 00:51",
    "ts": 1798905060,
-   "age_min": 68,
+   "age_min": 74,
    "alive_pids": [
     79581
    ],
@@ -269,7 +266,7 @@
    "blocker": "",
    "updated": "2027-01-02 23:23",
    "ts": 1798899780,
-   "age_min": 156,
+   "age_min": 162,
    "alive_pids": [
     79581
    ],
@@ -301,7 +298,7 @@
    "blocker": "",
    "updated": "2027-01-02 22:36",
    "ts": 1798896960,
-   "age_min": 203,
+   "age_min": 209,
    "alive_pids": [
     79581
    ],
@@ -332,7 +329,7 @@
    "blocker": "",
    "updated": "2027-01-02 22:36",
    "ts": 1798896960,
-   "age_min": 203,
+   "age_min": 209,
    "alive_pids": [
     79581
    ],
@@ -363,7 +360,7 @@
    "blocker": "",
    "updated": "2027-01-02 15:37",
    "ts": 1798871820,
-   "age_min": 622,
+   "age_min": 628,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -393,7 +390,7 @@
    "blocker": "",
    "updated": "2027-01-02 12:28",
    "ts": 1798860480,
-   "age_min": 811,
+   "age_min": 817,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -423,7 +420,7 @@
    "blocker": "",
    "updated": "2027-01-02 10:38",
    "ts": 1798853880,
-   "age_min": 921,
+   "age_min": 927,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -454,7 +451,7 @@
    "blocker": "",
    "updated": "2027-01-01 23:11",
    "ts": 1798812660,
-   "age_min": 1608,
+   "age_min": 1614,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -485,7 +482,7 @@
    "blocker": "",
    "updated": "2027-01-01 11:39",
    "ts": 1798771140,
-   "age_min": 2300,
+   "age_min": 2306,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -516,7 +513,7 @@
    "blocker": "",
    "updated": "2027-01-01 08:44",
    "ts": 1798760640,
-   "age_min": 2475,
+   "age_min": 2481,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -547,7 +544,7 @@
    "blocker": "",
    "updated": "2027-01-01 08:08",
    "ts": 1798758480,
-   "age_min": 2511,
+   "age_min": 2517,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -578,7 +575,7 @@
    "blocker": "",
    "updated": "2027-01-01 07:42",
    "ts": 1798756920,
-   "age_min": 2537,
+   "age_min": 2543,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -609,7 +606,7 @@
    "blocker": "",
    "updated": "2026-12-31 12:15",
    "ts": 1798686900,
-   "age_min": 3704,
+   "age_min": 3710,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -640,7 +637,7 @@
    "blocker": "",
    "updated": "2026-12-31 07:23",
    "ts": 1798669380,
-   "age_min": 3996,
+   "age_min": 4002,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -671,7 +668,7 @@
    "blocker": "",
    "updated": "2026-12-31 04:00",
    "ts": 1798657200,
-   "age_min": 4199,
+   "age_min": 4205,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -702,7 +699,7 @@
    "blocker": "대본 승인 대기",
    "updated": "2026-12-30 22:45",
    "ts": 1798638300,
-   "age_min": 4514,
+   "age_min": 4520,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -732,7 +729,7 @@
    "blocker": "",
    "updated": "2026-12-30 19:22",
    "ts": 1798626120,
-   "age_min": 4717,
+   "age_min": 4723,
    "alive_pids": [],
    "yt_ids": [
     "9V6YvGprTQ4"
@@ -765,7 +762,7 @@
    "blocker": "",
    "updated": "2026-12-30 18:23",
    "ts": 1798622580,
-   "age_min": 4776,
+   "age_min": 4782,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -796,7 +793,7 @@
    "blocker": "",
    "updated": "2026-12-30 17:15",
    "ts": 1798618500,
-   "age_min": 4844,
+   "age_min": 4850,
    "alive_pids": [],
    "yt_ids": [
     "DqS8dCfQqlg"
@@ -829,7 +826,7 @@
    "blocker": "공개 여부는 사용자 답 대기",
    "updated": "2026-12-30 15:37",
    "ts": 1798612620,
-   "age_min": 4942,
+   "age_min": 4948,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -860,7 +857,7 @@
    "blocker": "",
    "updated": "2026-12-30 14:37",
    "ts": 1798609020,
-   "age_min": 5002,
+   "age_min": 5008,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -891,7 +888,7 @@
    "blocker": "",
    "updated": "2026-12-30 14:37",
    "ts": 1798609020,
-   "age_min": 5002,
+   "age_min": 5008,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -922,7 +919,7 @@
    "blocker": "전화 인증 안 됨",
    "updated": "2026-12-30 14:01",
    "ts": 1798606860,
-   "age_min": 5038,
+   "age_min": 5044,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -953,7 +950,7 @@
    "blocker": "",
    "updated": "2026-12-29 08:20",
    "ts": 1798500000,
-   "age_min": 6819,
+   "age_min": 6825,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -984,7 +981,7 @@
    "blocker": "",
    "updated": "2026-12-29 01:08",
    "ts": 1798474080,
-   "age_min": 7251,
+   "age_min": 7257,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1015,7 +1012,7 @@
    "blocker": "",
    "updated": "2026-12-28 22:53",
    "ts": 1798465980,
-   "age_min": 7386,
+   "age_min": 7392,
    "alive_pids": [],
    "yt_ids": [
     "WlVLh5mNz98"
@@ -1048,7 +1045,7 @@
    "blocker": "",
    "updated": "2026-12-28 13:53",
    "ts": 1798433580,
-   "age_min": 7926,
+   "age_min": 7932,
    "alive_pids": [],
    "yt_ids": [
     "uXJivyWXp_4",
@@ -1082,7 +1079,7 @@
    "blocker": "",
    "updated": "2026-12-28 12:10",
    "ts": 1798427400,
-   "age_min": 8029,
+   "age_min": 8035,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1111,7 +1108,7 @@
    "blocker": "",
    "updated": "2026-12-27 17:38",
    "ts": 1798360680,
-   "age_min": 9141,
+   "age_min": 9147,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1142,7 +1139,7 @@
    "blocker": "",
    "updated": "2026-12-27 16:22",
    "ts": 1798356120,
-   "age_min": 9217,
+   "age_min": 9223,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1173,7 +1170,7 @@
    "blocker": "",
    "updated": "2026-12-27 14:34",
    "ts": 1798349640,
-   "age_min": 9325,
+   "age_min": 9331,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1204,7 +1201,7 @@
    "blocker": "",
    "updated": "2026-12-27 13:58",
    "ts": 1798347480,
-   "age_min": 9361,
+   "age_min": 9367,
    "alive_pids": [],
    "yt_ids": [
     "ZhhE4nAL_Iw"
@@ -1237,7 +1234,7 @@
    "blocker": "",
    "updated": "2026-12-26 09:34",
    "ts": 1798245240,
-   "age_min": 11065,
+   "age_min": 11071,
    "alive_pids": [],
    "yt_ids": [
     "UvXW_NCVHmw"
@@ -1270,7 +1267,7 @@
    "blocker": "더듬검사 bad=1",
    "updated": "2026-12-24 22:31",
    "ts": 1798119060,
-   "age_min": 13168,
+   "age_min": 13174,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1301,7 +1298,7 @@
    "blocker": "",
    "updated": "2026-12-24 19:34",
    "ts": 1798108440,
-   "age_min": 13345,
+   "age_min": 13351,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1330,7 +1327,7 @@
    "blocker": "사용자 공개 지시 기다림(먼저 공개를 권하지 않음)",
    "updated": "2026-12-24 08:11",
    "ts": 1798067460,
-   "age_min": 14028,
+   "age_min": 14034,
    "alive_pids": [],
    "yt_ids": [
     "zz_cFDqquzw"
@@ -1363,7 +1360,7 @@
    "blocker": "",
    "updated": "2026-12-23 14:52",
    "ts": 1798005120,
-   "age_min": 15067,
+   "age_min": 15073,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1392,7 +1389,7 @@
    "blocker": "",
    "updated": "2026-12-22 22:16",
    "ts": 1797945360,
-   "age_min": 16063,
+   "age_min": 16069,
    "alive_pids": [],
    "yt_ids": [
     "PWFzKJp4LO0"
@@ -1425,7 +1422,7 @@
    "blocker": "",
    "updated": "2026-12-22 22:10",
    "ts": 1797945000,
-   "age_min": 16069,
+   "age_min": 16075,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1456,7 +1453,7 @@
    "blocker": "",
    "updated": "2026-12-22 13:49",
    "ts": 1797914940,
-   "age_min": 16570,
+   "age_min": 16576,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1487,7 +1484,7 @@
    "blocker": "",
    "updated": "2026-12-22 12:13",
    "ts": 1797909180,
-   "age_min": 16666,
+   "age_min": 16672,
    "alive_pids": [],
    "yt_ids": [
     "tu3DRgUJxc0"
@@ -1520,7 +1517,7 @@
    "blocker": "사용자 결정 대기: 소재 고르기 · 하루 2편 세팅 (242편 제목은 신청 뒤)",
    "updated": "2026-12-22 11:28",
    "ts": 1797906480,
-   "age_min": 16711,
+   "age_min": 16717,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1550,7 +1547,7 @@
    "blocker": "",
    "updated": "2026-12-21 16:16",
    "ts": 1797837360,
-   "age_min": 17863,
+   "age_min": 17869,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1581,7 +1578,7 @@
    "blocker": "",
    "updated": "2026-12-20 18:08",
    "ts": 1797757680,
-   "age_min": 19191,
+   "age_min": 19197,
    "alive_pids": [],
    "yt_ids": [
     "Jv4yMbchDgY"
@@ -1614,7 +1611,7 @@
    "blocker": "",
    "updated": "2026-12-20 17:23",
    "ts": 1797754980,
-   "age_min": 19236,
+   "age_min": 19242,
    "alive_pids": [],
    "yt_ids": [
     "dxaGfLqS8is"
@@ -1647,7 +1644,7 @@
    "blocker": "",
    "updated": "2026-12-20 12:52",
    "ts": 1797738720,
-   "age_min": 19507,
+   "age_min": 19513,
    "alive_pids": [],
    "yt_ids": [
     "ltYc-KBLHsY",
@@ -1681,7 +1678,7 @@
    "blocker": "",
    "updated": "2026-12-20 12:34",
    "ts": 1797737640,
-   "age_min": 19525,
+   "age_min": 19531,
    "alive_pids": [],
    "yt_ids": [
     "E0Ua1f9aHQM"
@@ -1714,7 +1711,7 @@
    "blocker": "",
    "updated": "2026-12-19 22:18",
    "ts": 1797686280,
-   "age_min": 20381,
+   "age_min": 20387,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1744,7 +1741,7 @@
    "blocker": "기존 녹음 인식 재점검 v030·056·060",
    "updated": "2026-12-19 21:36",
    "ts": 1797683760,
-   "age_min": 20423,
+   "age_min": 20429,
    "alive_pids": [],
    "yt_ids": [
     "1WyKKZFoLAQ"
@@ -1777,7 +1774,7 @@
    "blocker": "P1 rc=1",
    "updated": "2026-12-19 18:30",
    "ts": 1797672600,
-   "age_min": 20609,
+   "age_min": 20615,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1808,7 +1805,7 @@
    "blocker": "",
    "updated": "2026-12-19 17:52",
    "ts": 1797670320,
-   "age_min": 20647,
+   "age_min": 20653,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -1839,7 +1836,7 @@
    "blocker": "",
    "updated": "2026-12-19 11:51",
    "ts": 1797648660,
-   "age_min": 21008,
+   "age_min": 21014,
    "alive_pids": [],
    "yt_ids": [
     "5T7QMKxVZnA"
@@ -1871,7 +1868,7 @@
    "blocker": "",
    "updated": "2026-12-19 11:40",
    "ts": 1797648000,
-   "age_min": 21019,
+   "age_min": 21025,
    "alive_pids": [],
    "yt_ids": [
     "iF0vx-5YEsg"
@@ -1902,7 +1899,7 @@
    "blocker": "",
    "updated": "2026-12-19 08:49",
    "ts": 1797637740,
-   "age_min": 21190,
+   "age_min": 21196,
    "alive_pids": [],
    "yt_ids": [
     "Ha4DCOcS1OM"
@@ -1935,7 +1932,7 @@
    "blocker": "sched rc=2",
    "updated": "2026-12-18 14:51",
    "ts": 1797573060,
-   "age_min": 22268,
+   "age_min": 22274,
    "alive_pids": [],
    "yt_ids": [
     "5h0L1yPRX8E"
@@ -1968,7 +1965,7 @@
    "blocker": "",
    "updated": "2026-12-17 19:33",
    "ts": 1797503580,
-   "age_min": 23426,
+   "age_min": 23432,
    "alive_pids": [],
    "yt_ids": [
     "RpwnaY1TYHg"
@@ -2001,7 +1998,7 @@
    "blocker": "",
    "updated": "2026-12-17 18:50",
    "ts": 1797501000,
-   "age_min": 23469,
+   "age_min": 23475,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -2030,7 +2027,7 @@
    "blocker": "",
    "updated": "2026-12-17 18:38",
    "ts": 1797500280,
-   "age_min": 23481,
+   "age_min": 23487,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -2061,7 +2058,7 @@
    "blocker": "",
    "updated": "2026-12-16 23:58",
    "ts": 1797433080,
-   "age_min": 24601,
+   "age_min": 24607,
    "alive_pids": [],
    "yt_ids": [],
    "artifacts": {
@@ -2092,7 +2089,7 @@
    "blocker": "",
    "updated": "2026-12-16 11:50",
    "ts": 1797389400,
-   "age_min": 25329,
+   "age_min": 25335,
    "alive_pids": [],
    "yt_ids": [
     "CJ4BErh5NJ8"
