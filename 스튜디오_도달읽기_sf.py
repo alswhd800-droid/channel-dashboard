@@ -47,7 +47,7 @@ CHANNELS = {
     'UCycc1xkob7ZPZznuOGK19Eg': ('피치리포트', '@pitchreport_kr'),
     'UCrjSI-EYrWrxNUOEo06tS0w': ('몸리학', '@momrihak'),
     'UCXXfn98R1HsOQDEa1aHAmPg': ('스튜디오K', '@studiok_tv'),
-    'UCFV6V_maFvbULk6EZJ1DLiQ': ('종이인류', '@종이인류'),
+    'UCFV6V_maFvbULk6EZJ1DLiQ': ('이 차 왜 이래', '@이차왜이래'),
     'UCbVskN7P3vwHhL2UNrfzB6A': ('플레이트미디어', None),   # 다른 구글 계정(현우)
     'UCD4gH0QN5TSpbjYrjWECl4g': ('깨진 알리바이', '@깨진알리바이'),
 }
