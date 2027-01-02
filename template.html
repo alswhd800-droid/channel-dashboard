@@ -427,6 +427,109 @@ a.item:hover .t { color: var(--accent); }
   .hsearch { width: 100%; }
 }
 </style>
+<style id="new-look">
+/* ── 한눈에 보는 화면(2027-01-03) — 색·글꼴은 위 것을 그대로 쓴다 ── */
+.ph { align-items: center; margin-bottom: 16px; } .ph h1 { font-size: 24px; }
+.n-at { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.n-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; } .n-h h2 { font-size: 16px; }
+.n-h .tc { margin-left: 0; } .n-h > h2 + .tc { margin-right: auto; } main > .n-h { margin: 24px 0 12px; }
+.tc { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); border: 0; display: inline-block; }
+a.tc { display: flex; padding: 10px 0; border-radius: 0; background: none; font-weight: 400; color: inherit; border-top: 1px solid var(--line); }
+.tc.bad { background: var(--down-soft); color: var(--down); } .tc.good { background: var(--up-soft); color: var(--up); } .tc.blue { background: var(--accent-soft); color: var(--accent); }
+.n-more { color: var(--ink-2); font-size: 13px; font-weight: 600; } .n-more:hover { color: var(--accent); }
+.n-chg { font-size: 12.5px; font-weight: 680; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; } .n-chg.up { color: var(--up); } .n-chg.down { color: var(--down); }
+.n-sp rect { fill: var(--line-2); } .n-sp rect.on { fill: var(--accent); } .n-sp .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .n-sp .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.n-sp { display: block; flex: none; max-width: 100%; }
+.n-ini { display: grid; place-items: center; font-weight: 700; color: var(--ink-2); font-size: 13px; }
+.n-leg, .n-leg2 { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+.n-leg i, .n-leg2 i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); margin-left: 7px; } .n-leg i.old { background: var(--line-2); }
+
+/* 오늘 */
+.n-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.n-kpi { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; min-height: 118px; } .n-kpi:hover { border-color: var(--line-2); }
+.n-kpi .k { font-size: 13px; font-weight: 620; color: var(--ink-2); } .n-kpi .v { font-size: 30px; font-weight: 790; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; } .n-kpi .v small { font-size: 16px; font-weight: 680; margin-left: 2px; }
+.n-kpi .s { font-size: 12.5px; color: var(--ink-2); margin-top: auto; } .n-kpi .n-sp { position: absolute; right: 16px; top: 18px; width: 84px; height: auto; }
+.n-kpi.hot { background: var(--down-soft); border-color: color-mix(in srgb, var(--down) 30%, transparent); } .n-kpi.hot .v { color: var(--down); }
+.n-dots { position: absolute; right: 16px; top: 20px; display: flex; flex-wrap: wrap; gap: 4px; width: 88px; justify-content: flex-end; } .n-dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.6px var(--accent); } .n-dots i.on { background: var(--accent); }
+.n-als { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.n-al { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 5px 13px 5px 6px; border-radius: 99px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); } .n-al .av { width: 22px; height: 22px; } .n-al.bad { background: var(--down-soft); border-color: color-mix(in srgb, var(--down) 30%, transparent); padding-left: 13px; }
+.n-two { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; } .n-side { display: grid; gap: 14px; min-width: 0; }
+.n-ch { display: grid; grid-template-columns: 34px 142px minmax(0, 1fr) 84px 30px; gap: 14px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; } .n-ch:hover { background: var(--surface-2); }
+.nm { min-width: 0; } .nm b { display: block; font-weight: 680; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nm small { display: block; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nm em { font-style: normal; font-weight: 680; }
+.n-ch .n-sp { width: 100%; height: 32px; } .n-ch .nu { text-align: right; } .n-ch .nu b { display: block; font-size: 15.5px; font-weight: 760; line-height: 1.3; font-variant-numeric: tabular-nums; } .n-ch .grade { padding: 2px 0; }
+.n-tls { display: flex; flex-direction: column; } .n-day { font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding: 12px 0 4px; } .n-day:first-child { padding-top: 0; }
+.n-tl { display: grid; grid-template-columns: 42px 12px 24px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 6px 0; font-size: 13.5px; position: relative; } .n-tl:hover span { color: var(--accent); }
+.n-tl time { font-variant-numeric: tabular-nums; font-weight: 680; font-size: 13px; } .n-tl .av { width: 24px; height: 24px; font-size: 11px; } .n-tl > span:last-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .n-tl em { font-style: normal; font-size: 12px; color: var(--muted); }
+.n-tl > i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--accent); background: var(--surface); } .n-tl.ok > i { background: var(--up); box-shadow: none; } .n-tl.ok { color: var(--muted); }
+.n-bat { display: grid; grid-template-columns: 108px minmax(0, 1fr) 56px; gap: 12px; align-items: center; padding: 7px 0; font-size: 13.5px; } .n-bat b { text-align: right; font-weight: 720; font-variant-numeric: tabular-nums; white-space: nowrap; } .n-bat small { grid-column: 2; color: var(--muted); font-size: 12px; margin-top: -6px; }
+.n-bar { height: 10px; border-radius: 99px; background: var(--surface-3); overflow: hidden; display: block; } .n-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); } .n-bar.done i { background: var(--up); } .n-bar.none { background: none; }
+.n-bat.warn .n-bar i { background: var(--warn); } .n-bat.bad .n-bar i { background: var(--down); } .n-bat.bad b { color: var(--down); }
+.n-ai { max-width: 720px; } .n-ai .n-bat { padding: 12px 0; grid-template-columns: 130px minmax(0, 1fr) 92px; border-top: 1px solid var(--line); } .n-ai .n-bat:first-child { border-top: 0; }
+
+/* 영상 카드 */
+.n-vg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; } .n-vc { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.n-vc .th { position: relative; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; background: var(--surface-3); display: block; } .n-vc img { width: 100%; height: 100%; object-fit: cover; } .n-vc:hover .tt { color: var(--accent); }
+.n-vc .th b { position: absolute; left: 7px; top: 7px; background: rgba(17,24,39,.86); color: #fff; font-size: 12px; font-weight: 720; padding: 2px 8px; border-radius: 6px; } .n-vc .th i { position: absolute; right: 7px; bottom: 7px; background: rgba(0,0,0,.78); color: #fff; font-size: 11px; font-weight: 620; font-style: normal; padding: 1px 5px; border-radius: 4px; }
+.n-vc .tt { font-size: 13.5px; font-weight: 640; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .n-vc .mt { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); } .n-vc .mt > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .n-vc .mt .av { width: 18px; height: 18px; } .n-vc .mt em { font-style: normal; margin-left: auto; color: var(--ink-2); font-weight: 640; white-space: nowrap; }
+.n-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; } .n-tools .hsearch { margin-left: auto; } .n-morebtn { display: flex; margin: 22px auto 0; padding: 9px 18px; font-size: 13.5px; }
+
+/* 제작 */
+.n-sum { margin-bottom: 14px; } .n-stack { display: flex; gap: 2px; height: 16px; } .n-stack i { border-radius: 4px; min-width: 6px; } .bad > i, i.bad { background: var(--down); } i.good { background: var(--up); } i.blue { background: var(--accent); } i.done { background: var(--ink-2); } i.off { background: var(--line-2); }
+.n-keys { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 13px; color: var(--ink-2); } .n-keys span { display: inline-flex; align-items: center; gap: 6px; } .n-keys i { width: 10px; height: 10px; border-radius: 3px; } .n-keys b { color: var(--ink); font-size: 16px; font-weight: 760; }
+.n-eps, .n-fold, main > .card + .card { margin-top: 14px; } .n-eps + .n-fold, .bar + .n-eps { margin-top: 14px; }
+.n-ep summary { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 86px; gap: 12px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; cursor: pointer; list-style: none; } .n-ep summary::-webkit-details-marker, .n-fold summary::-webkit-details-marker, .n-in summary::-webkit-details-marker { display: none; } .n-ep summary:hover { background: var(--surface-2); }
+.n-ep.hot .nm small { color: var(--down); } .n-ago { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; } .n-ago .live-dot { margin-right: 6px; }
+.n-st { display: flex; gap: 3px; } .n-st i { font-style: normal; font-size: 11.5px; font-weight: 620; padding: 3px 8px; background: var(--surface-2); color: var(--muted); } .n-st i:first-child { border-radius: 7px 0 0 7px; } .n-st i:last-child { border-radius: 0 7px 7px 0; } .n-st.no { visibility: hidden; } .n-st i.on { background: var(--up-soft); color: var(--up); }
+.n-ep .in { padding: 4px 8px 14px 44px; font-size: 13.5px; } .n-ep .in p { margin: 0 0 6px; line-height: 1.55; } .n-ep .in em, .n-in p em { font-style: normal; font-weight: 700; color: var(--muted); margin-right: 8px; font-size: 12px; } .n-ep .ep-acts { margin-top: 10px; }
+.n-fold summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 15px; } .n-fold summary::after, .n-in summary::after { content: "펼치기"; margin-left: auto; font-size: 13px; color: var(--ink-2); font-weight: 600; } .n-fold[open] > summary::after, .n-in[open] > summary::after { content: "접기"; } .n-fold[open] > summary { margin-bottom: 10px; }
+.n-cg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .n-cg .who .pill { margin-left: auto; } .n-cg .who .n { font-size: 14.5px; } .n-3 { display: grid; grid-template-columns: repeat(3, 1fr); margin: 14px 0; text-align: center; font-size: 12px; color: var(--ink-2); } .n-3 span + span { border-left: 1px solid var(--line); } .n-3 b { display: block; font-size: 20px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; } .n-3 .down b { color: var(--down); } .n-3 .up b { color: var(--up); }
+.n-cl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .n-cl > * { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); min-width: 0; } .n-cl > *:hover { border-color: var(--line-2); background: var(--surface-2); } .n-cl b { display: block; font-size: 13.5px; font-weight: 660; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .n-cl small { display: block; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n-in { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; } .n-in summary { display: flex; cursor: pointer; font-weight: 660; } .n-in p { margin: 8px 0 0; color: var(--ink-2); }
+.n-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .n-row .nm { flex: 1; } .n-row > small { color: var(--muted); font-size: 12px; white-space: nowrap; } .n-row .av { width: 24px; height: 24px; }
+
+/* 채널 — 색칸 표 */
+.n-mr { display: grid; grid-template-columns: 30px minmax(0, 150px) 62px repeat(5, minmax(0, 72px)) minmax(0, 1fr); gap: 4px; align-items: center; padding: 3px 0; } .n-mr .av { width: 28px; height: 28px; } .n-mr .nm { font-weight: 680; font-size: 14px; padding-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n-mr.hd { font-size: 12.5px; color: var(--ink-2); text-align: center; padding-bottom: 6px; } .n-mr .sc { text-align: center; } .n-mr .sc b { font-size: 19px; font-weight: 780; font-variant-numeric: tabular-nums; } .n-mr .sc small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.n-mr .c { height: 38px; border-radius: 7px; display: grid; place-items: center; font-weight: 680; font-size: 13.5px; font-variant-numeric: tabular-nums; } .n-mr:hover .nm { color: var(--accent); } .n-mr .why { padding-left: 16px; font-size: 13px; color: var(--ink-2); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c.g, .n-leg2 i.g { background: color-mix(in srgb, var(--up) 26%, var(--surface)); } .c.m, .n-leg2 i.m { background: var(--surface-2); } .c.w, .n-leg2 i.w { background: color-mix(in srgb, var(--warn) 30%, var(--surface)); } .c.b, .n-leg2 i.b { background: color-mix(in srgb, var(--down) 38%, var(--surface)); } .c.na { color: var(--muted); font-weight: 400; } .n-leg2 i.m { box-shadow: inset 0 0 0 1px var(--line-2); }
+
+/* 일정 */
+.n-gr { display: grid; grid-template-columns: 150px repeat(14, minmax(0, 1fr)) 76px; gap: 4px; align-items: center; padding: 2px 0; } .n-gr.hd { font-size: 12.5px; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; } .n-gr.hd small { display: block; font-size: 11px; color: var(--muted); } .n-gr.hd .td { color: var(--accent); font-weight: 760; }
+.n-gr .nm { display: flex; align-items: center; gap: 8px; } .n-gr .nm .av { width: 26px; height: 26px; } .n-gr .nm b { font-size: 13.5px; } .n-gr > i { font-style: normal; height: 32px; border-radius: 7px; background: var(--surface-2); display: grid; place-items: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; } .n-gr > i[data-sd] { cursor: pointer; }
+.n-gr > i.pub { background: var(--accent); color: #fff; } .n-gr > i.rsv { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); } .n-gr > i.td:not(.pub):not(.rsv) { background: var(--accent-soft); } .n-gr .q { font-size: 12px; color: var(--ink-2); text-align: right; white-space: nowrap; } .n-gr .q em { font-style: normal; color: var(--warn); font-weight: 700; }
+.n-leg2 i.rsv { background: none; box-shadow: inset 0 0 0 2px var(--accent); } .n-cal2 { margin-bottom: 14px; }
+
+/* 수익 */
+.n-ad a { display: grid; grid-template-columns: 32px 140px minmax(0, 1fr) 150px; gap: 14px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; } .n-ad a:hover { background: var(--surface-2); } .n-ad a > b { font-weight: 680; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .n-ad .n-bar { height: 12px; } .n-ad .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .n-ad .r small { color: var(--muted); font-size: 12.5px; margin-left: 8px; }
+
+.n-rev + .n-rev { margin-top: 14px; } .n-rev .who { margin-bottom: 12px; } .n-rev .nu { margin-left: auto; display: inline-flex; align-items: baseline; gap: 8px; } .n-rev .nu b { font-size: 22px; font-weight: 780; font-variant-numeric: tabular-nums; } .n-rev .nu small { color: var(--muted); font-size: 12.5px; }
+
+.n-none { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 13px; color: var(--ink-2); } .n-none .av { width: 26px; height: 26px; }
+
+/* 채널 상세·빌려 쓰는 옛 화면 — 설명 글은 접는다 */
+body[data-p="ch"] .card-h .hint, body[data-p="hunt"] .hunt-sub, body[data-p="hunt"] .yt-s, body[data-p="hunt"] .note { display: none; }
+.rowcard.n-tap { cursor: pointer; } .rowcard.n-tap .bd, .rowcard.n-tap .ev { display: none; } .rowcard.n-tap.open .bd, .rowcard.n-tap.open .ev { display: block; } .rowcard.n-tap .hd { flex-wrap: nowrap; } .rowcard.n-tap .hd::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 17px; line-height: 1; } .rowcard.n-tap.open .hd::after { content: "−"; }
+
+.n-rm2 { display: none; } .n-cg .n-sp { width: 100%; height: 36px; }
+@media (max-width: 1120px) { .n-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .n-two { grid-template-columns: minmax(0, 1fr); } .n-side { display: contents; } .n-o1 { order: -1; } .n-vg, .n-cg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  /* 메뉴를 아래쪽에 모두 보이게 */
+  .side { position: fixed; inset: auto 0 0 0; top: auto; width: 100%; height: auto; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); overflow: visible; z-index: 40; } .side .brand { display: none; }
+  .nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; width: 100%; } .nav a { position: relative; flex-direction: column; gap: 3px; padding: 6px 0 4px; font-size: 11.5px; font-weight: 620; justify-content: center; } .nav a.on { background: none; } .nav svg { width: 22px; height: 22px; }
+  .nbadge { position: absolute; top: 4px; left: calc(50% + 8px); margin: 0; width: 9px; height: 9px; padding: 0; font-size: 0; border: 2px solid var(--surface); box-sizing: content-box; } .nbadge.bad { background: var(--down); } .nbadge.warn { background: var(--warn); } .nbadge.blue { background: var(--accent); } .nbadge.good { background: var(--up); }
+  .n-pc, .n-rm1 { display: none; } .n-rm2 { display: inline; }
+  main { padding: 16px 14px calc(92px + env(safe-area-inset-bottom)); } #toast { bottom: 84px; } .ph { margin-bottom: 12px; flex-wrap: nowrap; } .ph h1 { font-size: 22px; } .tabs { margin-bottom: 14px; } .tabs button { padding: 9px 11px; }
+  .n-kpis { gap: 10px; } .n-kpi { padding: 13px 14px; min-height: 104px; } .n-kpi .v { font-size: 25px; } .n-kpi .n-sp { width: 54px; right: 12px; top: 14px; } .n-dots { width: 54px; right: 12px; top: 14px; gap: 3px; } .n-dots i { width: 7px; height: 7px; }
+  .n-ch { grid-template-columns: 32px minmax(0, 1fr) 84px 66px; gap: 10px; } .n-ch .n-sp { height: 28px; } .n-ch .grade { display: none; } .n-tl { padding: 8px 0; }
+  .n-vg { gap: 16px 10px; } .n-vc .tt { font-size: 13px; } .n-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .n-tools > * { width: 100%; min-width: 0; margin: 0; } .n-tools .seg { order: 1; flex-wrap: nowrap; } .n-tools .seg button { flex: 1; padding: 5px 2px; } .n-tools #n-vper { order: 2; } .n-tools .hsearch { order: 3; grid-column: 1 / -1; }
+  .n-st.no { display: none; } .funnel4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .funnel4 .st { padding: 12px 13px; } .funnel4 .st .v { font-size: 21px; } .chead { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px 12px; } .chead .links { grid-column: 1 / -1; margin: 0; }
+  .n-ep summary { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 10px; } .n-st { grid-column: 2 / -1; grid-row: 2; } .n-st i { flex: 1; text-align: center; padding: 2px 0; font-size: 11px; } .n-ep .in { padding-left: 8px; } .bar .hsearch { flex: 1; width: auto; min-width: 0; } .bar select { max-width: 50%; }
+  .n-cg { grid-template-columns: minmax(0, 1fr); } .n-keys { gap: 6px 16px; }
+  .n-mr { grid-template-columns: 26px minmax(0, 1fr) 34px repeat(5, 36px); gap: 3px; } .n-mr .av { width: 26px; height: 26px; } .n-mr .nm { font-size: 12.5px; padding-left: 5px; white-space: normal; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .n-mr .why { display: none; } .n-mr .c { height: 36px; font-size: 12.5px; } .n-mr .sc b { font-size: 15.5px; } .n-mr .sc small { display: none; } .n-mr.hd { font-size: 11.5px; }
+  .n-gr { grid-template-columns: 84px repeat(10, minmax(0, 1fr)); gap: 3px; } .n-gr .pc, .n-gr .q { display: none; } .n-gr .nm { gap: 5px; } .n-gr .nm .av { width: 22px; height: 22px; } .n-gr .nm b { font-size: 11.5px; white-space: normal; line-height: 1.15; } .n-gr > i { height: 30px; font-size: 12px; } .n-gr.hd { font-size: 11.5px; }
+  .n-ad a { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 5px 10px; } .n-ad .n-bar { grid-column: 2 / -1; grid-row: 2; height: 9px; } .n-ai .n-bat { grid-template-columns: 104px minmax(0, 1fr) 76px; }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1813,6 +1916,268 @@ document.addEventListener("keydown", e => {
   if (keys[e.key]) { location.hash = keys[e.key]; return; }
   if (e.key === "/") { const inp = $("input[type=search]"); if (inp) { e.preventDefault(); inp.focus(); } }
 });
+/* ───────── 한눈에 보는 화면(2027-01-03) — 글 대신 숫자·막대·색칸. 위 화면들을 바꿔 끼우고, 오류가 나면 그 화면만 옛 모양으로 보인다 ───────── */
+if (D) (() => {
+  const 옛 = { pageHome, pageStudio, pageDiagAll, pageSchedule, pageContent, pageOps, pageChannel, render };
+  const 오늘날 = kstNow().slice(0, 10);
+
+  /* ── 자료 바로잡기 ── */
+  if (D.schedule && D.schedule.items) D.schedule.items = D.schedule.items.filter(x => x.t.slice(0, 10) <= addDay(오늘날, 60));   // 연도가 잘못 붙어 열 달 뒤로 간 지난 일정
+  // 하루 조회수: 유튜브 공식 통계가 있는 날은 그 값, 아직 안 나온 최근 며칠은 영상별로 늘어난 수의 합(채널 전체 숫자는 하루쯤 늦게 올라와 들쭉날쭉하다)
+  CH.forEach(c => { const s = ser(c.name), A = aud(c.name); if (!s || !s.views) return; const 공식 = Object.fromEntries(((A && A.daily && A.daily.rows) || []).map(r => [r[0], r[1]]));
+    s.views = dates().map((d, i) => { const a = (s.shorts || [])[i], b = (s.long || [])[i]; return 공식[d] != null ? 공식[d] : a == null && b == null ? s.views[i] : Math.max(0, (a || 0) + (b || 0)); }); });
+  S.sch = "all"; S.stype = "all"; if (S.schtab === "strip") S.schtab = "up";
+  const 짧은이름 = { home: "오늘", studio: "제작", diag: "채널", schedule: "일정", videos: "영상", money: "수익" };
+  MENU.forEach(m => { m[2] = 짧은이름[m[0]] || m[2]; });
+  const 끝칸 = dates().at(-1) === (D.updated || "").slice(0, 10) ? -1 : undefined;      // 아직 안 끝난 오늘은 비교에서 뺀다
+  const 줄 = (n, k) => ((ser(n) || {})[k] || []).slice(0, 끝칸);
+  const 채움 = a => { let p = null; return a.map(v => v == null ? p : (p = v)); };
+
+  /* ── 작은 부품 ── */
+  const 화살 = (n, 글) => `<span class="n-chg ${n > 0 ? "up" : n < 0 ? "down" : ""}">${n > 0 ? "▲" : n < 0 ? "▼" : ""} ${글}</span>`;
+  const 변화 = (a, b) => {
+    if (!b) return a ? '<span class="n-chg">새로 시작</span>' : "";
+    const r = a / b;
+    if (r >= 20 || (b < 100 && a > b)) return 화살(1, man(a - b));
+    return r >= 3 ? 화살(1, `${r >= 10 ? Math.round(r) : r.toFixed(1)}배`) : 화살(Math.round((r - 1) * 100), `${Math.abs(Math.round((r - 1) * 100))}%`);
+  };
+  const 막대들 = (v, w = 96, h = 28) => {
+    const a = v.map(x => Math.max(0, x || 0)), hi = Math.max(...a, 1), s = w / a.length, b = Math.max(2, s * 0.62);
+    return `<svg class="n-sp" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none" aria-hidden="true">${a.map((x, i) => { const y = Math.max(1.5, x / hi * h); return `<rect x="${(i * s + (s - b) / 2).toFixed(1)}" y="${(h - y).toFixed(1)}" width="${b.toFixed(1)}" height="${y.toFixed(1)}" rx="1.5" class="${i >= a.length - 7 ? "on" : ""}"/>`; }).join("")}</svg>`;
+  };
+  const 선 = (v, w = 96, h = 28) => {
+    const a = 채움(v).filter(x => x != null); if (a.length < 2) return "";
+    const lo = Math.min(...a), hi = Math.max(...a), d = hi - lo || 1, p = a.map((x, i) => [i / (a.length - 1) * (w - 6) + 3, h - 4 - (x - lo) / d * (h - 8)]);
+    return `<svg class="n-sp" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="M${p.map(q => q.map(z => z.toFixed(1)).join(",")).join("L")}" class="ln"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1].toFixed(1)}" r="3" class="pt"/></svg>`;
+  };
+  const 찾 = n => CH.find(c => c.name === n);
+  const 얼굴 = n => { const c = 찾(n); return c && c.thumb ? avatar(c.thumb) : `<span class="av n-ini">${esc(String(n || "?").slice(0, 1))}</span>`; };
+  const 자름 = (t, n) => { t = String(t || "").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
+  const 편이름 = s => String(s || "").replace(/^\d{1,4}[-_ ]+/, "").replace(/_?\d{4}-\d{2}-\d{2}_?/g, " ").replace(/_/g, " ").trim() || String(s || "");
+  const 칸제목 = (t, r = "") => `<div class="n-h"><h2>${t}</h2>${r}</div>`;
+  const 기준 = () => `<span class="n-at">${esc((D.updated || "").slice(5, 16).replace("-", "/"))} 기준</span>`;
+  const 맞춤 = () => localBridge ? '<button type="button" class="btn" data-sync="1">새로고침</button>' : "";
+  const 몸만 = 글 => { const i = 글.indexOf('<div class="tabs">'); if (i < 0) return 글; return 글.slice(글.indexOf("</div>", i) + 6); };
+  const 탭 = (이름, 것, 켬) => `<div class="tabs">${것.map(([k, l, n]) => `<button type="button" data-${이름}="${k}" class="${켬 === k ? "on" : ""}">${l}${n ? `<span class="tc ${n[1] || ""}">${n[0]}</span>` : ""}</button>`).join("")}</div>`;
+  const 접기 = (제목, 수, 몸) => `<details class="card n-fold"><summary><b>${제목}</b><span class="tc">${수}</span></summary>${몸}</details>`;
+
+  /* ── 영상 카드 ── */
+  const 영상카드 = (v, 딱지) => `<a class="n-vc" href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(v.title)}">
+      <span class="th"><img src="${esc(v.thumb || `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`)}" alt="" loading="lazy" referrerpolicy="no-referrer">${딱지 ? `<b>${딱지}</b>` : ""}${v.dur ? `<i>${dur(v.dur)}</i>` : ""}</span>
+      <span class="tt">${esc(v.title)}</span><span class="mt">${찾(v.ch) ? 얼굴(v.ch) : ""}<span>${esc(v.ch)}</span><em>${man(v.views)}회</em></span></a>`;
+
+  /* ── AI 남은 양(배터리처럼) ── */
+  const 에이아이 = () => ((D.ai && D.ai.items) || []).map(i => {
+    const 이름 = `${i.name} ${i.kind === "pct" ? (i.short && !i.stale ? "5시간" : /주간/.test(i.label || "") ? "일주일" : i.app === "목소리" ? "목소리" : "") : "그림"}`.trim();
+    if (i.kind !== "pct") return { 이름, 글: i.blocked ? "막힘" : `오늘 ${full(i.today || 0)}장`, 막힘: i.blocked };
+    if (i.err || i.stale) return { 이름, 글: "확인 안 됨", 꺼짐: true };
+    const 남 = Math.max(0, Math.round(100 - (+i.used || 0)));
+    return { 이름, 남, 글: `${남}%`, 다시: i.reset ? i.reset.slice(5).replace("-", "/") : "", 색: 남 < 10 ? "bad" : 남 < 25 ? "warn" : "" };
+  });
+  const 배터리 = (다시도 = false) => {
+    const L = 에이아이().filter(x => 다시도 || (!x.꺼짐 && (x.남 != null || x.막힘)));
+    return L.map(x => `<div class="n-bat ${x.색 || ""} ${x.막힘 ? "bad" : ""}"><span>${esc(x.이름)}</span>${x.남 != null ? `<span class="n-bar"><i style="width:${Math.max(2, x.남)}%"></i></span>` : '<span class="n-bar none"></span>'}<b>${esc(x.글)}</b>${다시도 && x.다시 ? `<small>${esc(x.다시)}에 다시 참</small>` : ""}</div>`).join("");
+  };
+
+  /* ───────── 오늘 ───────── */
+  function 오늘화면() {
+    let a7 = 0, b7 = 0, 늘 = 0;
+    const 날수 = dates().slice(0, 끝칸).length, 합 = Array(날수).fill(0), 구합 = Array(날수).fill(0);
+    const R = CH.map(c => {
+      const v = 줄(c.name, "views"), g = 채움(줄(c.name, "subs")), a = sum(v.slice(-7)), b = sum(v.slice(-14, -7));
+      a7 += a; b7 += b; v.forEach((x, i) => { 합[i] += x || 0; }); g.forEach((x, i) => { 구합[i] += x || 0; });
+      const 처음 = g.slice(-8).find(x => x != null), d = c.hidden || 처음 == null ? null : c.subs - 처음; 늘 += d || 0;
+      return { c, a, b, d, v: v.slice(-14), dg: diagOf(c.name) || {} };
+    }).sort((x, y) => y.a - x.a);
+    const 볼것 = PROD_EPS.filter(e => e.attention).length, 도는 = PROD_EPS.filter(e => e.status === "실행중").length;
+    const 올린 = (D.videos || []).filter(v => v.published === 오늘날 && v.public !== false).map(v => ({ 때: v.hm || "", ch: v.ch, 글: v.title, url: v.url, 됨: true }));
+    const 앞 = upcoming().map(x => ({ 날: x.t.slice(0, 10), 때: x.t.slice(11), ch: x.ch, 글: x.ep, url: x.id ? `https://studio.youtube.com/video/${x.id}/edit` : "" }));
+    const 오늘것 = 올린.concat(앞.filter(x => x.날 === 오늘날)).sort((p, q) => p.때.localeCompare(q.때)), 내일것 = 앞.filter(x => x.날 === addDay(오늘날, 1));
+    const 타일 = (k, v, s, 그림, href, cls = "") => `<a class="card n-kpi ${cls}" href="${href}"><span class="k">${k}</span><b class="v">${v}</b><span class="s">${s}</span>${그림}</a>`;
+    const 쉼 = CAD_ROWS.filter(r => r.late && !r.booked && 찾(r.name)).map(r => `<a class="n-al warn" href="#schedule">${얼굴(r.name)}${esc(r.name)} <b>${Math.round(r.since)}일째 쉬는 중</b></a>`);
+    const 모자 = 에이아이().filter(x => x.막힘 || x.색 === "bad").map(x => `<a class="n-al bad" href="#money/ai">${esc(x.이름)} <b>${x.막힘 ? "막힘" : x.글 + " 남음"}</b></a>`);
+    const 일줄 = x => `<a class="n-tl ${x.됨 ? "ok" : ""}" href="${esc(x.url || "#schedule")}" ${x.url ? 'target="_blank" rel="noopener"' : ""} title="${esc(x.글)}"><time>${esc(x.때)}</time><i></i>${얼굴(x.ch)}<span>${esc(x.글)}</span></a>`;
+    const 지금 = kstNow().slice(11), 뜬 = (D.videos || []).filter(v => v.public !== false && v.age <= 21 && (v.gain || 0) > 0).sort((x, y) => y.gain - x.gain).slice(0, 4);
+    const 남은 = 오늘것.filter(x => !x.됨);
+    return ph("오늘", "", 기준() + 맞춤())
+      + `<div class="n-kpis">
+        ${타일("구독자", full((D.totals || {}).subs), `7일 ${화살(늘, full(Math.abs(늘)))}`, 선(구합.slice(-30)), "#diag")}
+        ${타일("7일 조회수", man(a7), `지난주보다 ${변화(a7, b7)}`, 막대들(합.slice(-14)), "#videos")}
+        ${타일("오늘 올릴 영상", `${오늘것.length}<small>개</small>`, 오늘것.length ? `${오늘것.length - 남은.length}개 올림${남은[0] ? ` · 다음 ${esc(남은[0].때)}` : ""}` : "없음", 오늘것.length ? `<span class="n-dots">${오늘것.slice(0, 14).map(x => `<i class="${x.됨 ? "on" : ""}"></i>`).join("")}</span>` : "", "#schedule")}
+        ${타일("내가 볼 것", `${볼것}<small>개</small>`, 도는 ? `지금 ${도는}편 만드는 중` : "도는 일 없음", "", "#studio", 볼것 ? "hot" : "")}
+      </div>`
+      + (쉼.length || 모자.length ? `<div class="n-als">${모자.concat(쉼).join("")}</div>` : "")
+      + `<div class="n-two"><div class="card n-chs">${칸제목("채널별 조회수", '<span class="n-leg"><i class="old"></i>지난주<i></i>이번 주</span>')}
+          ${R.map(({ c, a, b, d, v, dg }) => `<a class="n-ch" href="#ch/${encodeURIComponent(c.name)}">${avatar(c.thumb)}<span class="nm"><b>${esc(c.name)}</b><small>구독 ${c.hidden ? "비공개" : man(c.subs)}${d ? ` <em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${man(Math.abs(d))}</em>` : ""}</small></span>${막대들(v, 260, 32)}<span class="nu"><b>${man(a)}</b>${변화(a, b)}</span><span class="grade ${esc(dg.grade || "")}">${esc(dg.grade || "·")}</span></a>`).join("")}</div>
+        <div class="n-side">
+          <div class="card n-o1">${칸제목("오늘 올라가는 영상", '<a class="n-more" href="#schedule">전체</a>')}
+            <div class="n-tls">${오늘것.map(일줄).join("") || '<div class="empty">오늘은 없어요</div>'}${내일것.length ? `<div class="${남은.length < 3 ? "" : "n-pc"}"><div class="n-day">내일</div>${내일것.slice(0, 4).map(일줄).join("")}</div>` : ""}</div></div>
+          <div class="card n-o3">${칸제목("AI 남은 양", '<a class="n-more" href="#money/ai">전체</a>')}${배터리()}</div>
+        </div></div>`
+      + (뜬.length ? `${칸제목("어제 가장 많이 본 영상", '<a class="n-more" href="#videos">전체</a>')}<div class="n-vg">${뜬.map(v => 영상카드(v, `+${man(v.gain)}`)).join("")}</div>` : "");
+  }
+
+  /* ───────── 제작 ───────── */
+  const 단계칸 = e => { const a = e.artifacts || {}; return [["대본", a.script], ["썸네일", a.thumb], ["영상", a.video], ["업로드", (e.yt_ids || []).length > 0]]; };
+  function 편줄(e, 종류) {
+    const yt = (e.yt_ids || [])[0], 칸 = 단계칸(e);
+    const 속 = 종류 === "볼것" ? String(e.blocker || e.attention_reason || e.next || "").split(/\. | → /)[0] : "", 편 = !/^(채널정보|제작규칙)|채널 공통/.test(e.ep);
+    return `<details class="n-ep ${종류 === "볼것" ? "hot" : ""}"><summary>${얼굴(e.ch)}<span class="nm"><b>${esc(편이름(e.ep))}</b><small>${esc(속 ? 자름(속, 60) : e.ch)}</small></span>
+        <span class="n-st ${편 ? "" : "no"}" aria-label="${esc(칸.map(([l, v]) => `${l} ${v ? "됨" : "아직"}`).join(", "))}">${칸.map(([l, v]) => `<i class="${v ? "on" : ""}">${l}</i>`).join("")}</span><span class="n-ago">${e.status === "실행중" ? '<span class="live-dot"></span>' : ""}${esc(agoTs(e.ts) || "")}</span></summary>
+      <div class="in"><p><em>지금</em>${esc(e.stage)}</p>${e.next ? `<p><em>다음</em>${esc(e.next)}</p>` : ""}${e.blocker ? `<p class="down"><em>막힘</em>${esc(e.blocker)}</p>` : ""}
+        <div class="ep-acts"><button type="button" class="btn sm" data-copy="${esc(e.resume_prompt)}">이어서 시킬 말 복사</button>${localBridge ? `<button type="button" class="btn sm" data-open="${esc(e.rel)}">폴더 열기</button>` : ""}${yt ? `<a class="btn sm" href="https://youtu.be/${esc(yt)}" target="_blank" rel="noopener">영상 보기</a>` : ""}</div></div></details>`;
+  }
+  function 제작화면(강제 = null) {
+    if (강제) { S.sttab = 강제; remember(); }
+    const 켬 = ["eps", "chs", "local"].includes(S.sttab) ? S.sttab : "eps", 모두 = PROD_EPS, 볼수 = 모두.filter(e => e.attention).length;
+    let 몸 = "";
+    if (켬 === "eps") {
+      const q = stQ.trim().toLowerCase(), 이름들 = [...new Set(모두.map(e => e.ch))];
+      if (S.stch !== "all" && !이름들.includes(S.stch)) S.stch = "all";
+      const L = 모두.filter(e => (S.stch === "all" || e.ch === S.stch) && (!q || (e.ep + e.ch + e.stage + e.next).toLowerCase().includes(q)));
+      const 하루 = e => (Date.now() / 1000 - (e.ts || 0)) < 86400;
+      const 무 = [["볼것", "내가 볼 것", L.filter(e => e.attention), "bad"], ["도는", "지금 만드는 중", L.filter(e => !e.attention && e.status === "실행중"), "good"],
+        ["진행", "오늘 손댄 편", L.filter(e => !e.attention && e.status === "진행중" && 하루(e)), "blue"], ["끝", "올렸거나 예약됨", L.filter(e => !e.attention && e.status === "예약완료"), "done"],
+        ["멈춤", "멈춘 편", L.filter(e => !e.attention && (e.status === "오래됨" || (e.status === "진행중" && !하루(e)))), "off"]];
+      몸 = `<div class="card n-sum"><div class="n-stack">${무.filter(g => g[2].length).map(g => `<i class="${g[3]}" style="flex:${g[2].length}" data-tip="${esc(`<b>${g[1]}</b><div>${g[2].length}편</div>`)}"></i>`).join("")}</div>
+          <div class="n-keys">${무.map(g => `<span><i class="${g[3]}"></i>${g[1]}<b>${g[2].length}</b></span>`).join("")}</div></div>
+        <div class="bar"><select id="n-stch" aria-label="채널"><option value="all">모든 채널</option>${이름들.map(n => `<option value="${esc(n)}" ${S.stch === n ? "selected" : ""}>${esc(n)}</option>`).join("")}</select><input id="stsearch" class="hsearch" type="search" value="${esc(stQ)}" placeholder="편 찾기" autocomplete="off"></div>
+        ${무.slice(0, 3).filter(g => g[2].length).map(g => `<div class="card n-eps">${칸제목(g[1], `<span class="tc ${g[3]}">${g[2].length}</span>`)}${g[2].map(e => 편줄(e, g[0])).join("")}</div>`).join("")}
+        ${무.slice(3).filter(g => g[2].length).map(g => 접기(g[1], g[2].length, g[2].map(e => 편줄(e, g[0])).join(""))).join("")}
+        ${L.length ? "" : '<div class="card empty">찾는 편이 없어요</div>'}`;
+    } else if (켬 === "chs") {
+      몸 = `<div class="n-cg">${[...new Set([...CH.map(c => c.name), ...모두.map(e => e.ch)])].map(n => {
+        const 내 = 모두.filter(e => e.ch === n), 볼 = 내.filter(e => e.attention).length, 중 = 내.filter(e => ["실행중", "진행중"].includes(e.status)).length, 예 = upcoming(n).length, r = cadOf(n), 폴 = CH_FOLDER[n] || "";
+        return `<div class="card"><a class="who" href="${찾(n) ? `#ch/${encodeURIComponent(n)}` : "#studio"}">${얼굴(n)}<span class="n">${esc(n)}</span>${볼 ? `<span class="pill bad">볼 것 ${볼}</span>` : ""}</a>
+          <div class="n-3"><span><b>${중}</b>만드는 중</span><span><b>${예}</b>예약</span><span class="${r && r.late ? "down" : ""}"><b>${r && r.since != null ? (r.since < 1 ? "오늘" : `${Math.round(r.since)}일`) : "-"}</b>${r && r.since >= 1 ? "전에 올림" : "올림"}</span></div>
+          <div class="ep-acts">${내.length ? `<button type="button" class="btn sm" data-stjump="${esc(n)}">편 보기</button>` : ""}${localBridge && 폴 ? `<button type="button" class="btn sm" data-open="${esc(폴)}">폴더 열기</button>` : ""}</div></div>`;
+      }).join("")}</div>`;
+    } else if (!localBridge || !localExtra) {
+      몸 = `<div class="card empty">${BRIDGE.startsWith("http") ? "이 칸은 내 컴퓨터나 로그인한 주소에서만 보여요" : "맥에서 읽어 오는 중이에요. 계속 비어 있으면 맥이 꺼져 있는 거예요."}</div>`;
+    } else {
+      const c = localExtra.clients || {}, 사 = localExtra.staff || [], 기 = localExtra.extra_checkpoints || [];
+      몸 = `<div class="card">${칸제목("업체별 작업", `<span class="tc">${(c.folders || []).length}</span>`)}<div class="n-cl">${(c.folders || []).map(f => `<button type="button" data-open-client="${esc(f.name)}"><b>${esc(f.name)}</b><small>${esc(f.updated.slice(5, 10).replace("-", "/"))}</small></button>`).join("")}</div>
+          ${(c.next_items || []).length ? `<details class="n-in"><summary>다음 할 일 ${c.next_items.length}개</summary>${c.next_items.map(x => `<p>${esc(x)}</p>`).join("")}</details>` : ""}</div>
+        <div class="card">${칸제목("AI 팀원", `<span class="tc">${사.length}</span>`)}<div class="n-cl">${사.map(s => `<button type="button" data-copy="${esc(`@${s.name} `)}" title="${esc(s.role)}"><b>${esc(s.name)}</b><small>${esc(자름(s.role, 22))}</small></button>`).join("")}</div></div>
+        ${기.length ? 접기("그 밖의 작업", 기.length, 기.map(e => `<div class="n-row"><span class="nm"><b>${esc(편이름(e.rel))}</b><small>${esc(자름(e.stage, 70))}</small></span><button type="button" class="btn sm" data-open="${esc(e.rel)}">열기</button></div>`).join("")) : ""}`;
+    }
+    return ph("제작", "", 기준() + 맞춤()) + 탭("sttab", [["eps", "만드는 영상", 볼수 ? [볼수, "bad"] : null], ["chs", "채널별"], ["local", "업체 · AI 팀원"]], 켬) + 몸;
+  }
+
+  /* ───────── 채널 ───────── */
+  const 과목 = [["reach", "노출"], ["ctr", "클릭"], ["retention", "시청"], ["reaction", "반응"], ["comments", "댓글"]];
+  const 색칸 = v => v == null ? "na" : v >= 80 ? "g" : v >= 60 ? "m" : v >= 40 ? "w" : "b";
+  const 약한곳 = d => {
+    const s = d.subscores || {}, f = d.funnel || {}, k = Object.keys(s).filter(x => s[x] != null && s[x] < 60).sort((a, b) => s[a] - s[b])[0], 쉼 = (d.causes || []).find(x => /경과/.test(x.title));
+    if (쉼) return "오래 안 올림"; if (!k) return d.score == null ? "영상이 더 필요해요" : "";
+    return { reach: `유튜브가 덜 보여 줌${f.imp != null ? ` · 28일 ${man(f.imp)}번` : ""}`, ctr: `썸네일을 덜 누름${f.ctr != null ? ` · ${pctf(f.ctr)}` : ""}`, retention: `금방 나감 · 평균 ${pctf(f.avp ?? f.avp_s, 0)}만 봄`, reaction: "싫어요가 많음", comments: "댓글 지적이 많음" }[k];
+  };
+  function 채널화면() {
+    const L = CH.map(c => ({ c, d: diagOf(c.name) || {} })).sort((a, b) => (a.d.score ?? 999) - (b.d.score ?? 999));
+    return ph("채널", "", 기준()) + `<div class="card n-mx">${칸제목("어디가 약한지", '<span class="n-leg2"><i class="g"></i>좋음<i class="m"></i>보통<i class="w"></i>약함<i class="b"></i>나쁨</span>')}
+      <div class="n-mr hd"><span></span><span></span><span>점수</span>${과목.map(x => `<span>${x[1]}</span>`).join("")}<span class="why">약한 곳</span></div>
+      ${L.map(({ c, d }) => { const s = d.subscores || {}, 왜 = 약한곳(d); return `<a class="n-mr" href="#ch/${encodeURIComponent(c.name)}">${avatar(c.thumb)}<span class="nm">${esc(c.name)}</span><span class="sc">${d.score != null ? `<b>${d.score}</b>` : '<small>기록 부족</small>'}</span>${과목.map(([k, l]) => `<span class="c ${색칸(s[k])}" data-tip="${esc(`<b>${c.name}</b><div>${l} ${s[k] == null ? "기록 부족" : s[k] + "점"}</div>`)}">${s[k] == null ? "–" : s[k]}</span>`).join("")}<span class="why">${왜 ? esc(왜) : '<span class="up">✓ 좋음</span>'}</span></a>`; }).join("")}</div>`;
+  }
+
+  /* ───────── 일정 ───────── */
+  function 일정화면() {
+    const 켬 = S.schtab === "cal" ? "cal" : "up";
+    let 몸;
+    if (켬 === "cal") { 몸 = 몸만(옛.pageSchedule()); 몸 = 몸.slice(몸.indexOf('<div class="calwrap">')); }
+    else {
+      const 다 = schAll(), 지금 = kstNow(), 날들 = Array.from({ length: 14 }, (_, i) => addDay(오늘날, i - 7)), 앞 = upcoming();
+      const 확인 = 다.filter(x => x.st === "확인" && x.d >= addDay(오늘날, -7));
+      const 줄들 = CH.map(c => { const 내 = 다.filter(x => x.ch === c.name), r = cadOf(c.name); return { c, 내, 예: 앞.filter(x => x.ch === c.name).length, 쉼: r && r.late && !r.booked ? Math.round(r.since) : 0 }; });
+      let 전 = "";
+      몸 = `${확인.length ? `<div class="n-als">${확인.map(x => `<span class="n-al warn">${얼굴(x.ch)}${esc(md(x.d))} ${esc(x.hm)} <b>공개됐는지 확인</b></span>`).join("")}</div>` : ""}
+        <div class="card n-cal2">${칸제목("2주 한눈에", '<span class="n-leg2"><i class="pub"></i>올림<i class="rsv"></i>예약</span>')}
+          <div class="n-gr hd"><span></span>${날들.map((d, i) => `<span class="${d === 오늘날 ? "td" : ""} ${i < 4 ? "pc" : ""}">${d === 오늘날 ? "오늘" : +d.slice(8)}<small>${wday(d)}</small></span>`).join("")}<span class="q"></span></div>
+          ${줄들.map(({ c, 내, 예, 쉼 }) => `<div class="n-gr"><a class="nm" href="#ch/${encodeURIComponent(c.name)}">${avatar(c.thumb)}<b>${esc(c.name)}</b></a>${날들.map((d, i) => { const x = 내.filter(v => v.d === d), 예약 = x.length && x.some(v => v.st !== "공개"); return `<i class="${x.length ? (예약 ? "rsv" : "pub") : ""} ${d === 오늘날 ? "td" : ""} ${i < 4 ? "pc" : ""}" ${x.length ? `data-sd="${d}"` : ""} data-tip="${esc(`<b>${c.name} · ${dayName(d)}</b>${x.map(v => `<div>${v.hm} ${자름(v.title, 28)}</div>`).join("") || "<div>없음</div>"}`)}">${x.length || ""}</i>`; }).join("")}<span class="q">${쉼 ? `<em>${쉼}일째 쉼</em>` : 예 ? `예약 ${예}` : ""}</span></div>`).join("")}</div>
+        <div class="card">${칸제목("올라갈 영상", `<span class="tc">${앞.length}</span>`)}<div class="n-tls">${앞.slice(0, 14).map(x => { const d = x.t.slice(0, 10), h = d !== 전 ? `<div class="n-day">${esc(dayHead(d))}</div>` : ""; 전 = d; return `${h}<a class="n-tl" href="${x.id ? `https://studio.youtube.com/video/${esc(x.id)}/edit` : "#schedule"}" ${x.id ? 'target="_blank" rel="noopener"' : ""}><time>${esc(x.t.slice(11))}</time><i></i>${얼굴(x.ch)}<span>${esc(x.ep)}</span><em>${x.kind === "쇼츠" ? "쇼츠" : "롱폼"}</em></a>`; }).join("") || '<div class="empty">예약된 영상이 없어요</div>'}</div></div>`;
+    }
+    return ph("일정", "", 기준()) + 탭("schtab", [["up", "2주"], ["cal", "달력"]], 켬) + 몸;
+  }
+
+  /* ───────── 영상 ───────── */
+  let 몇개 = 12, 앞키 = "";
+  const 더 = (n, 키) => { if (키 !== 앞키) { 앞키 = 키; 몇개 = 12; } return n > 몇개 ? `<button type="button" class="btn n-morebtn" data-nmore="1">더 보기 (${full(n - 몇개)}개 남음)</button>` : ""; };
+  const 고르기 = (id, 것, 켬, 말) => `<select id="${id}" aria-label="${말}">${것.map(([v, l]) => `<option value="${esc(v)}" ${String(켬) === String(v) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  function 영상화면(강제 = null) {
+    if (강제) { S.ctab = 강제; remember(); }
+    const 켬 = ["vids", "hunt", "bench", "ig"].includes(S.ctab) ? S.ctab : "vids", B = D.bench || {};
+    let 몸;
+    if (켬 === "vids") {
+      const per = String(S.vper || "30"), q = vidQ.trim().toLowerCase(), 정 = { gain: v => v.gain || 0, gain7: v => v.gain7 || 0, views: v => v.views, new: v => v.published + v.hm, dis: v => v.dislikes ?? -1 }, 기 = 정[S.vsort] ? S.vsort : "gain";
+      const L = (D.videos || []).filter(v => v.public !== false && (S.vch === "all" || v.ch === S.vch) && (S.vtype === "all" || (S.vtype === "short") === !!v.short) && (per === "all" || v.age <= +per) && (!q || (v.title + v.ch).toLowerCase().includes(q)));
+      L.sort((a, b) => { const x = 정[기](a), y = 정[기](b); return (x < y ? 1 : x > y ? -1 : 0) || b.views - a.views; });
+      const 딱 = v => 기 === "gain7" && v.gain7 ? `7일 +${man(v.gain7)}` : 기 === "dis" ? `싫어요 ${full(v.dislikes)}` : 기 === "gain" && v.gain ? `어제 +${man(v.gain)}` : "";
+      const 단 = 더(L.length, [S.vch, S.vtype, per, 기, q].join());
+      몸 = `<div class="n-tools">${고르기("vch", [["all", "모든 채널"], ...CH.map(c => [c.name, c.name])], S.vch, "채널")}${seg("vtype", [["all", "전체"], ["short", "쇼츠"], ["long", "롱폼"]], S.vtype)}${고르기("vsort", [["gain", "어제 많이 본 순"], ["gain7", "7일 많이 본 순"], ["views", "총 조회 순"], ["new", "새로 올린 순"], ["dis", "싫어요 많은 순"]], 기, "순서")}${고르기("n-vper", [["7", "7일 안"], ["30", "30일 안"], ["all", "전체 기간"]], per, "기간")}<input id="vidsearch" class="hsearch" type="search" value="${esc(vidQ)}" placeholder="영상 찾기" autocomplete="off"></div>
+        ${L.length ? `<div class="n-vg">${L.slice(0, 몇개).map(v => 영상카드(v, 딱(v))).join("")}</div>${단}` : '<div class="card empty">맞는 영상이 없어요</div>'}`;
+    } else if (켬 === "bench") {
+      const C = B.channels || [], 짝 = Object.fromEntries(C.map(b => [b.name, b.for || ""])), 대상 = [...new Set(C.map(b => b.for).filter(Boolean))];
+      if (S.bch !== "all" && !대상.includes(S.bch)) S.bch = "all";
+      const L = (B.videos || []).filter(v => S.bch === "all" || 짝[v.ch] === S.bch), 단 = 더(L.length, "b" + S.bch);
+      몸 = `<div class="n-tools">${고르기("n-bch", [["all", "모든 채널"], ...대상.map(t => [t, `${t}의 참고 채널`])], S.bch, "채널")}</div><div class="n-vg">${L.slice(0, 몇개).map(v => 영상카드(v, `하루 ${man(v.per_day)}`)).join("")}</div>${단}
+        ${C.length ? 접기("참고 채널", C.length, `<div class="n-cl">${C.map(b => `<a href="${esc(b.url || `https://www.youtube.com/${b.handle || ""}`)}" target="_blank" rel="noopener"><b>${esc(b.name)}</b><small>구독 ${man(b.subs)}</small></a>`).join("")}</div>`) : ""}`;
+    } else if (켬 === "ig") {
+      몸 = IGOK.length ? `<div class="n-cg">${IGOK.map(a => { const d = igDaily(a), p = a.profile, n = igFollowDelta(a, 7); return `<div class="card"><div class="who"><span class="av n-ini">${esc(p.username.slice(0, 1).toUpperCase())}</span><span class="n">@${esc(p.username)}</span></div><div class="n-3"><span><b>${man(p.followers)}</b>팔로워</span><span class="${n > 0 ? "up" : n < 0 ? "down" : ""}"><b>${n == null ? "-" : (n > 0 ? "+" : "") + full(n)}</b>7일</span><span><b>${man(sum(d.slice(-7).map(x => x[1].reach)))}</b>본 사람</span></div>${막대들(d.slice(-14).map(x => x[1].reach), 220, 34)}</div>`; }).join("")}</div>` : '<div class="card empty">연결된 인스타가 없어요</div>';
+    } else 몸 = 몸만(옛.pageContent("hunt"));
+    return ph("영상", "", 기준()) + 탭("ctab", [["vids", "내 영상"], ["hunt", "지금 뜨는 영상"], ["bench", "참고 채널"], ["ig", "인스타"]], 켬) + 몸;
+  }
+
+  /* ───────── 수익 ───────── */
+  function 수익화면(강제 = null) {
+    if (강제) { S.otab = 강제; remember(); }
+    const 켬 = ["ads", "rev", "cost", "ai", "weekly"].includes(S.otab) ? S.otab : "ads";
+    let 몸;
+    if (켬 === "ads") {
+      const L = CH.map(c => ({ c, t: ((c.money && c.money.tiers) || []).find(t => t.key === "ads") })).filter(x => x.t).sort((a, b) => b.t.overall - a.t.overall), m = CH[0] && CH[0].money;
+      몸 = `<div class="card n-ad">${칸제목("광고 수익까지", m && m.days_left > 0 ? `<span class="n-at">2/1부터 기준이 올라요 · ${m.days_left}일 남음</span>` : "")}${L.map(({ c, t }) => { const b = t.items.find(i => i.key === t.block) || {}, 남 = b.key === "subs" ? `구독 ${full(b.left)}명` : b.key === "watch" ? `시청 ${man(Math.ceil(b.left))}시간` : b.left != null ? `쇼츠 ${man(b.left)}회` : "-";
+        return `<a href="#ch/${encodeURIComponent(c.name)}">${avatar(c.thumb)}<b>${esc(c.name)}</b><span class="n-bar ${t.done ? "done" : ""}"><i style="width:${Math.max(1, t.overall)}%"></i></span><span class="r">${t.done ? '<span class="pill good">✓ 달성</span>' : `<b>${Math.round(t.overall)}%</b><small>${남} 더</small>`}</span></a>`; }).join("")}</div>`;
+    } else if (켬 === "ai") 몸 = `<div class="card n-ai">${배터리(true) || '<div class="empty">기록이 없어요</div>'}</div>`;
+    else if (켬 === "weekly") {
+      const t = D.timing || {}, C = CH.map(c => { const g = 채움(줄(c.name, "subs")), 처음 = g.slice(-8).find(x => x != null); return { name: c.name, d_views: sum(줄(c.name, "views").slice(-7)), d_subs: c.hidden || 처음 == null ? 0 : c.subs - 처음 }; });
+      const 묶 = (k, u) => hbars([...C].filter(c => c[k] > 0).sort((a, b) => b[k] - a[k]).map(c => ({ label: c.name, v: c[k] })), { fmt: v => "+" + man(v) + u });
+      const 때 = (L, u) => { const r = (L || []).filter(x => x.avg != null), hi = Math.max(0, ...r.map(x => x.avg)); return hbars(r.map(x => ({ label: x.label + u, v: x.avg, color: x.avg === hi ? "var(--accent)" : "var(--line-2)", tip: `<div>${x.n}편 평균 ${man(Math.round(x.avg))}회</div>` })), { fmt: v => man(Math.round(v)) + "회" }); };
+      몸 = `<div class="grid g2"><div class="card">${칸제목("7일 조회수")}${묶("d_views", "")}</div><div class="card">${칸제목("7일 늘어난 구독자")}${묶("d_subs", "명")}</div>
+        ${(t.weekday || []).some(x => x.avg != null) ? `<div class="card">${칸제목("잘 되는 요일")}${때(t.weekday, "요일")}</div><div class="card">${칸제목("잘 되는 시간")}${때(t.slot, "")}</div>` : ""}</div>
+        ${(D.alerts || []).length ? 접기("최근 소식", D.alerts.length, D.alerts.slice(0, 20).map(a => `<a class="n-row" href="${esc(a.url || "#")}" ${a.url && a.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${얼굴(a.ch)}<span class="nm"><b>${esc(a.title)}</b></span><small>${ago(a.t)}</small></a>`).join("")) : ""}`;
+    } else if (켬 === "rev") {
+      // 공식 수익은 며칠 늦게 나온다 — 빈 날은 최근 14일 '조회당 수익'으로 어림하고 흐리게 그린다
+      const 어제 = addDay((D.updated || "").slice(0, 10), -1);
+      const L = CH.map(c => {
+        const A = aud(c.name); if (!A || !(A.revenue || []).length) return null;
+        const 조 = Object.fromEntries(dates().map((d, i) => [d, (ser(c.name).views || [])[i]])); ((A.daily && A.daily.rows) || []).forEach(x => { 조[x[0]] = x[1]; });
+        const R = A.revenue.filter(x => x[0] <= 어제).map(x => ({ d: x[0], v: x[1] || 0, est: false })); if (!R.length) return null;
+        const t = R.slice(-14), 본 = sum(t.map(x => 조[x.d])), 돈 = sum(t.map(x => x.v));
+        for (let d = addDay(R.at(-1).d, 1); d <= 어제; d = addDay(d, 1)) R.push({ d, v: Math.round(본 && 조[d] ? 조[d] * 돈 / 본 : 돈 / t.length), est: true });
+        return { c, R: R.slice(-60), m: sum(R.slice(-28).map(x => x.v)), 전: sum(R.slice(-56, -28).map(x => x.v)) };
+      }).filter(Boolean).sort((a, b) => b.m - a.m);
+      const 번 = L.filter(x => x.m > 0), 안 = L.filter(x => !x.m);
+      몸 = L.length ? 번.map(({ c, R, m, 전 }) => `<div class="card n-rev"><div class="who">${avatar(c.thumb)}<span class="n">${esc(c.name)}</span><span class="nu"><b>${won(m)}</b><small>28일</small>${변화(m, 전)}</span></div>${chartBox({ type: "bar", x: R.map(x => md(x.d)), xl: R.map(x => `${md(x.d)}(${wday(x.d)})${x.est ? " · 어림" : ""}`), est: R.map(x => x.est), series: [{ name: "수익", data: R.map(x => x.v), color: "var(--up)" }], h: 170, fmt: v => man(v) + "원" })}</div>`).join("") + (안.length ? `<div class="n-none">아직 수익이 없는 채널 ${안.map(x => 얼굴(x.c.name)).join("")}</div>` : "") : '<div class="card empty">수익을 읽을 수 있는 채널이 아직 없어요</div>';
+    } else 몸 = 몸만(옛.pageOps(켬));
+    return ph("수익", "", 기준()) + 탭("otab", [["ads", "광고 조건"], ["rev", "번 돈"], ["cost", "제작비"], ["ai", "AI 남은 양"], ["weekly", "이번 주"]], 켬) + 몸;
+  }
+
+  /* ── 바꿔 끼우기: 오류가 나면 그 화면만 옛 모양 ── */
+  const 씌 = (새, 헌) => (...a) => { try { return 새(...a); } catch (e) { console.error("새 모양 오류", e); return 헌(...a); } };
+  const 쉬운말 = [["진단 · 처방", "요약"], ["썸네일 · CTR", "썸네일"], ["싫어요 · 댓글", "반응"], ["영상 성적", "영상"], ["① 28일 노출", "보여 준 횟수(28일)"], ["② 클릭률 (CTR)", "누른 비율"], ["③ 평균 시청률", "본 길이"], ["④ 싫어요 · 호감도", "호감도"],
+    ["조회수가 안 나온 이유", "약한 곳"], ["당장 뭘 바꿔야 하나", "할 일"], [">병목<", ">약함<"], ["뚜렷한 병목 없이 안정적입니다", "문제 없어요"]];
+  pageChannel = 씌((...a) => 쉬운말.reduce((글, [가, 나]) => 글.split(가).join(나), 옛.pageChannel(...a)), 옛.pageChannel);
+  pageHome = 씌(오늘화면, 옛.pageHome); pageStudio = 씌(제작화면, 옛.pageStudio); pageDiagAll = 씌(채널화면, 옛.pageDiagAll);
+  pageSchedule = 씌(일정화면, 옛.pageSchedule); pageContent = 씌(영상화면, 옛.pageContent); pageOps = 씌(수익화면, 옛.pageOps);
+  render = () => {
+    옛.render();
+    const p = location.hash.slice(1).split("/")[0] || "home";
+    document.body.dataset.p = p;
+    const 고름 = (id, f) => { const el = $(id); if (el) el.onchange = () => { f(el.value); remember(); render(); }; };
+    고름("#n-stch", v => { S.stch = v; }); 고름("#n-vper", v => { S.vper = v; }); 고름("#n-bch", v => { S.bch = v; });
+    $$("[data-nmore]").forEach(b => b.onclick = () => { const y = scrollY; 몇개 += 12; render(); scrollTo(0, y); });
+    if (p === "ch") $$(".rowcard").forEach(c => { const b = c.querySelector(".bd"); if (b) { c.classList.add("n-tap"); c.onclick = () => c.classList.toggle("open"); } });
+  };
+})();
+
 let lastHash = "";
 addEventListener("hashchange", () => { const r = location.hash.split("/")[0]; render(); if (r !== lastHash) scrollTo(0, 0); lastHash = r; });
 applyTheme();
